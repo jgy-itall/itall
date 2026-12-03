@@ -1,0 +1,144 @@
+/* 2027학년도 수능 만점자 인터뷰 랜딩 (최종 시안 1안 · 트로피)
+   문구는 기획안(261202_27 수능 만점 랜딩_마케팅운영팀) · Figma 시안 그대로.
+   ** ** = 원고의 볼드(강조) / \n = 문단 나눔 / \v = 문단 안 줄바꿈 / 질문의 \n = PC에서만 줄바꿈, \r = 모바일에서만 줄바꿈 */
+(function () {
+  'use strict';
+
+  var SCORE = {
+    note: '※ 원점수 기준',
+    cols: ['2026학년도 수능', '2027학년도 6월 모평', '2027학년도 9월 모평', '2027학년도 수능'],
+    rows: [
+      ['국어 (언어와 매체)', ['98', '97', '90', '100'], '100'],
+      ['수학 (미적분)', ['96', '100', '100', '100'], '100'],
+      ['탐구1 (화학Ⅱ)', ['41', '50', '48', '50'], '50'],
+      ['탐구2 (생명과학Ⅱ)', ['34', '50', '50', '50'], '50']
+    ]
+  };
+
+  var QA = [
+    { q: '세 번째 도전 끝에 수능 만점을 받았습니다.\r그 순간 어떤 기분이 들었나요?', b: [['p', '처음 국어, 수학, 영어 만점을 확인했을 때는 방방 뛰면서 기뻐했습니다. 그런데 4교시까지 채점을 마치고 보니 오히려 아무 생각이 들지 않았습니다. 평소 사설 모의고사에서 고득점을 받았을 때보다 더 덤덤했던 것 같습니다.\v**‘이게 뭐지?’라는 말만 계속 반복했던 기억이 납니다.**']] },
+    { q: '3수를 준비하면서 잇올 스파르타를 선택한 이유는 무엇인가요?\n가장 도움이 된 관리 시스템도 궁금합니다.', b: [['p', '저는 누군가 시키는 대로 공부하거나 정해진 스케줄에 얽매이면 스트레스를 많이 받고, 학습 효율도 떨어지는 편입니다. 그래서 올해는 되도록이면 독학재수학원에서 승부를 보려 했고, **여러 독학재수학원 중에서 관리가 가장 체계적인 잇올 스파르타를 선택했습니다.**\n잇올의 관리 시스템 중 가장 큰 효과를 본 건 **휴대폰관리**였던 것 같습니다.\n스터디카페나 집에서 혼자 공부하다 보면 아무리 몰입하더라도 쉬는 시간에 자연스럽게 휴대폰을 보게 돼 집중이 깨지곤 하는데, **잇올에서는 휴대폰을 제출해 사용이 제한되기 때문에 집중력을 오래 유지할 수 있었습니다.**']] },
+    { q: '작년 수능부터 올해 수능까지 성적은 어떻게 달라졌나요?\n성적 향상 비결과 실전에서 실수를 줄이기 위한 본인만의 전략도 궁금합니다.', b: [['scores'], ['p', '성적을 끌어올리는 데에는 공부하면서 **‘내가 안주하고 있지는 않은가?’를 스스로에게 물었던 것이 크게 작용한 것 같습니다.**\n재수 때의 제 실패 요인은 ‘찍어도 문제만 맞히면 됐지’와 같은 안일한 생각이었던 것 같습니다. 올해는 풀어서 맞힌 문제라도 겨울에 배웠던 내용을 좀 더 정확하게 적용할 방법은 없는지, 한 단계 더 발전한 문제가 나온다면 어떻게 대처해야 할지를 **거의 모든 문제에서 점검했습니다.**\n반면 **실전에서는 ‘다 맞혀야 한다’라는 생각을 최대한 버리려 노력했습니다**. 예상 점수나 진학할 대학보다는 당장 앞에 놓인 문제를 어떻게 정확하게 풀지에 집중했고, **최대한 시험지 안으로 시야를 좁히려 했던 것 같습니다.**']] },
+    { q: '재수 수능에서 화학Ⅱ와 생명과학Ⅱ가 각각 3, 4등급이었는데,\n3수 때도 두 과목을 선택한 이유가 있나요?', b: [['p', '현역 때는 평소에 자신 있던 화학Ⅰ과 표준점수에서 이득을 얻기 위해 선택한 생명과학Ⅱ에 응시했습니다. 당시 화학Ⅰ에서 만점을 받았음에도 표준점수가 많이 낮아 재수 때는 화학Ⅱ로 변경했습니다. 그렇게 치른 재수 수능에서 두 과목 모두 기대에 미치지 못하는 성적을 받았고, 자신 있던 탐구에서 오히려 약점이 드러났습니다.\n**하지만 여기서 뒤로 물러서면 이후에 어떤 일을 하더라도 물러서는 습관이 생길까 두려웠습니다.** 그래서 이번에는 완벽하게 대비해 극복하겠다는 마음가짐으로 두 과목을 다시 선택했습니다.']] },
+    { q: '현역과 재수 때 드러난 수학·탐구 과목의 약점을 어떻게 극복했나요?', b: [
+      ['h', '수학'], ['p', '현역 수능을 치르고 나서 드러난 제 가장 큰 약점은 수학이었습니다.\n재수 상반기에는 이를 보완하기 위해 개념과 기출 강의를 수강하며 주제별로 제가 가져야 할 행동강령을 정리했습니다. 정리본을 매일 들여다보며 **각 행동강령을 단순히 암기하기보다 왜 필요한지 이해하려 노력했습니다.** 배운 내용을 체화하기 위해 최대한 많은 N제를 풀며 실제 문제에 적용하는 연습을 했습니다.\n재수 하반기에는 재수종합반에서 강의를 수강하며 **사소한 행동강령보다는 문제를 정확하게 이해하는 능력이 중요하다는 것을 깨달았습니다.** 문제를 많이 풀기보다는 주어진 조건을 제가 다루기 쉬우면서도 정확한 형태로 바꾸는 연습에 집중했습니다.'],
+      ['h', '화학Ⅱ'], ['p', '재수 수능을 치르면서 화학Ⅱ의 개념을 ‘어느 정도’ 알고는 있었지만, 그 원리까지 깊이 이해하지 못했다는 점을 확인했습니다.\n이를 보완하기 위해 겨울부터 개념을 다시 공부하며 원리를 최대한 이해하려 노력했습니다. **그 과정에서 문제의 전체 상황을 먼저 파악하고 필요한 계산만 하는 것이 최선의 전략이라는 것을 깨달았습니다.**\n이후 많은 N제와 수능특강, 수능완성을 풀면서 개념을 충분히 이해했는지, 필요한 계산만 했는지를 점검해 나갔습니다.'],
+      ['h', '생명과학Ⅱ'], ['p', '생명과학Ⅱ에서는 추론형 문제에 접근하는 일관된 관점이 없다는 점이 약점이었습니다. 이를 보완하기 위해 겨울에 특강을 수강하며 **자잘한 스킬보다는 추론형 문제의 유형별 핵심을 파악하고 이를 체화하려 노력했습니다.**\n이후 문제를 풀면서는 각 유형에서 중요한 부분을 제대로 짚어냈는지, 아니면 직관에 의존해 때려 맞혔는지를 스스로 점검했습니다.']] },
+    { q: '잇올에서의 하루 일과는 어땠나요?\n상·하반기 학습 루틴과 평균 순공시간을 알려주세요.', b: [
+      ['h', '상반기 (평균 순공시간: 약 11시간 30분)'], ['p', '상반기는 1년 동안 가져야 할 기본적인 태도와 개념을 익히는 시기라고 생각했습니다.\n5시 30분에서 7시 사이에 일어나 가볍게 운동한 뒤, **7시 50분쯤 잇올에 도착해 공부를 시작했습니다.**\n매 교시가 끝날 때마다 휴식을 취하기보다는 두 교시에 한 번 정도 쉬었고, 점심시간과 저녁시간에는 밖에 나가 산책했습니다. 그렇게 **22시 30분까지 공부한 뒤 귀가했습니다.**'],
+      ['h', '하반기 (평균 순공시간: 약 7시간)'], ['p', '반면 하반기에는 스트레스 관리와 공부의 효율성을 중시했습니다.\n**8시 40분쯤 등원해 18시쯤 귀가했습니다.** 고난도 실전 모의고사를 연달아 치르는 등 **상반기보다 밀도를 높여서 공부했습니다.**']] },
+    { q: '학교프로젝트에 참여한 경험이 있나요?\n실제 수능을 대비하는 데 어떤 도움을 받았나요?', b: [['p', '**올해 7월과 10월 학교프로젝트에 모두 참여했습니다.**\n실제 학교에서 시험을 치르다 보니 현역과 재수 때 느꼈던 학교 분위기를 다시 경험할 수 있었습니다.\n**이를 통해 실제 시험장에서 행동 요령을 정립할 수 있었습니다.** 이번 수능에서도 이미 여러 번 접해 본 환경이었기에 **분위기에 말리지 않고 온전히 시험에만 집중할 수 있었던 것 같습니다.**']] },
+    { q: '올해 새롭게 도입된 잇올의 ‘티처스’를 이용해 보셨나요?\n주로 어떻게 활용했나요?', b: [['p', '네, 이용해 봤습니다. 공부하면서 생기는 궁금증은 웬만하면 스스로 해결했기에 **잇올 티처스에서는 학습 상담 위주로 질문했습니다.**\n평소 불안이 많은 성격이라 걱정이 섞인 질문을 많이 했는데, **이미 이 과정을 겪어보신 분들이 제3자의 시선에서 제 공부 방법과 성과에 확신을 심어 주셨습니다.** 덕분에 하반기에는 제 공부의 주도권을 잡는 데 많은 도움을 받았던 것 같습니다.']] },
+    { q: '잇올의 장학제도는 수험생활에 어떤 영향을 주었나요?', b: [['p', '3수를 준비하면서는 스스로 학습 비용을 충당해야 하는 상황이었는데, **잇올 올키 프리미엄 장학** 혜택을 받은 덕분에 **금전적인 부담을 많이 덜고 공부에 온전히 집중할 수 있었습니다.**']] },
+    { q: '수능을 3일 앞두고 AI 관련 이슈가 있었습니다.\n당시 수험생으로서 어떤 심정이었나요?', b: [['p', '첫날에는 마음이 많이 싱숭생숭했습니다. ‘드디어 과탐, 국어, 수학 모두 제가 목표로 했던 곳에 다다를 궤도에 도달한 것 같은데, 부정행위자들 때문에 내가 못 가면 어떡하지?’, ‘내가 노력한 건 뭐가 되지?’라는 생각이 많이 들었던 것 같습니다.\n그런데 그런 생각을 해도 결국 현실에서 바뀌는 건 없다고 느꼈습니다. **남은 기간 동안 후회 없게만 하자는 생각으로 오히려 더 초연해졌던 것 같습니다.** 이런 마음가짐으로 시험장에 들어간 게 제가 만점을 받을 수 있었던 이유가 아닌가 싶습니다.']] },
+    { q: '2027학년도 수능의 과목별 체감 난이도는 어땠나요?', b: [
+      ['h', '국어'], ['p', '**일단 저는 국어가 제일 까다로웠던 것 같습니다.** 특히 언어와 매체 장지문이 어려워 시간을 많이 썼고, 평소 독서 지문을 완벽하게 이해하고 넘어가는 습관 때문에 법 지문과 기술 지문에서도 시간이 꽤 걸렸습니다. 결과적으로 13분 정도가 남아 두 차례 검토했습니다. 지문의 난이도에 비해 답은 꽤 쉽게 나왔지만, 언어와 매체 및 독서 지문의 난이도만 놓고 보면 작년 수능 못지않았다고 생각합니다.'],
+      ['h', '수학'], ['p', '수학은 **많은 분들이 느낀 것보다는 쉽다고 생각했습니다.**\n**공통과목 21번은** 삼차함수가 (-1, 0)을 지나는 경우와 (2, 0)을 지나는 경우를 고려하는 과정에서 계산이 다소 있었지만, 나머지는 최근 평가원의 출제 경향과 비슷했습니다.\n**미적분 28번에서는** 계산을 조금 절었고, 29번은 평소와 다른 정수론 형태의 문제라 두 문제 모두 첫 시도에 완벽하게 풀지 못했습니다. 이후 계산만 하면 끝나는 30번을 **먼저 해결한 뒤 28번과 29번으로 돌아와 차분하게 풀었습니다.**\n모든 문제를 풀었을 때는 40분 정도 남았고, 그 시간 동안 계속 검토했습니다.'],
+      ['h', '영어·한국사'], ['p', '절대평가 과목은 평소에도 시간을 많이 남기면서 풀었고, 이번에도 1등급을 받는 데 초점을 맞춰 접근했기에 정확한 난이도는 잘 모르겠습니다.'],
+      ['h', '화학Ⅱ'], ['p', '평소와 다른 형태의 문제가 많이 나와 당황하기 쉬웠던 것 같습니다. 특히 7번, 14번, 16번, 17번은 손을 먼저 대는 습관이 있었다면 시험 운영이 매우 힘들었을 것 같습니다.\n저는 작년 수능처럼 개념을 깊게 물어보는 시험에도 대비해 왔기에 무작정 손을 대기보다 **문제의 전체 상황을 파악하고 필요한 계산만 하는 방식으로 풀어갈 수 있었습니다.**\n평소 실전 모의고사를 풀 때는 많으면 17분 정도 남았지만, 이번에는 5분밖에 남기지 못했습니다. 그만큼 난이도가 상당했던 시험이라고 생각합니다.'],
+      ['h', '생명과학Ⅱ'], ['p', '전체적인 난이도는 작년 수능에 비해 꽤 쉬워진 것 같습니다. 직관으로 풀리는 추론형 문제도 많아 시간 관리가 수월했습니다. 실수를 했느냐, 안 했느냐에 따라 등급이 크게 갈릴 것 같습니다.']] },
+    { q: '지난 수험생활을 한 단어로 표현한다면 무엇인가요?\n2028학년도 수험생들에게도 한마디 부탁드립니다.', b: [['p', '**‘버팀’이었던 것 같습니다.**\n수험생활 중간중간 실전 모의고사 결과와 정답률을 보며 많이 좌절하기도 했고, 그만두고 원래 학교로 돌아갈까 고민하기도 했습니다. 그때마다 정말 버텨 보자는 마음으로 공부했습니다.\n물론 의미 없는 일을 하면서 무작정 버틴 게 아니라, **힘들더라도 저에게 의미가 큰 것을 꾸준히 해나간 덕분에 성적을 끌어올릴 수 있었던 것 같습니다.**\n2028학년도 수험생분들은 교육과정이 뒤바뀌어 혼란스러울 텐데, 이럴 때일수록 **주변 말에 휘둘리지 않고 스스로 고민하며 자기 주관을 세우고, 필요한 부분은 수정해 가면서 쭉 밀어나가셨으면 좋겠습니다.**\n**수험생 여러분, 좀만 더 버텨 봅시다!**']] }
+  ];
+
+  function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function rich(s) { return esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\v/g, '<br>'); }
+  function paras(s) { return '<div class="acc__text">' + s.split('\n').map(function (p) { return '<p>' + rich(p) + '</p>'; }).join('') + '</div>'; }
+  function pad(n) { return n < 10 ? '0' + n : String(n); }
+
+  function scoresHTML() {
+    var cards = SCORE.cols.map(function (col, c) {
+      var rows = SCORE.rows.map(function (row) {
+        var v = row[1][c];
+        return '<div><dt>' + esc(row[0]) + '</dt><dd' + (v === row[2] ? ' class="is-max"' : '') + '>' + v + '</dd></div>';
+      }).join('');
+      return '<article class="score' + (c === SCORE.cols.length - 1 ? ' score--final' : '') + '"><h4 class="score__title">' + esc(col) + '</h4><dl>' + rows + '</dl></article>';
+    }).join('');
+    return '<div class="scores"><p class="scores__note">' + esc(SCORE.note) + '</p><div class="scores__row">' + cards + '</div></div>';
+  }
+
+  function bodyHTML(blocks) {
+    var html = '', open = false;
+    blocks.forEach(function (b) {
+      if (b[0] === 'scores') { html += scoresHTML(); return; }
+      if (b[0] === 'h') { if (open) html += '</div>'; html += '<div class="subject"><h4 class="subject__name">' + esc(b[1]) + '</h4>'; open = true; return; }
+      html += paras(b[1]);
+    });
+    if (open) html += '</div>';
+    return html;
+  }
+
+  /* ── 아코디언: 첫 문항만 펼침, 한 번에 하나만 펼침 ── */
+  var acc = document.getElementById('acc');
+  if (acc) {
+    acc.innerHTML = QA.map(function (item, i) {
+      var open = i === 0;
+      return '<div class="acc__item' + (open ? ' is-open' : '') + '">' +
+        '<h3 class="acc__h"><button class="acc__head" type="button" aria-expanded="' + open + '" aria-controls="acc-panel-' + i + '" id="acc-head-' + i + '">' +
+          '<span class="acc__num">' + pad(i + 1) + '</span>' +
+          '<span class="acc__q">' + esc(item.q).replace(/\n/g, ' <br class="pc-only">').replace(/\r/g, ' <br class="mo-only">') + '</span>' +
+          '<img class="acc__chev" src="assets/ic_chevron_down_28.svg" width="28" height="28" alt="" aria-hidden="true">' +
+        '</button></h3>' +
+        '<div class="acc__panel" id="acc-panel-' + i + '" role="region" aria-labelledby="acc-head-' + i + '"' + (open ? '' : ' inert') + '>' +
+          '<div class="acc__clip"><div class="acc__body">' + bodyHTML(item.b) + '</div></div>' +
+        '</div></div>';
+    }).join('');
+
+    var setOpen = function (item, open) {
+      item.classList.toggle('is-open', open);
+      item.querySelector('.acc__head').setAttribute('aria-expanded', String(open));
+      item.querySelector('.acc__panel').toggleAttribute('inert', !open);
+    };
+    acc.addEventListener('click', function (e) {
+      var head = e.target.closest('.acc__head');
+      if (!head) return;
+      var item = head.closest('.acc__item');
+      var willOpen = !item.classList.contains('is-open');
+      acc.querySelectorAll('.acc__item.is-open').forEach(function (el) { setOpen(el, false); });
+      if (willOpen) setOpen(item, true);
+    });
+  }
+
+  /* ── 영상 공개 예정 안내 모달: 확인 / 딤 클릭 / Esc 로 닫힘 ── */
+  var soon = document.getElementById('soon-modal');
+  var soonOpen = document.querySelector('[data-soon-open]');
+  if (soon && soonOpen && typeof soon.showModal === 'function') {
+    var closeSoon = function () {
+      soon.classList.remove('is-open');
+      setTimeout(function () { soon.close(); }, 200);
+    };
+    soonOpen.addEventListener('click', function () {
+      soon.showModal();
+      requestAnimationFrame(function () { soon.classList.add('is-open'); });
+    });
+    soon.querySelector('[data-soon-close]').addEventListener('click', closeSoon);
+    soon.addEventListener('cancel', function (e) { e.preventDefault(); closeSoon(); });
+    soon.addEventListener('click', function (e) {
+      var r = soon.getBoundingClientRect();
+      var inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+      if (e.target === soon && !inside) closeSoon();
+    });
+  }
+
+  /* ── 학년도 드롭다운: 버튼 아래로 겹쳐 열림, 바깥 클릭 / Esc 로 닫힘 ── */
+  var year = document.querySelector('[data-year]');
+  if (year) {
+    var yearBtn = year.querySelector('.year__btn');
+    var yearMenu = year.querySelector('.year__menu');
+    var setYear = function (open) {
+      yearBtn.setAttribute('aria-expanded', String(open));
+      if (open) {
+        yearMenu.hidden = false;
+        requestAnimationFrame(function () { yearMenu.classList.add('is-open'); });
+      } else {
+        yearMenu.classList.remove('is-open');
+        setTimeout(function () { if (yearBtn.getAttribute('aria-expanded') === 'false') yearMenu.hidden = true; }, 200);
+      }
+    };
+    yearBtn.addEventListener('click', function () { setYear(yearBtn.getAttribute('aria-expanded') !== 'true'); });
+    document.addEventListener('click', function (e) { if (!year.contains(e.target)) setYear(false); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && yearBtn.getAttribute('aria-expanded') === 'true') { setYear(false); yearBtn.focus(); }
+    });
+    yearMenu.querySelector('[aria-current="page"]').addEventListener('click', function (e) { e.preventDefault(); setYear(false); });
+  }
+})();
