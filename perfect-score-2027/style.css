@@ -206,10 +206,13 @@ html:has(.modal[open]) { overflow: hidden; }
   .page-head__back { display: block; }
   .crumb { display: none; }
 
-  /* 배경은 화면 끝까지, 내용은 가운데 390 기둥. 크기는 폭 480(약 1.23배)까지만 키움.
-     --gx = 기둥 바깥 좌우 여백 (폭 480 이하에서는 0) */
+  /* 잇올 홈페이지(명예의 전당 등)와 같은 방식 — 1024px 미만은 모바일 화면이 화면 폭을 꽉 채움.
+     · 키비주얼·영상: 화면 폭에 비례해 통째로 커짐 (이미지처럼)
+     · 인터뷰 카드: 폭은 화면에 맞춰 늘어나고, 글자·간격은 폭 480(약 1.23배)까지만 커짐 (--ub) */
   .wrap { max-width: none; padding: 0; }
-  .page { --u: calc(min(100cqw, 480px) / 390); --gx: calc((100cqw - 390 * var(--u)) / 2); border-radius: 0; }
+  .page { --ub: calc(min(100cqw, 480px) / 390); --u: var(--ub); --gx: 0px; border-radius: 0; }
+  .kv { --u: calc(100cqw / 390); }
+  .video { --u: calc((100cqw - 40 * var(--ub)) / 350); }
   .page::after { display: none; }
   .pc-only { display: none; }
   .mo-only { display: revert; }
@@ -281,6 +284,11 @@ html:has(.modal[open]) { overflow: hidden; }
   .score { flex: none; gap: calc(8 * var(--u)); padding: calc(16 * var(--u)); }
   .score__title { padding-bottom: calc(8 * var(--u)); font-size: calc(14 * var(--u)); line-height: 1.429; letter-spacing: .0145em; }
   .score dl { gap: calc(4 * var(--u)); }
+}
+
+/* 태블릿 폭에서는 모바일 시안용 강제 줄바꿈을 풀어 자연스럽게 흐르게 함 */
+@media (min-width: 480px) and (max-width: 1023px) {
+  br.mo-only { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
