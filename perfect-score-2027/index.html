@@ -4,8 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>수능 만점자 스토리 | 2027학년도 수능 전과목 만점자 배출</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<title>수능 만점자 스토리 | 2027학년도 수능 전 과목 만점자 배출</title>
 <link rel="stylesheet" href="assets/gnb.css">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -366,9 +365,9 @@
 <div class="wrap">
 <main class="page">
   <!-- 배경 빛 번짐 (장식) -->
-  <img class="glow glow--pc1" src="assets/glow_pc_1.svg" width="775" height="866" alt="" aria-hidden="true">
-  <img class="glow glow--pc2" src="assets/glow_pc_2.svg" width="975" height="1107" alt="" aria-hidden="true">
-  <img class="glow glow--mo" src="assets/glow_mo.svg" width="740" height="720" alt="" aria-hidden="true">
+  <span class="glow glow--pc1" aria-hidden="true"></span>
+  <span class="glow glow--pc2" aria-hidden="true"></span>
+  <span class="glow glow--mo" aria-hidden="true"></span>
 
   <!-- ───────── 키비주얼 ───────── -->
   <section class="kv" aria-labelledby="kv-title">
@@ -391,17 +390,22 @@
       </button>
       <ul class="year__menu" id="year-menu" hidden>
         <li><a href="#top" aria-current="page">2027학년도 수능 만점자</a></li>
-        <li><a href="https://www.itall.com/glory_honor/perfect-story">2026학년도 수능 만점자</a></li>
+        <li><a href="../perfect-score-2026/index.html">2026학년도 수능 만점자</a></li>
       </ul>
     </div>
 
     <div class="kv__copy">
       <p class="kv__sub">2년 연속 수능 만점의 기록, 올해도 역시 잇올</p>
-      <h2 class="kv__title" id="kv-title">2027학년도 수능<br><em>전과목 만점자</em> 배출</h2>
-      <p class="kv__student"><span>최민서 학생</span><i aria-hidden="true"></i><span>잇올 스파르타 잠실센터</span></p>
+      <h2 class="kv__title" id="kv-title"><span class="kv__title-l1">2027학년도 수능</span><br><em>전 과목 만점자</em> 배출</h2>
+      <!-- 학생 정보: 센터 | 이름. 두 번째 줄은 만점자 2명 예시에서만 노출 -->
+      <ul class="kv__students">
+        <li class="kv__student"><span>잇올 스파르타 잠실센터</span><i aria-hidden="true"></i><span>최민서 학생</span></li>
+        <li class="kv__student kv__student--2"><span>잇올 스파르타 노량진센터 1관</span><i aria-hidden="true"></i><span>홍길동 학생</span></li>
+      </ul>
       <ul class="kv__notes">
-        <li>* 2026. 12. 11 수능 통지표 기준</li>
-        <li>* 최민서 학생: 국/수/화Ⅱ/생Ⅱ 만점 및 영/한 1등급</li>
+        <li class="kv__note-hang"><span>* 2년 연속 수능 만점:</span> <span>2026학년도 수능 자연계 백분위 만점<br class="mo-only">(잇올 스파르타 대전 유성센터 박정재),<br>2027학년도 수능 전과목 만점(잇올 스파르타 잠실센터 최민서)</span></li>
+        <li>* 최민서 학생: 국/수/화Ⅱ/생Ⅱ 만점(영/한 1등급)</li>
+        <li class="kv__note--2">* 박정재 학생: 국/수/화Ⅱ/생Ⅱ 만점 (영/한 1등급)</li>
       </ul>
     </div>
   </section>
@@ -409,6 +413,12 @@
   <div class="body">
     <!-- ───────── 인터뷰 영상 (공개 전: COMING SOON → 클릭 시 안내 모달) ───────── -->
     <section class="video-sec" aria-label="인터뷰 영상">
+      <!-- 학생 탭 — 만점자 2명 이상일 때만 노출 (만점자 2명 예시에서만 보임) -->
+      <div class="stabs" role="tablist" aria-label="만점자 선택" data-stabs>
+        <span class="stabs__ind" aria-hidden="true"></span>
+        <button class="stabs__tab is-on" type="button" role="tab" aria-selected="true" data-student="0"><b>최민서 학생</b><i aria-hidden="true"></i><span>잇올 스파르타 잠실센터</span></button>
+        <button class="stabs__tab" type="button" role="tab" aria-selected="false" data-student="1"><b>박정재 학생</b><i aria-hidden="true"></i><span>잇올 스파르타 노량진센터 1관</span></button>
+      </div>
       <button class="video" type="button" data-soon-open aria-haspopup="dialog" aria-label="인터뷰 영상 공개 예정 안내 보기">
         <img class="video__trophy" src="assets/trophy.webp" width="1200" height="1097" alt="" aria-hidden="true" loading="lazy">
         <img class="video__play" src="assets/ic_play.svg" width="72" height="72" alt="" aria-hidden="true">
@@ -432,7 +442,7 @@
       <header class="interview__head">
         <div class="interview__copy">
           <p class="badge"><b>최민서</b> 학생의 이야기</p>
-          <h2 class="interview__title" id="interview-title">탐구 3·4등급에서 <br class="pc-only"><em>수능 만점</em>까지,<br>잇올에서의 몰입과 성장</h2>
+          <h2 class="interview__title" id="interview-title">탐구 3·4등급에서 <em>수능 만점</em>까지,<br>잇올에서의 몰입과 성장</h2>
         </div>
         <div class="interview__photo"><img src="assets/student.webp" width="1200" height="800" alt="최민서 학생" loading="lazy"></div>
       </header>
@@ -441,6 +451,20 @@
     </section>
   </div>
 </main>
+</div>
+
+<!-- 상단 고정 학생 탭 — 원래 탭이 화면 위로 지나간 뒤, 위로 스크롤할 때 GNB 아래에 노출 / 아래로 스크롤하면 숨김 (만점자 2명 예시에서만) -->
+<div class="stabs stabs--fixed" role="tablist" aria-label="만점자 선택 (상단 고정)" data-stabs-fixed>
+  <span class="stabs__ind" aria-hidden="true"></span>
+  <button class="stabs__tab is-on" type="button" role="tab" aria-selected="true" data-student="0"><b>최민서 학생</b><i aria-hidden="true"></i><span>잇올 스파르타 잠실센터</span></button>
+  <button class="stabs__tab" type="button" role="tab" aria-selected="false" data-student="1"><b>박정재 학생</b><i aria-hidden="true"></i><span>잇올 스파르타 노량진센터 1관</span></button>
+</div>
+
+<!-- 시안 확인용 전환 탭 (왼쪽 아래) — 만점자 1명 / 2명 화면을 바꿔 봄. 실제 배포 시에는 제거 -->
+<div class="pv" role="group" aria-label="화면 예시 전환 (시안 확인용)" data-pv>
+  <span class="pv__ind" aria-hidden="true"></span>
+  <button class="pv__btn is-on" type="button" aria-pressed="true" data-students="1">만점자 1명</button>
+  <button class="pv__btn" type="button" aria-pressed="false" data-students="2">만점자 2명 예시</button>
 </div>
 
 <script src="app.js"></script>
