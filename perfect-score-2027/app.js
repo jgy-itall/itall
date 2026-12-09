@@ -128,7 +128,9 @@
     });
   });
 
-  /* ── 만점 기준 안내 툴팁: 버튼 바로 아래에 겹쳐서 노출 (딤 없음). 버튼 다시 클릭 / 바깥 클릭 / Esc 로 닫힘 ──
+  /* ── 만점 기준 안내 툴팁: 버튼 바로 아래에 겹쳐서 노출 (딤 없음) ──
+        PC(마우스): 버튼에 마우스를 올리면 열리고, 버튼·툴팁을 벗어나면 닫힘 (키보드는 포커스로 열림)
+        모바일(터치): 버튼을 누르면 열리고, 다시 누르거나 바깥을 누르면 닫힘. Esc 는 공통
         KV 는 넘치는 부분을 잘라내므로 툴팁은 .page 바로 아래에 있고, 열 때와 창 크기가 바뀔 때 버튼 아래로 위치를 맞춤 */
   var tip = document.getElementById('note-tip');
   var tipBtn = document.querySelector('[data-tip-open]');
@@ -161,7 +163,18 @@
       }
     };
     var tipOpen = function () { return tipBtn.getAttribute('aria-expanded') === 'true'; };
-    tipBtn.addEventListener('click', function () { setTip(!tipOpen()); });
+    var hoverMq = window.matchMedia('(hover: hover) and (min-width: 1024px)');
+    var leaveTimer = 0;
+    var hoverOpen = function () { clearTimeout(leaveTimer); if (!tipOpen()) setTip(true); };
+    var hoverClose = function () { clearTimeout(leaveTimer); leaveTimer = setTimeout(function () { if (tipOpen()) setTip(false); }, 150); };   /* 버튼 → 툴팁으로 옮겨 가는 틈을 기다림 */
+    [tipBtn, tip].forEach(function (el) {
+      el.addEventListener('mouseenter', function () { if (hoverMq.matches) hoverOpen(); });
+      el.addEventListener('mouseleave', function () { if (hoverMq.matches) hoverClose(); });
+    });
+    tipBtn.addEventListener('focus', function () { if (hoverMq.matches) hoverOpen(); });
+    tipBtn.addEventListener('blur', function () { if (hoverMq.matches) hoverClose(); });
+    /* 클릭: PC는 마우스를 올린 순간 이미 열려 있으므로 닫지 않고 열린 상태를 유지, 모바일은 여닫기 */
+    tipBtn.addEventListener('click', function () { if (hoverMq.matches) hoverOpen(); else setTip(!tipOpen()); });
     document.addEventListener('click', function (e) { if (tipOpen() && !tip.contains(e.target) && !tipBtn.contains(e.target)) setTip(false); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && tipOpen()) { setTip(false); tipBtn.focus(); } });
     window.addEventListener('resize', function () { if (tipOpen()) placeTip(); });

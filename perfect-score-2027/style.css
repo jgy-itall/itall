@@ -81,7 +81,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .glow--mo { display: none; background-image: url("assets/glow_mo.svg"); }
 
 /* ───────── 키비주얼 ───────── */
-.kv { position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: flex-start; height: calc(420 * var(--u)); padding: calc(80 * var(--u)) calc(180 * var(--u)) 0; overflow: hidden; }
+.kv { position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: flex-start; height: calc(420 * var(--u)); padding: calc(80 * var(--u)) calc(180 * var(--u)) 0; overflow: hidden; overflow: clip; /* clip: 안쪽으로 스크롤되지 않게 (포커스 이동 등으로 KV 안이 밀리는 것 방지) */ }
 /* 만점자 2명 예시: 학생 정보가 한 줄 늘어 키비주얼이 440 (문구는 세로 가운데) */
 .is-two .kv { height: calc(440 * var(--u)); padding-top: calc(62 * var(--u)); }
 .kv__bg { position: absolute; left: 0; top: calc(-126.6 * var(--u)); width: 100%; height: calc(717.2 * var(--u)); max-width: none; }
@@ -162,12 +162,12 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .modal__btn { width: 320px; max-width: 100%; height: 48px; border-radius: 8px; background: #0d0f14; color: #fff; font-size: 16px; font-weight: 500; line-height: 1.5; letter-spacing: .0057em; transition: background-color .15s ease; }
 .modal__btn:hover { background: #2a2c33; }
 /* 만점 기준 안내 툴팁 — 버튼 바로 아래에 겹쳐서 노출 (딤 없음). 흰색 90% + 배경 흐림 · 모서리 12 · 안쪽 16 · 위쪽 꼬리 14×12.
-   그림자는 내용 상자에만 줌 — 툴팁 전체에 filter 를 걸면 배경 흐림이 동작하지 않음.
+   그림자는 내용 상자에만 줌 — 툴팁 전체에 filter 를 걸면 배경 흐림이 동작하지 않음. 꼬리는 테두리로 그린 삼각형(배경 흐림 없음).
    위치(left · top)와 꼬리 위치(--tail-x)는 app.js 가 버튼에 맞춰 넣음. 두 번째 학생 줄은 만점자 2명 예시에서만 노출 */
 .tip { position: absolute; left: 0; top: 0; z-index: 6; width: max-content; padding-top: calc(12 * var(--u));
   opacity: 0; transform: translateY(calc(-4 * var(--u))); transition: opacity .2s var(--ease), transform .2s var(--ease); }
 .tip.is-open { opacity: 1; transform: none; }
-.tip::before { content: ""; position: absolute; left: var(--tail-x, calc(17 * var(--u))); top: 0; width: calc(14 * var(--u)); height: calc(12 * var(--u) + 1px); background: rgba(255, 255, 255, .9); clip-path: polygon(50% 0, 100% 100%, 0 100%); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.tip::before { content: ""; position: absolute; left: var(--tail-x, calc(17 * var(--u))); top: 0; width: 0; height: 0; border-left: calc(7 * var(--u)) solid transparent; border-right: calc(7 * var(--u)) solid transparent; border-bottom: calc(12 * var(--u)) solid rgba(255, 255, 255, .9); }
 .tip__list { display: flex; flex-direction: column; gap: calc(4 * var(--u)); padding: calc(16 * var(--u)); border-radius: calc(12 * var(--u)); background: rgba(255, 255, 255, .9); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: 0 calc(8 * var(--u)) calc(24 * var(--u)) rgba(0, 0, 0, .08);
   font-size: max(13px, calc(13 * var(--u))); font-weight: 400; line-height: 1.385; letter-spacing: .0194em; color: var(--text-normal); text-align: left; white-space: nowrap; }
 .tip__list li { display: flex; gap: calc(4 * var(--u)); }
