@@ -241,11 +241,12 @@ html:has(.modal[open]) { overflow: hidden; }
 .stabs__tab.is-on span { opacity: .8; }
 .stabs__tab:focus-visible { outline-offset: 2px; }
 
-/* 상단 고정 탭 — GNB 아래 16. 아래로 스크롤하면 위로 밀려 올라가며 숨고, 위로 스크롤하면 다시 내려옴 */
-.stabs--fixed { --u: 1px; position: fixed; left: 50%; top: var(--stabs-top, 16px); z-index: 90; width: 774px; max-width: calc(100% - 40px);
+/* 상단 고정 탭 — GNB 아래 16. 아래로 스크롤하면 위로 밀려 올라가며 숨고, 위로 스크롤하면 다시 내려옴.
+   본문 탭과 같은 폭·같은 가로 위치·같은 글자 크기 (폭·위치·--u 는 app.js 가 본문 탭에 맞춰 넣음). 높이만 PC 56 · MO 40 */
+.stabs--fixed { --u: 1px; position: fixed; left: 50%; top: var(--stabs-top, 16px); z-index: 90; width: 856px; max-width: calc(100% - 40px);
   opacity: 0; visibility: hidden; transform: translate(-50%, -24px); transition: opacity .25s var(--ease), transform .3s var(--ease), visibility 0s .3s; }
 .stabs--fixed.is-show { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition: opacity .25s var(--ease), transform .3s var(--ease), visibility 0s; }
-.stabs--fixed .stabs__tab { height: 56px; }
+.stabs--fixed .stabs__tab { height: calc(56 * var(--u)); }
 
 /* 시안 확인용 전환 탭 (왼쪽 아래 고정) */
 .pv { position: fixed; left: 24px; bottom: 24px; z-index: 95; display: flex; padding: 4px; border-radius: 9999px; background: rgba(13, 15, 20, .92); box-shadow: 0 8px 24px rgba(0, 0, 0, .18); }
@@ -364,7 +365,7 @@ html:has(.modal[open]) { overflow: hidden; }
   .stabs__tab i { display: none; }
   .stabs__tab span { font-size: calc(12 * var(--u)); line-height: 1.334; letter-spacing: .0252em; }
   .stabs--fixed { width: 350px; }
-  .stabs--fixed .stabs__tab { height: 40px; }
+  .stabs--fixed .stabs__tab { height: calc(40 * var(--u)); }
   .stabs--fixed .stabs__tab span { display: none; }
 
   .pv { left: 12px; bottom: 12px; }

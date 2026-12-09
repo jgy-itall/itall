@@ -196,6 +196,16 @@
       var hb = headBottom();
       var passed = mainTabs.getBoundingClientRect().bottom < hb;      /* 원래 탭이 GNB 위로 지나감 */
       fixedTabs.style.setProperty('--stabs-top', (hb + 16) + 'px');
+      /* 고정 탭을 본문 탭과 같은 폭·같은 가로 위치로 맞추고, 글자·높이도 본문 탭과 같은 비율로 맞춤
+         (본문 탭 높이 = 시안 PC 64 · MO 56). 본문 탭이 숨겨진 상태(만점자 1명)에서는 건드리지 않음 */
+      var mr = mainTabs.getBoundingClientRect();
+      if (mr.width > 0) {
+        var baseH = window.matchMedia('(max-width: 1023px)').matches ? 56 : 64;
+        fixedTabs.style.setProperty('--u', (mr.height / baseH) + 'px');
+        fixedTabs.style.width = mr.width + 'px';
+        fixedTabs.style.maxWidth = 'none';
+        fixedTabs.style.left = (mr.left + mr.width / 2) + 'px';
+      }
       fixedTabs.classList.toggle('is-show', root.classList.contains('is-two') && passed && dirUp);
     };
     window.addEventListener('scroll', updateFixed, { passive: true });
