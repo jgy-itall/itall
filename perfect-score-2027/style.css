@@ -235,9 +235,10 @@ html:has(.modal[open]) { overflow: hidden; }
   transition: background-color .25s var(--ease), border-color .25s var(--ease), color .25s var(--ease); }
 .stabs__tab.is-on { border-color: var(--text-normal); background: var(--text-normal); color: #fff; }
 .stabs__tab b { font-size: calc(22 * var(--u)); font-weight: 600; line-height: 1.45; letter-spacing: -.0194em; }
-.stabs__tab i { flex: none; width: 1px; height: calc(14 * var(--u)); background: var(--text-normal); transition: background-color .25s var(--ease); }
+.stabs__tab i { flex: none; width: 1px; height: calc(14 * var(--u)); background: var(--text-normal); opacity: .4; transition: background-color .25s var(--ease); }
 .stabs__tab.is-on i { background: #fff; }
-.stabs__tab span { font-size: calc(18 * var(--u)); font-weight: 500; line-height: 1.445; letter-spacing: -.0002em; }
+.stabs__tab span { font-size: calc(18 * var(--u)); font-weight: 500; line-height: 1.445; letter-spacing: -.0002em; transition: opacity .25s var(--ease); }
+.stabs__tab.is-on span { opacity: .8; }
 .stabs__tab:focus-visible { outline-offset: 2px; }
 
 /* 상단 고정 탭 — GNB 아래 16. 아래로 스크롤하면 위로 밀려 올라가며 숨고, 위로 스크롤하면 다시 내려옴 */
@@ -304,7 +305,8 @@ html:has(.modal[open]) { overflow: hidden; }
   .kv__title { margin-top: calc(-4 * var(--u)); }
   .kv__info { margin-top: calc(-4 * var(--u)); }
 
-  .year { position: relative; top: auto; right: auto; }
+  /* 드롭다운은 조작 버튼이라 KV처럼 화면 폭에 끝까지 비례해 커지지 않게 함 — 폭 600(약 1.54배)까지만 커짐 */
+  .year { --u: calc(min(100cqw, 600px) / 390); position: relative; top: auto; right: auto; }
   .year__btn { gap: calc(4 * var(--u)); padding: calc(6 * var(--u)) calc(8 * var(--u)) calc(6 * var(--u)) calc(16 * var(--u)); font-size: calc(14 * var(--u)); line-height: 1.429; letter-spacing: .0145em; }
   .year__menu { right: auto; left: 0; }
   .year__menu a { padding: calc(10 * var(--u)) calc(8 * var(--u)); font-size: calc(14 * var(--u)); line-height: 1.429; letter-spacing: .0145em; }
@@ -361,7 +363,7 @@ html:has(.modal[open]) { overflow: hidden; }
   .stabs__tab b { font-size: calc(15 * var(--u)); line-height: 1.6; letter-spacing: .0096em; }
   .stabs__tab i { display: none; }
   .stabs__tab span { font-size: calc(12 * var(--u)); line-height: 1.334; letter-spacing: .0252em; }
-  .stabs--fixed { width: 320px; }
+  .stabs--fixed { width: 350px; }
   .stabs--fixed .stabs__tab { height: 40px; }
   .stabs--fixed .stabs__tab span { display: none; }
 
