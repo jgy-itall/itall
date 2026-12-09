@@ -99,7 +99,8 @@
   .p26__ball--1 { left: calc(342 * var(--u)); top: calc(274 * var(--u)); width: calc(14 * var(--u)); height: calc(14 * var(--u)); }
   .p26__ball--2 { display: none; }
 
-  .p26 .year { position: absolute; top: calc(32 * var(--u)); left: max(calc(20 * var(--u)), calc(50% - 175 * var(--u))); right: auto; }
+  /* 모바일 드롭다운은 화면 가로 가운데 (시안 6216:12099) */
+  .p26 .year { position: absolute; top: calc(32 * var(--u)); left: 50%; right: auto; transform: translateX(-50%); }
 
   .p26__col { gap: calc(24 * var(--u)); width: auto; max-width: calc(350 * var(--u) + 40px); padding: calc(86 * var(--u)) calc(20 * var(--u)) calc(60 * var(--u)); }
   .p26-kv__sub { font-size: calc(18 * var(--u)); line-height: 1.445; letter-spacing: -.0002em; }
