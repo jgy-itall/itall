@@ -105,26 +105,28 @@
     });
   }
 
-  /* ── 영상 공개 예정 안내 모달: 확인 / 딤 클릭 / Esc 로 닫힘 ── */
-  var soon = document.getElementById('soon-modal');
-  var soonOpen = document.querySelector('[data-soon-open]');
-  if (soon && soonOpen && typeof soon.showModal === 'function') {
-    var closeSoon = function () {
-      soon.classList.remove('is-open');
-      setTimeout(function () { soon.close(); }, 200);
+  /* ── 안내 모달 (영상 공개 예정 · 만점 기준 안내): 확인 / 딤 클릭 / Esc 로 닫힘 ──
+        여는 버튼의 data-modal-open 값이 모달 id. 준비 전인 예시 학생 탭도 같은 방식으로 안내 모달을 엶 */
+  [].forEach.call(document.querySelectorAll('dialog.modal'), function (modal) {
+    if (typeof modal.showModal !== 'function') return;
+    var closeModal = function () {
+      modal.classList.remove('is-open');
+      setTimeout(function () { modal.close(); }, 200);
     };
-    soonOpen.addEventListener('click', function () {
-      soon.showModal();
-      requestAnimationFrame(function () { soon.classList.add('is-open'); });
+    [].forEach.call(document.querySelectorAll('[data-modal-open="' + modal.id + '"]'), function (opener) {
+      opener.addEventListener('click', function () {
+        modal.showModal();
+        requestAnimationFrame(function () { modal.classList.add('is-open'); });
+      });
     });
-    soon.querySelector('[data-soon-close]').addEventListener('click', closeSoon);
-    soon.addEventListener('cancel', function (e) { e.preventDefault(); closeSoon(); });
-    soon.addEventListener('click', function (e) {
-      var r = soon.getBoundingClientRect();
+    modal.querySelector('[data-modal-close]').addEventListener('click', closeModal);
+    modal.addEventListener('cancel', function (e) { e.preventDefault(); closeModal(); });
+    modal.addEventListener('click', function (e) {
+      var r = modal.getBoundingClientRect();
       var inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
-      if (e.target === soon && !inside) closeSoon();
+      if (e.target === modal && !inside) closeModal();
     });
-  }
+  });
 
   /* ── 학년도 드롭다운: 버튼 아래로 겹쳐 열림, 바깥 클릭 / Esc 로 닫힘 ── */
   var year = document.querySelector('[data-year]');
@@ -148,7 +150,7 @@
     });
     yearMenu.querySelector('[aria-current="page"]').addEventListener('click', function (e) { e.preventDefault(); setYear(false); });
   }
-  /* ── 학생 탭 (만점자 2명 이상일 때만 노출): 선택 표시 이동, 탭을 바꾸면 아코디언은 첫 문항만 펼친 상태로 초기화 ──
+  /* ── 학생 탭 (만점자 2명 이상일 때만 노출): 두 탭은 각각의 버튼(선택 시 색이 부드럽게 바뀜), 탭을 바꾸면 아코디언은 첫 문항만 펼친 상태로 초기화 ──
      두 번째 학생의 영상·인터뷰 원고는 아직 없어, 예시에서는 배지 이름만 바뀌고 본문은 같은 내용을 보여 줌 */
   var root = document.documentElement;
   var tabSets = [].slice.call(document.querySelectorAll('[data-stabs], [data-stabs-fixed]'));
@@ -157,7 +159,6 @@
   var badgeName = document.querySelector('.badge b');
   var selectStudent = function (i) {
     tabSets.forEach(function (set) {
-      set.style.setProperty('--i', i);
       [].forEach.call(set.querySelectorAll('.stabs__tab'), function (tab, n) {
         tab.classList.toggle('is-on', n === i);
         tab.setAttribute('aria-selected', String(n === i));
@@ -173,7 +174,7 @@
   tabSets.forEach(function (set) {
     set.addEventListener('click', function (e) {
       var tab = e.target.closest('.stabs__tab');
-      if (!tab) return;
+      if (!tab || tab.hasAttribute('data-modal-open')) return;   /* 준비 전인 예시 학생 탭: 안내 모달만 뜨고 전환하지 않음 */
       selectStudent(Number(tab.getAttribute('data-student')));
       /* 상단 고정 탭에서 바꾸면 해당 학생 내용의 처음(탭 위치)으로 이동 */
       if (set === fixedTabs && mainTabs) {

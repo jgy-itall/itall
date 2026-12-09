@@ -1,5 +1,5 @@
 /* 2027학년도 수능 만점자 인터뷰 랜딩 — 최종 시안 1안 (트로피)
-   Figma jJy9nFc5QsfAzKlv9sJHss · 최종본 6287:3272 — PC 6427:1588 (1216) · MO 6427:1816 (390) · 만점자 2명 PC 6427:2852 · MO 6427:3084
+   Figma jJy9nFc5QsfAzKlv9sJHss · v1.1 섹션 6578:5006 — PC 6578:5007 (1216) · MO 6578:5237 (390) · 만점자 2명 PC 6578:6280 · MO 6578:6512
    시안 1px = var(--u). PC는 콘텐츠 폭 1216 기준, 1024px 미만은 MO 390 기준으로 비례. */
 @font-face { font-family: "GmarketSans"; font-weight: 700; font-display: swap;
   src: url("assets/fonts/GmarketSansBold.woff") format("woff"); }
@@ -81,15 +81,15 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .glow--mo { display: none; background-image: url("assets/glow_mo.svg"); }
 
 /* ───────── 키비주얼 ───────── */
-.kv { position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: flex-start; height: calc(439 * var(--u)); padding: calc(80 * var(--u)) calc(180 * var(--u)) 0; overflow: hidden; }
-/* 만점자 2명 예시: 학생 정보·기준 표기가 한 줄씩 늘어 키비주얼이 480 */
-.is-two .kv { height: calc(480 * var(--u)); padding-top: calc(56 * var(--u)); }
-.kv__bg { position: absolute; left: 0; top: -28.83%; width: 100%; height: 163.38%; max-width: none; }
+.kv { position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: flex-start; height: calc(420 * var(--u)); padding: calc(80 * var(--u)) calc(180 * var(--u)) 0; overflow: hidden; }
+/* 만점자 2명 예시: 학생 정보가 한 줄 늘어 키비주얼이 440 (문구는 세로 가운데) */
+.is-two .kv { height: calc(440 * var(--u)); padding-top: calc(62 * var(--u)); }
+.kv__bg { position: absolute; left: 0; top: calc(-126.6 * var(--u)); width: 100%; height: calc(717.2 * var(--u)); max-width: none; }
 .kv__bg--flip { display: none; }
-.kv__trophy { position: absolute; left: calc(646 * var(--u)); top: calc(8 * var(--u)); width: calc(585.58 * var(--u)); height: calc(535.7 * var(--u)); max-width: none; object-fit: contain; }
+.kv__trophy { position: absolute; left: calc(665.7 * var(--u)); top: calc(8.2 * var(--u)); width: calc(565.9 * var(--u)); height: calc(517.7 * var(--u)); max-width: none; object-fit: contain; }
 .confetti { position: absolute; overflow: hidden; pointer-events: none; }
 .confetti img { position: absolute; max-width: none; }
-.confetti--pc1 { left: calc(502 * var(--u)); top: calc(-23 * var(--u)); width: calc(271 * var(--u)); height: calc(129 * var(--u)); }
+.confetti--pc1 { left: calc(543.5 * var(--u)); top: calc(-23 * var(--u)); width: calc(271 * var(--u)); height: calc(129 * var(--u)); }
 .confetti--pc1 img { left: 0; top: .26%; width: 230.19%; height: 304.23%; }
 .confetti--pc2 { left: calc(767 * var(--u)); top: calc(15 * var(--u)); width: calc(425 * var(--u)); height: calc(448 * var(--u)); }
 .confetti--pc2 img { left: -66.82%; top: .09%; width: 166.82%; height: 99.83%; }
@@ -103,17 +103,26 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .kv__students { display: flex; flex-direction: column; gap: calc(2 * var(--u)); }
 .kv__student { display: flex; align-items: center; gap: calc(12 * var(--u)); font-size: calc(24 * var(--u)); font-weight: 600; line-height: 1.45; letter-spacing: -.023em; color: var(--text-strong); white-space: nowrap; }
 .kv__student i { width: 1px; height: calc(16 * var(--u)); background: var(--text-strong); }
-.kv__notes { font-size: max(11px, calc(13 * var(--u))); line-height: 1.385; letter-spacing: .0194em; color: var(--neutral-30); white-space: nowrap; }
-.kv__note-hang { display: flex; gap: calc(2 * var(--u)); }
-.kv__student--2, .kv__note--2 { display: none; }
+.kv__student--2 { display: none; }
 .is-two .kv__student--2 { display: flex; }
-.is-two .kv__note--2 { display: list-item; }
+/* 만점 기준 안내 버튼 — 기본 회색, 마우스 호버·클릭 시 진한 색 (클릭 시 안내 모달) */
+.kv__info { display: inline-flex; align-items: center; gap: calc(4 * var(--u)); font-size: max(13px, calc(14 * var(--u))); font-weight: 600; line-height: 1.429; letter-spacing: .0145em; color: var(--text-neutral); white-space: nowrap; transition: color .2s var(--ease); }
+.kv__info svg { flex: none; width: 1.143em; height: 1.143em; }
+.kv__info:active, .kv__info:focus-visible { color: var(--text-strong); }
+@media (hover: hover) {
+  .kv__info:hover { color: var(--text-strong); }
+}
+/* 만점자 2명 예시 (PC): 트로피·색종이 위치 */
+@media (min-width: 1024px) {
+  .is-two .kv__trophy { left: calc(654.2 * var(--u)); width: calc(577.4 * var(--u)); height: calc(528.2 * var(--u)); }
+  .is-two .confetti--pc1 { left: calc(502 * var(--u)); }
+}
 
-/* 학년도 드롭다운 — 목록은 화면 위에 겹쳐서 열림 */
+/* 학년도 드롭다운 — 버튼은 검정 채움, 목록은 화면 위에 겹쳐서 열림 */
 .year { position: absolute; top: calc(24 * var(--u)); right: calc(32 * var(--u)); z-index: 5; }
-.year__btn { display: flex; align-items: center; gap: calc(8 * var(--u)); padding: calc(8 * var(--u)) calc(12 * var(--u)) calc(8 * var(--u)) calc(20 * var(--u)); border: 1px solid var(--neutral-60); border-radius: 9999px; background: #fff;
-  font-size: calc(16 * var(--u)); font-weight: 600; line-height: 1.5; letter-spacing: .0057em; color: var(--text-strong); white-space: nowrap; }
-.year__btn img { width: calc(24 * var(--u)); height: calc(24 * var(--u)); transition: transform .3s var(--ease); }
+.year__btn { display: flex; align-items: center; gap: calc(8 * var(--u)); padding: calc(8 * var(--u)) calc(12 * var(--u)) calc(8 * var(--u)) calc(20 * var(--u)); border: 1px solid var(--text-normal); border-radius: 9999px; background: var(--text-normal);
+  font-size: calc(16 * var(--u)); font-weight: 600; line-height: 1.5; letter-spacing: .0057em; color: #fff; white-space: nowrap; }
+.year__btn img { width: calc(24 * var(--u)); height: calc(24 * var(--u)); filter: brightness(0) invert(1); transition: transform .3s var(--ease); }
 .year__btn[aria-expanded="true"] img { transform: rotate(180deg); }
 .year__menu { position: absolute; top: calc(100% + calc(8 * var(--u))); right: 0; width: 100%; padding: calc(8 * var(--u)); border: 1px solid var(--line-normal); border-radius: calc(16 * var(--u)); background: #fff; box-shadow: 0 calc(8 * var(--u)) calc(24 * var(--u)) rgba(0, 0, 0, .06);
   opacity: 0; transform: translateY(calc(-4 * var(--u))); transition: opacity .2s var(--ease), transform .2s var(--ease); }
@@ -140,8 +149,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .video:active .video__play { transform: scale(.97); }
 .video:focus-visible { outline: 2px solid #fff; outline-offset: calc(-8 * var(--u)); }
 
-/* 안내 모달 — 공용 Modal/Alert 컴포넌트 규격 (PC 480 · MO 350, 고정 px) */
-.modal { position: fixed; inset: 0; margin: auto; width: 480px; max-width: calc(100% - 40px); height: fit-content; padding: 24px; border: 0; border-radius: 16px; background: #fff; box-shadow: 0 2px 8px rgba(165, 163, 171, .08); color: #0d0f14;
+/* 안내 모달 — 공용 Modal/Alert 컴포넌트 (이 페이지는 PC 500 · MO 350, 고정 px) */
+.modal { position: fixed; inset: 0; margin: auto; width: 500px; max-width: calc(100% - 40px); height: fit-content; padding: 24px; border: 0; border-radius: 16px; background: #fff; box-shadow: 0 2px 8px rgba(165, 163, 171, .08); color: #0d0f14;
   opacity: 0; transform: translateY(8px) scale(.98); transition: opacity .2s ease, transform .2s cubic-bezier(.2, .7, .2, 1); }
 .modal::backdrop { background: rgba(0, 0, 0, .6); opacity: 0; transition: opacity .2s ease; }
 .modal.is-open { opacity: 1; transform: none; }
@@ -152,6 +161,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .modal__footer { margin-top: 32px; display: flex; justify-content: center; }
 .modal__btn { width: 320px; max-width: 100%; height: 48px; border-radius: 8px; background: #0d0f14; color: #fff; font-size: 16px; font-weight: 500; line-height: 1.5; letter-spacing: .0057em; transition: background-color .15s ease; }
 .modal__btn:hover { background: #2a2c33; }
+/* 만점 기준 안내 모달 — 두 번째 학생 줄은 만점자 2명 예시에서만 노출, modal-br 은 모바일 폭 모달에서만 줄바꿈 */
+.modal-br { display: none; }
+.only-two { display: none; }
+.is-two .only-two { display: inline; }
 /* 모달이 열린 동안 뒤 화면 스크롤 막기 — 스크롤바 자리를 항상 남겨 두어 화면이 좌우로 밀리지 않게 함 */
 html { scrollbar-gutter: stable; }
 html:has(.modal[open]) { overflow: hidden; }
@@ -214,22 +227,21 @@ html:has(.modal[open]) { overflow: hidden; }
 .stable .is-final { background: var(--text-normal); border-bottom-color: var(--text-normal); color: var(--yellow-60); }
 .stable thead .is-final { background: var(--text-normal); color: #fff; }
 
-/* 학생 탭 — 만점자 2명 이상일 때만 노출 (선택 표시는 부드럽게 이동) */
+/* 학생 탭 — 만점자 2명 이상일 때만 노출. 두 탭은 각각의 버튼이며, 선택 시 색이 부드럽게 바뀜 */
 .video-sec { display: flex; flex-direction: column; gap: calc(20 * var(--u)); }
-.stabs { --i: 0; position: relative; display: none; grid-template-columns: 1fr 1fr; gap: calc(8 * var(--u)); padding: calc(8 * var(--u)); border-radius: calc(20 * var(--u)); background: #fff; box-shadow: 0 calc(8 * var(--u)) calc(24 * var(--u)) rgba(0, 0, 0, .06); }
+.stabs { display: none; grid-template-columns: 1fr 1fr; gap: calc(12 * var(--u)); }
 .is-two .stabs { display: grid; }
-.stabs__ind { position: absolute; left: calc(8 * var(--u)); top: calc(8 * var(--u)); bottom: calc(8 * var(--u)); width: calc((100% - 24 * var(--u)) / 2); border-radius: calc(16 * var(--u)); background: var(--text-normal);
-  transform: translateX(calc(var(--i) * (100% + 8 * var(--u)))); transition: transform .35s var(--ease); }
-.stabs__tab { position: relative; display: flex; align-items: center; justify-content: center; gap: calc(12 * var(--u)); min-width: 0; height: calc(64 * var(--u)); padding: 0 calc(16 * var(--u)); border-radius: calc(16 * var(--u)); color: var(--neutral-30); white-space: nowrap; transition: color .25s var(--ease); }
-.stabs__tab.is-on { color: #fff; }
+.stabs__tab { display: flex; align-items: center; justify-content: center; gap: calc(12 * var(--u)); min-width: 0; height: calc(64 * var(--u)); padding: 0 calc(16 * var(--u)); border: 1px solid var(--neutral-60); border-radius: calc(12 * var(--u)); background: #fff; box-shadow: 0 calc(8 * var(--u)) calc(24 * var(--u)) rgba(0, 0, 0, .08); color: var(--text-neutral); white-space: nowrap;
+  transition: background-color .25s var(--ease), border-color .25s var(--ease), color .25s var(--ease); }
+.stabs__tab.is-on { border-color: var(--text-normal); background: var(--text-normal); color: #fff; }
 .stabs__tab b { font-size: calc(22 * var(--u)); font-weight: 600; line-height: 1.45; letter-spacing: -.0194em; }
-.stabs__tab i { flex: none; width: 1px; height: calc(14 * var(--u)); background: currentColor; }
+.stabs__tab i { flex: none; width: 1px; height: calc(14 * var(--u)); background: var(--text-normal); transition: background-color .25s var(--ease); }
+.stabs__tab.is-on i { background: #fff; }
 .stabs__tab span { font-size: calc(18 * var(--u)); font-weight: 500; line-height: 1.445; letter-spacing: -.0002em; }
-.stabs__tab:focus-visible { outline-offset: -2px; }
-.stabs__tab.is-on:focus-visible { outline-color: #fff; }
+.stabs__tab:focus-visible { outline-offset: 2px; }
 
 /* 상단 고정 탭 — GNB 아래 16. 아래로 스크롤하면 위로 밀려 올라가며 숨고, 위로 스크롤하면 다시 내려옴 */
-.stabs--fixed { --u: 1px; position: fixed; left: 50%; top: var(--stabs-top, 16px); z-index: 90; width: 774px; max-width: calc(100% - 40px); box-shadow: 0 8px 24px rgba(0, 0, 0, .08);
+.stabs--fixed { --u: 1px; position: fixed; left: 50%; top: var(--stabs-top, 16px); z-index: 90; width: 774px; max-width: calc(100% - 40px);
   opacity: 0; visibility: hidden; transform: translate(-50%, -24px); transition: opacity .25s var(--ease), transform .3s var(--ease), visibility 0s .3s; }
 .stabs--fixed.is-show { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition: opacity .25s var(--ease), transform .3s var(--ease), visibility 0s; }
 .stabs--fixed .stabs__tab { height: 56px; }
@@ -262,20 +274,21 @@ html:has(.modal[open]) { overflow: hidden; }
   .glow--pc1, .glow--pc2 { display: none; }
   .glow--mo { display: block; left: calc(var(--gx) - 340 * var(--u)); top: calc(1201 * var(--u)); width: calc(740 * var(--u)); height: calc(720 * var(--u)); }
 
-  .kv { display: flex; align-items: flex-start; justify-content: flex-start; gap: calc(16 * var(--u)); height: auto; padding: calc(32 * var(--u)) calc(var(--gx) + 20 * var(--u)) calc(243 * var(--u)); background: #f4f1f1; }
+  /* --th: 문구 아래 트로피 영역 높이 (1명 230 · 2명 223). 트로피·색종이는 이 영역의 위쪽 기준으로 놓임 */
+  .kv { --th: 230; display: flex; align-items: flex-start; justify-content: flex-start; gap: calc(20 * var(--u)); height: auto; padding: calc(32 * var(--u)) calc(var(--gx) + 20 * var(--u)) calc((20 + var(--th)) * var(--u)); background: #f4f1f1; }
   .kv__bg { left: .03%; top: calc(-25.5 * var(--u)); width: 143.35%; height: calc(188.4 * var(--u)); }
-  .kv__bg--flip { display: block; left: -43.26%; top: auto; bottom: calc(-45.7 * var(--u)); width: 143.35%; height: calc(341 * var(--u)); transform: rotate(180deg); }
-  .kv__trophy { left: calc(var(--gx) + 47.45 * var(--u)); top: auto; bottom: calc(-39.02 * var(--u)); width: calc(295.11 * var(--u)); height: calc(271.02 * var(--u)); }
+  .kv__bg--flip { display: block; left: -43.26%; top: auto; bottom: calc((var(--th) - 268.7) * var(--u)); width: 143.35%; height: calc(341 * var(--u)); transform: rotate(180deg); }
+  .kv__trophy { left: calc(var(--gx) + 39.6 * var(--u)); top: auto; bottom: calc((var(--th) - 276.4) * var(--u)); width: calc(310.7 * var(--u)); height: calc(285.4 * var(--u)); }
   .confetti--pc1, .confetti--pc2 { display: none; }
   .confetti--mo1, .confetti--mo2, .confetti--mo3, .confetti--mo4 { display: block; }
-  .confetti--mo1 { left: var(--gx); bottom: calc(143 * var(--u)); width: calc(53 * var(--u)); height: calc(58 * var(--u)); overflow: visible; }
+  .confetti--mo1 { left: var(--gx); bottom: calc((var(--th) - 80) * var(--u)); width: calc(53 * var(--u)); height: calc(58 * var(--u)); overflow: visible; }
   .confetti__turn { position: absolute; left: 50%; top: 50%; width: calc(58 * var(--u)); height: calc(53 * var(--u)); margin: calc(-26.5 * var(--u)) 0 0 calc(-29 * var(--u)); overflow: hidden; transform: rotate(90deg) scaleY(-1); }
   .confetti--mo1 img { left: -88.04%; top: 0; width: 515.24%; height: 356.45%; }
-  .confetti--mo2 { left: calc(var(--gx) + 48 * var(--u)); bottom: calc(47 * var(--u)); width: calc(50 * var(--u)); height: calc(67 * var(--u)); }
+  .confetti--mo2 { left: calc(var(--gx) + 48 * var(--u)); bottom: calc((var(--th) - 176) * var(--u)); width: calc(50 * var(--u)); height: calc(67 * var(--u)); }
   .confetti--mo2 img { left: -254.9%; top: 0; width: 566.39%; height: 266.27%; }
-  .confetti--mo3 { left: calc(var(--gx) + 295.95 * var(--u)); bottom: calc(143.5 * var(--u)); width: calc(104.11 * var(--u)); height: calc(77.5 * var(--u)); }
+  .confetti--mo3 { left: calc(var(--gx) + 295.95 * var(--u)); bottom: calc((var(--th) - 79.5) * var(--u)); width: calc(104.11 * var(--u)); height: calc(77.5 * var(--u)); }
   .confetti--mo3 img { left: -214.95%; top: 0; width: 314.66%; height: 266.27%; }
-  .confetti--mo4 { left: calc(var(--gx) + 150 * var(--u)); bottom: calc(13 * var(--u)); width: calc(167 * var(--u)); height: calc(101 * var(--u)); }
+  .confetti--mo4 { left: calc(var(--gx) + 150 * var(--u)); bottom: calc((var(--th) - 210) * var(--u)); width: calc(167 * var(--u)); height: calc(101 * var(--u)); }
   .confetti--mo4 img { left: -51.16%; top: -57.86%; width: 151.02%; height: 157.86%; }
 
   .kv__copy { gap: calc(12 * var(--u)); }
@@ -283,14 +296,13 @@ html:has(.modal[open]) { overflow: hidden; }
   .kv__title { font-size: calc(40 * var(--u)); letter-spacing: -.02em; }
   .kv__student { gap: calc(8 * var(--u)); font-size: calc(16 * var(--u)); line-height: 1.5; letter-spacing: .0057em; }
   .kv__student i { height: calc(12 * var(--u)); }
-  .kv__notes { color: var(--neutral-30); }
 
   /* 중앙 정렬 KV — Figma 6287:3500 (MO 390)
-     드롭다운 위 24 · 드롭다운↔문구 16 · 서브↔메인 8 · 메인↔학생정보 12 · 학생정보↔기준표기 8 */
+     드롭다운 위 24 · 드롭다운↔문구 20 · 서브↔메인 8 · 메인↔학생정보 12 · 학생정보↔만점 기준 안내 8 */
   .kv { align-items: center; padding-top: calc(24 * var(--u)); }
   .kv__copy { align-items: center; text-align: center; }
   .kv__title { margin-top: calc(-4 * var(--u)); }
-  .kv__notes { margin-top: calc(-4 * var(--u)); }
+  .kv__info { margin-top: calc(-4 * var(--u)); }
 
   .year { position: relative; top: auto; right: auto; }
   .year__btn { gap: calc(4 * var(--u)); padding: calc(6 * var(--u)) calc(8 * var(--u)) calc(6 * var(--u)) calc(16 * var(--u)); font-size: calc(14 * var(--u)); line-height: 1.429; letter-spacing: .0145em; }
@@ -308,6 +320,7 @@ html:has(.modal[open]) { overflow: hidden; }
   .video__title { font-size: calc(24 * var(--u)); }
 
   .modal { width: 350px; padding: 32px 20px 20px; }
+  .modal-br { display: inline; }
   .modal__title { font-size: 18px; line-height: 1.445; letter-spacing: -.0002em; }
   .modal__desc { font-size: 13px; line-height: 1.385; letter-spacing: .0194em; }
   .modal__btn { width: 100%; }
@@ -338,17 +351,17 @@ html:has(.modal[open]) { overflow: hidden; }
   .stable td { font-size: calc(14 * var(--u)); line-height: 1.429; letter-spacing: .0145em; }
 
   /* 만점자 2명 예시 (MO) */
-  .is-two .kv { height: auto; padding-top: calc(24 * var(--u)); }
+  .is-two .kv { --th: 223; height: auto; padding-top: calc(24 * var(--u)); }
+  /* 만점자 2명 예시: 트로피 아래쪽이 학생 탭 쪽으로 자연스럽게 이어지도록 배경색 그라데이션 */
+  .is-two .kv::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: calc(21 * var(--u)); background: linear-gradient(180deg, rgba(243, 240, 240, 0), #f3f0f0); pointer-events: none; }
   .kv__students { align-items: center; gap: 0; }
-  .kv__note-hang { display: block; }
   .video-sec { gap: calc(12 * var(--u)); }
-  .stabs { gap: calc(4 * var(--u)); padding: calc(4 * var(--u)); border-radius: calc(12 * var(--u)); }
-  .stabs__ind { left: calc(4 * var(--u)); top: calc(4 * var(--u)); bottom: calc(4 * var(--u)); width: calc((100% - 12 * var(--u)) / 2); border-radius: calc(8 * var(--u)); transform: translateX(calc(var(--i) * (100% + 4 * var(--u)))); }
+  .stabs { gap: calc(8 * var(--u)); }
   .stabs__tab { flex-direction: column; gap: 0; height: calc(56 * var(--u)); padding: 0 calc(4 * var(--u)); border-radius: calc(8 * var(--u)); }
   .stabs__tab b { font-size: calc(15 * var(--u)); line-height: 1.6; letter-spacing: .0096em; }
   .stabs__tab i { display: none; }
   .stabs__tab span { font-size: calc(12 * var(--u)); line-height: 1.334; letter-spacing: .0252em; }
-  .stabs--fixed { width: 320px; box-shadow: 0 8px 24px rgba(0, 0, 0, .15); }
+  .stabs--fixed { width: 320px; }
   .stabs--fixed .stabs__tab { height: 40px; }
   .stabs--fixed .stabs__tab span { display: none; }
 
