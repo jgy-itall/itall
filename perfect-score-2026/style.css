@@ -102,9 +102,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 /* 학년도 드롭다운 — 목록은 화면 위에 겹쳐서 열림 */
 .year { position: absolute; top: calc(24 * var(--u)); right: calc(32 * var(--u)); z-index: 5; }
-.year__btn { display: flex; align-items: center; gap: calc(8 * var(--u)); padding: calc(8 * var(--u)) calc(12 * var(--u)) calc(8 * var(--u)) calc(20 * var(--u)); border: 1px solid var(--neutral-60); border-radius: 9999px; background: #fff;
-  font-size: calc(16 * var(--u)); font-weight: 600; line-height: 1.5; letter-spacing: .0057em; color: var(--text-strong); white-space: nowrap; }
-.year__btn img { width: calc(24 * var(--u)); height: calc(24 * var(--u)); transition: transform .3s var(--ease); }
+.year__btn { display: flex; align-items: center; gap: calc(8 * var(--u)); padding: calc(8 * var(--u)) calc(12 * var(--u)) calc(8 * var(--u)) calc(20 * var(--u)); border: 1px solid var(--text-normal); border-radius: 9999px; background: var(--text-normal);
+  font-size: calc(16 * var(--u)); font-weight: 600; line-height: 1.5; letter-spacing: .0057em; color: #fff; white-space: nowrap; }
+.year__btn img { width: calc(24 * var(--u)); height: calc(24 * var(--u)); filter: brightness(0) invert(1); transition: transform .3s var(--ease); }
 .year__btn[aria-expanded="true"] img { transform: rotate(180deg); }
 .year__menu { position: absolute; top: calc(100% + calc(8 * var(--u))); right: 0; width: 100%; padding: calc(8 * var(--u)); border: 1px solid var(--line-normal); border-radius: calc(16 * var(--u)); background: #fff; box-shadow: 0 calc(8 * var(--u)) calc(24 * var(--u)) rgba(0, 0, 0, .06);
   opacity: 0; transform: translateY(calc(-4 * var(--u))); transition: opacity .2s var(--ease), transform .2s var(--ease); }
