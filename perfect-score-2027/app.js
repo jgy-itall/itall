@@ -105,7 +105,7 @@
     });
   }
 
-  /* ── 안내 모달 (영상 공개 예정 · 만점 기준 안내): 확인 / 딤 클릭 / Esc 로 닫힘 ──
+  /* ── 안내 모달 (영상 공개 예정): 확인 / 딤 클릭 / Esc 로 닫힘 ──
         여는 버튼의 data-modal-open 값이 모달 id. 준비 전인 예시 학생 탭도 같은 방식으로 안내 모달을 엶 */
   [].forEach.call(document.querySelectorAll('dialog.modal'), function (modal) {
     if (typeof modal.showModal !== 'function') return;
@@ -127,6 +127,46 @@
       if (e.target === modal && !inside) closeModal();
     });
   });
+
+  /* ── 만점 기준 안내 툴팁: 버튼 바로 아래에 겹쳐서 노출 (딤 없음). 버튼 다시 클릭 / 바깥 클릭 / Esc 로 닫힘 ──
+        KV 는 넘치는 부분을 잘라내므로 툴팁은 .page 바로 아래에 있고, 열 때와 창 크기가 바뀔 때 버튼 아래로 위치를 맞춤 */
+  var tip = document.getElementById('note-tip');
+  var tipBtn = document.querySelector('[data-tip-open]');
+  if (tip && tipBtn) {
+    var pageEl = document.querySelector('.page');
+    var placeTip = function () {
+      var pr = pageEl.getBoundingClientRect(), br = tipBtn.getBoundingClientRect();
+      var mo = window.matchMedia('(max-width: 1023px)').matches;
+      var u = mo ? Math.min(pr.width, 600) / 390 : pr.width / 1216;
+      var left;
+      if (mo) {                                   /* 모바일: 화면 가운데, 꼬리는 버튼 가운데를 가리킴 */
+        left = (pr.width - tip.offsetWidth) / 2;
+        tip.style.setProperty('--tail-x', (br.left + br.width / 2 - pr.left - left - 7 * u) + 'px');
+      } else {                                    /* PC: 버튼 왼쪽에 맞춤, 꼬리는 아이콘 아래 */
+        left = br.left - pr.left - 16 * u;
+        tip.style.removeProperty('--tail-x');
+      }
+      tip.style.left = left + 'px';
+      tip.style.top = (br.bottom - pr.top + 4 * u) + 'px';
+    };
+    var setTip = function (open) {
+      tipBtn.setAttribute('aria-expanded', String(open));
+      if (open) {
+        tip.hidden = false;
+        placeTip();
+        requestAnimationFrame(function () { tip.classList.add('is-open'); });
+      } else {
+        tip.classList.remove('is-open');
+        setTimeout(function () { if (tipBtn.getAttribute('aria-expanded') === 'false') tip.hidden = true; }, 200);
+      }
+    };
+    var tipOpen = function () { return tipBtn.getAttribute('aria-expanded') === 'true'; };
+    tipBtn.addEventListener('click', function () { setTip(!tipOpen()); });
+    document.addEventListener('click', function (e) { if (tipOpen() && !tip.contains(e.target) && !tipBtn.contains(e.target)) setTip(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && tipOpen()) { setTip(false); tipBtn.focus(); } });
+    window.addEventListener('resize', function () { if (tipOpen()) placeTip(); });
+    document.addEventListener('pv:change', function () { if (tipOpen()) placeTip(); });
+  }
 
   /* ── 학년도 드롭다운: 버튼 아래로 겹쳐 열림, 바깥 클릭 / Esc 로 닫힘 ── */
   var year = document.querySelector('[data-year]');
@@ -184,15 +224,12 @@
     });
   });
 
-  /* ── 상단 고정 탭: 원래 탭이 GNB 위로 지나간 뒤, 위로 스크롤하면 노출 / 아래로 스크롤하면 숨김.
+  /* ── 상단 고정 탭: 원래 탭이 GNB 위로 지나간 뒤에는 스크롤 방향과 관계없이 계속 노출.
         탭의 원래 위치로 돌아오면 고정 탭은 사라지고 원래 위치의 탭이 그대로 보임 ── */
   var siteHead = document.querySelector('.site-head');
   function headBottom() { return siteHead ? Math.max(0, siteHead.getBoundingClientRect().bottom) : 0; }
   if (mainTabs && fixedTabs) {
-    var lastY = window.scrollY, dirUp = false;
     var updateFixed = function () {
-      var y = window.scrollY;
-      if (Math.abs(y - lastY) > 4) { dirUp = y < lastY; lastY = y; }
       var hb = headBottom();
       var passed = mainTabs.getBoundingClientRect().bottom < hb;      /* 원래 탭이 GNB 위로 지나감 */
       fixedTabs.style.setProperty('--stabs-top', (hb + 16) + 'px');
@@ -206,7 +243,7 @@
         fixedTabs.style.maxWidth = 'none';
         fixedTabs.style.left = (mr.left + mr.width / 2) + 'px';
       }
-      fixedTabs.classList.toggle('is-show', root.classList.contains('is-two') && passed && dirUp);
+      fixedTabs.classList.toggle('is-show', root.classList.contains('is-two') && passed);
     };
     window.addEventListener('scroll', updateFixed, { passive: true });
     window.addEventListener('resize', updateFixed);

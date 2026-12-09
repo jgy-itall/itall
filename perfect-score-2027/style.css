@@ -105,10 +105,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .kv__student i { width: 1px; height: calc(16 * var(--u)); background: var(--text-strong); }
 .kv__student--2 { display: none; }
 .is-two .kv__student--2 { display: flex; }
-/* 만점 기준 안내 버튼 — 기본 회색, 마우스 호버·클릭 시 진한 색 (클릭 시 안내 모달) */
+/* 만점 기준 안내 버튼 — 기본 회색, 마우스 호버·클릭 시 진한 색 (클릭 시 버튼 아래에 툴팁, 열린 동안 진한 색 유지) */
 .kv__info { display: inline-flex; align-items: center; gap: calc(4 * var(--u)); font-size: max(13px, calc(14 * var(--u))); font-weight: 600; line-height: 1.429; letter-spacing: .0145em; color: var(--text-neutral); white-space: nowrap; transition: color .2s var(--ease); }
 .kv__info svg { flex: none; width: 1.143em; height: 1.143em; }
-.kv__info:active, .kv__info:focus-visible { color: var(--text-strong); }
+.kv__info:active, .kv__info:focus-visible, .kv__info[aria-expanded="true"] { color: var(--text-strong); }
 @media (hover: hover) {
   .kv__info:hover { color: var(--text-strong); }
 }
@@ -161,8 +161,20 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .modal__footer { margin-top: 32px; display: flex; justify-content: center; }
 .modal__btn { width: 320px; max-width: 100%; height: 48px; border-radius: 8px; background: #0d0f14; color: #fff; font-size: 16px; font-weight: 500; line-height: 1.5; letter-spacing: .0057em; transition: background-color .15s ease; }
 .modal__btn:hover { background: #2a2c33; }
-/* 만점 기준 안내 모달 — 두 번째 학생 줄은 만점자 2명 예시에서만 노출, modal-br 은 모바일 폭 모달에서만 줄바꿈 */
-.modal-br { display: none; }
+/* 만점 기준 안내 툴팁 — 버튼 바로 아래에 겹쳐서 노출 (딤 없음). 흰색 90% + 배경 흐림 · 모서리 12 · 안쪽 16 · 위쪽 꼬리 14×12.
+   그림자는 내용 상자에만 줌 — 툴팁 전체에 filter 를 걸면 배경 흐림이 동작하지 않음.
+   위치(left · top)와 꼬리 위치(--tail-x)는 app.js 가 버튼에 맞춰 넣음. 두 번째 학생 줄은 만점자 2명 예시에서만 노출 */
+.tip { position: absolute; left: 0; top: 0; z-index: 6; width: max-content; padding-top: calc(12 * var(--u));
+  opacity: 0; transform: translateY(calc(-4 * var(--u))); transition: opacity .2s var(--ease), transform .2s var(--ease); }
+.tip.is-open { opacity: 1; transform: none; }
+.tip::before { content: ""; position: absolute; left: var(--tail-x, calc(17 * var(--u))); top: 0; width: calc(14 * var(--u)); height: calc(12 * var(--u) + 1px); background: rgba(255, 255, 255, .9); clip-path: polygon(50% 0, 100% 100%, 0 100%); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.tip__list { display: flex; flex-direction: column; gap: calc(4 * var(--u)); padding: calc(16 * var(--u)); border-radius: calc(12 * var(--u)); background: rgba(255, 255, 255, .9); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: 0 calc(8 * var(--u)) calc(24 * var(--u)) rgba(0, 0, 0, .08);
+  font-size: max(13px, calc(13 * var(--u))); font-weight: 400; line-height: 1.385; letter-spacing: .0194em; color: var(--text-normal); text-align: left; white-space: nowrap; }
+.tip__list li { display: flex; gap: calc(4 * var(--u)); }
+.tip__list li::before { content: "*"; flex: none; }
+.tip-br { display: none; }
+.tip__two { display: none !important; }
+.is-two .tip__two { display: flex !important; }
 .only-two { display: none; }
 .is-two .only-two { display: inline; }
 /* 모달이 열린 동안 뒤 화면 스크롤 막기 — 스크롤바 자리를 항상 남겨 두어 화면이 좌우로 밀리지 않게 함 */
@@ -241,7 +253,7 @@ html:has(.modal[open]) { overflow: hidden; }
 .stabs__tab.is-on span { opacity: .8; }
 .stabs__tab:focus-visible { outline-offset: 2px; }
 
-/* 상단 고정 탭 — GNB 아래 16. 아래로 스크롤하면 위로 밀려 올라가며 숨고, 위로 스크롤하면 다시 내려옴.
+/* 상단 고정 탭 — GNB 아래 16. 원래 탭이 화면 위로 지나간 뒤에는 스크롤 방향과 관계없이 계속 노출하고, 원래 위치로 돌아오면 사라짐.
    본문 탭과 같은 폭·같은 가로 위치·같은 글자 크기 (폭·위치·--u 는 app.js 가 본문 탭에 맞춰 넣음). 높이만 PC 56 · MO 40 */
 .stabs--fixed { --u: 1px; position: fixed; left: 50%; top: var(--stabs-top, 16px); z-index: 90; width: 856px; max-width: calc(100% - 40px);
   opacity: 0; visibility: hidden; transform: translate(-50%, -24px); transition: opacity .25s var(--ease), transform .3s var(--ease), visibility 0s .3s; }
@@ -323,7 +335,9 @@ html:has(.modal[open]) { overflow: hidden; }
   .video__title { font-size: calc(24 * var(--u)); }
 
   .modal { width: 350px; padding: 32px 20px 20px; }
-  .modal-br { display: inline; }
+  /* 툴팁(모바일): 화면 가운데 · 폭 350 기준, 드롭다운과 같이 화면 폭 600까지만 커짐 */
+  .tip { --u: calc(min(100cqw, 600px) / 390); width: calc(350 * var(--u)); max-width: calc(100% - 40px); }
+  .tip-br { display: inline; }
   .modal__title { font-size: 18px; line-height: 1.445; letter-spacing: -.0002em; }
   .modal__desc { font-size: 13px; line-height: 1.385; letter-spacing: .0194em; }
   .modal__btn { width: 100%; }
