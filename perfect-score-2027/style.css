@@ -83,28 +83,43 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* ───────── 키비주얼 ───────── */
 .kv { position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: flex-start; height: calc(420 * var(--u)); padding: calc(80 * var(--u)) calc(180 * var(--u)) 0; overflow: hidden; overflow: clip; /* clip: 안쪽으로 스크롤되지 않게 (포커스 이동 등으로 KV 안이 밀리는 것 방지) */ }
 /* 만점자 2명 예시: 학생 정보가 한 줄 늘어 키비주얼이 440 (문구는 세로 가운데) */
-.is-two .kv { height: calc(440 * var(--u)); padding-top: calc(62 * var(--u)); }
+.is-two .kv { height: calc(440 * var(--u)); padding-top: calc(75 * var(--u)); }
 .kv__bg { position: absolute; left: 0; top: calc(-126.6 * var(--u)); width: 100%; height: calc(717.2 * var(--u)); max-width: none; }
 .kv__bg--flip { display: none; }
-.kv__trophy { position: absolute; left: calc(665.7 * var(--u)); top: calc(8.2 * var(--u)); width: calc(565.9 * var(--u)); height: calc(517.7 * var(--u)); max-width: none; object-fit: contain; }
+.kv__trophy { position: absolute; left: calc(572.2 * var(--u)); top: calc(8.2 * var(--u)); width: calc(565.9 * var(--u)); height: calc(517.7 * var(--u)); max-width: none; object-fit: contain; }
 .confetti { position: absolute; overflow: hidden; pointer-events: none; }
 .confetti img { position: absolute; max-width: none; }
-.confetti--pc1 { left: calc(543.5 * var(--u)); top: calc(-23 * var(--u)); width: calc(271 * var(--u)); height: calc(129 * var(--u)); }
+.confetti--pc1 { left: calc(450.1 * var(--u)); top: calc(-23 * var(--u)); width: calc(271 * var(--u)); height: calc(129 * var(--u)); }
 .confetti--pc1 img { left: 0; top: .26%; width: 230.19%; height: 304.23%; }
-.confetti--pc2 { left: calc(767 * var(--u)); top: calc(15 * var(--u)); width: calc(425 * var(--u)); height: calc(448 * var(--u)); }
+.confetti--pc2 { left: calc(654 * var(--u)); top: calc(-32.4 * var(--u)); width: calc(425 * var(--u)); height: calc(448 * var(--u)); }
 .confetti--pc2 img { left: -66.82%; top: .09%; width: 166.82%; height: 99.83%; }
-.confetti--mo1, .confetti--mo2, .confetti--mo3, .confetti--mo4 { display: none; }
+/* v1.3 추가 색종이 — Figma 이미지 자르기(회전 포함)를 그대로 옮김: 조각 상자 크기의 이미지를 matrix 로 돌려 놓음 */
+.confetti--sk img { left: 0; top: 0; width: 100%; height: 100%; transform-origin: 0 0; }
+.confetti--pc3, .confetti--pc4 { width: calc(75 * var(--u)); height: calc(84 * var(--u)); }
+.confetti--pc3 { left: calc(1058 * var(--u)); top: calc(324 * var(--u)); }
+.confetti--pc4 { left: calc(1133 * var(--u)); top: calc(225 * var(--u)); }
+.confetti--pc5 { left: calc(455 * var(--u)); top: calc(295 * var(--u)); width: calc(168 * var(--u)); height: calc(103 * var(--u)); }
+.confetti--pc3 img { transform: translate(-613.65%, 236.1%) matrix(8.7974, -3.4666, 1.9502, 4.9523, 0, 0); }
+.confetti--pc4 img, .confetti--mo5 img { transform: translate(-487.57%, 145.46%) matrix(8.7974, -3.4666, 1.9502, 4.9523, 0, 0); }
+.confetti--pc5 img { transform: translate(-46.77%, -222.68%) matrix(2.605, 2.4308, -2.4941, 2.6727, 0, 0); }
+.confetti--mo1, .confetti--mo2, .confetti--mo3, .confetti--mo4, .confetti--mo5 { display: none; }
 
 .kv__copy { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: calc(16 * var(--u)); }
 .kv__sub { font-size: calc(28 * var(--u)); font-weight: 600; line-height: 1.358; letter-spacing: -.0236em; color: var(--text-normal); white-space: nowrap; }
-.kv__title { font-family: "GmarketSans", "Pretendard Variable", sans-serif; font-size: calc(56 * var(--u)); font-weight: 700; line-height: 1.24; letter-spacing: -.01em; color: var(--text-strong); white-space: nowrap; }
+.kv__title { font-family: "GmarketSans", "Pretendard Variable", sans-serif; font-size: calc(62 * var(--u)); font-weight: 700; line-height: 1.24; letter-spacing: -.04em; color: var(--text-strong); white-space: nowrap; }
 .kv__title em { font-style: normal; color: var(--primary-strong); }
-.kv__title-l1 { letter-spacing: .02em; }
-.kv__students { display: flex; flex-direction: column; gap: calc(2 * var(--u)); }
-.kv__student { display: flex; align-items: center; gap: calc(12 * var(--u)); font-size: calc(24 * var(--u)); font-weight: 600; line-height: 1.45; letter-spacing: -.023em; color: var(--text-strong); white-space: nowrap; }
-.kv__student i { width: 1px; height: calc(16 * var(--u)); background: var(--text-strong); }
-.kv__student--2 { display: none; }
-.is-two .kv__student--2 { display: flex; }
+/* 1명 / 2명 문구 전환 */
+.only-one { display: inline; }
+.is-two .only-one { display: none; }
+/* 만점자 2명: 「2027학년도 수능」 56 · 「만점자 2명 배출」 63 */
+.is-two .kv__title { font-size: calc(56 * var(--u)); padding-bottom: calc(2 * var(--u)); /* 두 줄 글자 크기가 달라 시안 상자 높이(150)에 맞춤 */ }
+.is-two .kv__title-l1 { letter-spacing: .02em; }
+.is-two .kv__title-l2 { font-size: 1.125em; letter-spacing: 0; }
+/* 학생 정보(만점자 | 이름) + 만점 기준 안내 — PC는 세로로 쌓고(간격 16), 모바일은 한 줄 */
+.kv__meta { display: flex; flex-direction: column; align-items: flex-start; gap: calc(16 * var(--u)); }
+.kv__student { display: flex; align-items: center; gap: calc(8 * var(--u)); font-size: calc(24 * var(--u)); font-weight: 600; line-height: 1.45; letter-spacing: -.023em; color: var(--text-strong); white-space: nowrap; }
+.kv__student i { flex: none; width: 2px; height: calc(16 * var(--u)); background: var(--text-strong); }
+.is-two .kv__student { gap: calc(12 * var(--u)); }
 /* 만점 기준 안내 버튼 — 기본 회색, 마우스 호버·클릭 시 진한 색 (클릭 시 버튼 아래에 툴팁, 열린 동안 진한 색 유지) */
 .kv__info { display: inline-flex; align-items: center; gap: calc(4 * var(--u)); font-size: max(13px, calc(14 * var(--u))); font-weight: 600; line-height: 1.429; letter-spacing: .0145em; color: var(--text-neutral); white-space: nowrap; transition: color .2s var(--ease); }
 .kv__info svg { flex: none; width: 1.143em; height: 1.143em; }
@@ -114,8 +129,12 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 /* 만점자 2명 예시 (PC): 트로피·색종이 위치 */
 @media (min-width: 1024px) {
-  .is-two .kv__trophy { left: calc(654.2 * var(--u)); width: calc(577.4 * var(--u)); height: calc(528.2 * var(--u)); }
-  .is-two .confetti--pc1 { left: calc(502 * var(--u)); }
+  .is-two .kv__trophy { left: calc(574.2 * var(--u)); width: calc(577.4 * var(--u)); height: calc(528.2 * var(--u)); }
+  .is-two .confetti--pc1 { left: calc(452 * var(--u)); }
+  .is-two .confetti--pc2 { left: calc(667 * var(--u)); top: calc(15 * var(--u)); }
+  .is-two .confetti--pc3 { left: calc(1068 * var(--u)); top: calc(344 * var(--u)); }
+  .is-two .confetti--pc4 { left: calc(1143 * var(--u)); top: calc(245 * var(--u)); }
+  .is-two .confetti--pc5 { left: calc(482 * var(--u)); top: calc(294 * var(--u)); }
 }
 
 /* 학년도 드롭다운 — 버튼은 검정 채움, 목록은 화면 위에 겹쳐서 열림 */
@@ -172,6 +191,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   font-size: max(13px, calc(13 * var(--u))); font-weight: 400; line-height: 1.385; letter-spacing: .0194em; color: var(--text-normal); text-align: left; white-space: nowrap; }
 .tip__list li { display: flex; gap: calc(4 * var(--u)); }
 .tip__list li::before { content: "*"; flex: none; }
+.tip__name { flex: none; }
 .tip-br { display: none; }
 .tip__two { display: none !important; }
 .is-two .tip__two { display: flex !important; }
@@ -189,6 +209,12 @@ html:has(.modal[open]) { overflow: hidden; }
 .badge b { font-weight: inherit; color: var(--yellow-70); }
 .interview__title { font-size: calc(36 * var(--u)); font-weight: 800; line-height: 1.334; letter-spacing: -.027em; color: var(--text-normal); }
 .interview__title em { font-style: normal; color: var(--primary-strong); }
+/* 인터뷰 타이틀 아래 각주 (※ 재원 센터 · 만점 기준) — 타이틀과 간격 8, 13 회색 */
+.interview__titles { display: flex; flex-direction: column; gap: calc(8 * var(--u)); }
+.interview__note { font-size: max(13px, calc(13 * var(--u))); font-weight: 400; line-height: 1.385; letter-spacing: .0194em; color: var(--text-neutral); }
+.interview__note li { display: flex; gap: calc(4 * var(--u)); }
+.interview__note li::before { content: "※"; flex: none; }
+.mo-br { display: none; }
 .interview__photo { position: relative; flex: none; width: calc(239 * var(--u)); height: calc(212 * var(--u)); overflow: hidden; }
 .interview__photo img { position: absolute; left: -34.89%; top: -16.38%; width: 183.09%; height: 137.54%; max-width: none; }
 
@@ -247,10 +273,6 @@ html:has(.modal[open]) { overflow: hidden; }
   transition: background-color .25s var(--ease), border-color .25s var(--ease), color .25s var(--ease); }
 .stabs__tab.is-on { border-color: var(--text-normal); background: var(--text-normal); color: #fff; }
 .stabs__tab b { font-size: calc(22 * var(--u)); font-weight: 600; line-height: 1.45; letter-spacing: -.0194em; }
-.stabs__tab i { flex: none; width: 1px; height: calc(14 * var(--u)); background: var(--text-normal); opacity: .4; transition: background-color .25s var(--ease); }
-.stabs__tab.is-on i { background: #fff; }
-.stabs__tab span { font-size: calc(18 * var(--u)); font-weight: 500; line-height: 1.445; letter-spacing: -.0002em; transition: opacity .25s var(--ease); }
-.stabs__tab.is-on span { opacity: .8; }
 .stabs__tab:focus-visible { outline-offset: 2px; }
 
 /* 상단 고정 탭 — GNB 아래 16. 원래 탭이 화면 위로 지나간 뒤에는 스크롤 방향과 관계없이 계속 노출하고, 원래 위치로 돌아오면 사라짐.
@@ -288,27 +310,33 @@ html:has(.modal[open]) { overflow: hidden; }
   .glow--pc1, .glow--pc2 { display: none; }
   .glow--mo { display: block; left: calc(var(--gx) - 340 * var(--u)); top: calc(1201 * var(--u)); width: calc(740 * var(--u)); height: calc(720 * var(--u)); }
 
-  /* --th: 문구 아래 트로피 영역 높이 (1명 230 · 2명 223). 트로피·색종이는 이 영역의 위쪽 기준으로 놓임 */
+  /* --th: 문구 아래 트로피 영역 높이 (1명·2명 모두 230, v1.3). 트로피·색종이는 이 영역의 위쪽 기준으로 놓임 */
   .kv { --th: 230; display: flex; align-items: flex-start; justify-content: flex-start; gap: calc(20 * var(--u)); height: auto; padding: calc(32 * var(--u)) calc(var(--gx) + 20 * var(--u)) calc((20 + var(--th)) * var(--u)); background: #f4f1f1; }
   .kv__bg { left: .03%; top: calc(-25.5 * var(--u)); width: 143.35%; height: calc(188.4 * var(--u)); }
   .kv__bg--flip { display: block; left: -43.26%; top: auto; bottom: calc((var(--th) - 268.7) * var(--u)); width: 143.35%; height: calc(341 * var(--u)); transform: rotate(180deg); }
-  .kv__trophy { left: calc(var(--gx) + 39.6 * var(--u)); top: auto; bottom: calc((var(--th) - 276.4) * var(--u)); width: calc(310.7 * var(--u)); height: calc(285.4 * var(--u)); }
-  .confetti--pc1, .confetti--pc2 { display: none; }
-  .confetti--mo1, .confetti--mo2, .confetti--mo3, .confetti--mo4 { display: block; }
+  .kv__trophy { left: calc(var(--gx) + 32.3 * var(--u)); top: auto; bottom: calc((var(--th) - 290.5) * var(--u)); width: calc(326.6 * var(--u)); height: calc(299.9 * var(--u)); }
+  .confetti--pc1, .confetti--pc2, .confetti--pc3, .confetti--pc4, .confetti--pc5 { display: none; }
+  .confetti--mo1, .confetti--mo2, .confetti--mo3, .confetti--mo4, .confetti--mo5 { display: block; }
+  .confetti--mo5 { left: calc(var(--gx) + 319 * var(--u)); top: auto; bottom: calc((var(--th) - 206) * var(--u)); width: calc(50 * var(--u)); height: calc(56 * var(--u)); }
   .confetti--mo1 { left: var(--gx); bottom: calc((var(--th) - 80) * var(--u)); width: calc(53 * var(--u)); height: calc(58 * var(--u)); overflow: visible; }
   .confetti__turn { position: absolute; left: 50%; top: 50%; width: calc(58 * var(--u)); height: calc(53 * var(--u)); margin: calc(-26.5 * var(--u)) 0 0 calc(-29 * var(--u)); overflow: hidden; transform: rotate(90deg) scaleY(-1); }
   .confetti--mo1 img { left: -88.04%; top: 0; width: 515.24%; height: 356.45%; }
-  .confetti--mo2 { left: calc(var(--gx) + 48 * var(--u)); bottom: calc((var(--th) - 176) * var(--u)); width: calc(50 * var(--u)); height: calc(67 * var(--u)); }
+  .confetti--mo2 { left: calc(var(--gx) + 48 * var(--u)); bottom: calc((var(--th) - 173.1) * var(--u)); width: calc(50 * var(--u)); height: calc(67 * var(--u)); }
   .confetti--mo2 img { left: -254.9%; top: 0; width: 566.39%; height: 266.27%; }
-  .confetti--mo3 { left: calc(var(--gx) + 295.95 * var(--u)); bottom: calc((var(--th) - 79.5) * var(--u)); width: calc(104.11 * var(--u)); height: calc(77.5 * var(--u)); }
+  .confetti--mo3 { left: calc(var(--gx) + 324 * var(--u)); bottom: calc((var(--th) - 79.5) * var(--u)); width: calc(104.11 * var(--u)); height: calc(77.5 * var(--u)); }
   .confetti--mo3 img { left: -214.95%; top: 0; width: 314.66%; height: 266.27%; }
-  .confetti--mo4 { left: calc(var(--gx) + 150 * var(--u)); bottom: calc((var(--th) - 210) * var(--u)); width: calc(167 * var(--u)); height: calc(101 * var(--u)); }
+  .confetti--mo4 { left: calc(var(--gx) + 129 * var(--u)); bottom: calc((var(--th) - 191) * var(--u)); width: calc(167 * var(--u)); height: calc(101 * var(--u)); }
   .confetti--mo4 img { left: -51.16%; top: -57.86%; width: 151.02%; height: 157.86%; }
 
   .kv__copy { gap: calc(12 * var(--u)); }
   .kv__sub { font-size: calc(16 * var(--u)); line-height: 1.5; letter-spacing: .0057em; }
-  .kv__title { font-size: calc(40 * var(--u)); letter-spacing: -.02em; }
-  .kv__student { gap: calc(8 * var(--u)); font-size: calc(16 * var(--u)); line-height: 1.5; letter-spacing: .0057em; }
+  .kv__title { font-size: calc(44 * var(--u)); line-height: 1.2; letter-spacing: -.02em; }
+  .kv__title-l1 { letter-spacing: .02em; }
+  .is-two .kv__title { font-size: calc(40 * var(--u)); line-height: 1.24; padding-bottom: calc(3 * var(--u)); /* 시안 상자 높이 108 */ }
+  .is-two .kv__title-l2 { font-size: 1.125em; }
+  .kv__meta { flex-direction: row; align-items: center; gap: calc(16 * var(--u)); }
+  .kv__student { gap: calc(6 * var(--u)); font-size: calc(16 * var(--u)); line-height: 1.5; letter-spacing: .0057em; }
+  .is-two .kv__student { gap: calc(8 * var(--u)); }
   .kv__student i { height: calc(12 * var(--u)); }
 
   /* 중앙 정렬 KV — Figma 6287:3500 (MO 390)
@@ -316,7 +344,6 @@ html:has(.modal[open]) { overflow: hidden; }
   .kv { align-items: center; padding-top: calc(24 * var(--u)); }
   .kv__copy { align-items: center; text-align: center; }
   .kv__title { margin-top: calc(-4 * var(--u)); }
-  .kv__info { margin-top: calc(-4 * var(--u)); }
 
   /* 드롭다운은 조작 버튼이라 KV처럼 화면 폭에 끝까지 비례해 커지지 않게 함 — 폭 600(약 1.54배)까지만 커짐 */
   .year { --u: calc(min(100cqw, 600px) / 390); position: relative; top: auto; right: auto; }
@@ -347,6 +374,10 @@ html:has(.modal[open]) { overflow: hidden; }
   .interview__copy { flex: none; align-items: center; width: 100%; }
   .badge { padding: calc(6 * var(--u)) calc(12 * var(--u)); font-size: calc(14 * var(--u)); line-height: 1.429; letter-spacing: .0145em; }
   .interview__title { font-size: calc(22 * var(--u)); line-height: 1.45; letter-spacing: -.0194em; text-align: center; }
+  .interview__titles { gap: calc(4 * var(--u)); }
+  .interview__note li { display: block; text-align: center; }
+  .interview__note li::before { margin-right: .3em; }
+  .mo-br { display: inline; }
   .interview__photo { width: calc(203.02 * var(--u)); height: calc(180 * var(--u)); }
 
   .acc__head { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: calc(4 * var(--u)) 0; padding: calc(16 * var(--u)) calc(12 * var(--u)); }
@@ -368,19 +399,15 @@ html:has(.modal[open]) { overflow: hidden; }
   .stable td { font-size: calc(14 * var(--u)); line-height: 1.429; letter-spacing: .0145em; }
 
   /* 만점자 2명 예시 (MO) */
-  .is-two .kv { --th: 223; height: auto; padding-top: calc(24 * var(--u)); }
+  .is-two .kv { height: auto; padding-top: calc(24 * var(--u)); }
   /* 만점자 2명 예시: 트로피 아래쪽이 학생 탭 쪽으로 자연스럽게 이어지도록 배경색 그라데이션 */
   .is-two .kv::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: calc(21 * var(--u)); background: linear-gradient(180deg, rgba(243, 240, 240, 0), #f3f0f0); pointer-events: none; }
-  .kv__students { align-items: center; gap: 0; }
   .video-sec { gap: calc(12 * var(--u)); }
   .stabs { gap: calc(8 * var(--u)); }
-  .stabs__tab { flex-direction: column; gap: 0; height: calc(56 * var(--u)); padding: 0 calc(4 * var(--u)); border-radius: calc(8 * var(--u)); }
+  .stabs__tab { height: calc(40 * var(--u)); padding: 0 calc(4 * var(--u)); border-radius: calc(8 * var(--u)); }
   .stabs__tab b { font-size: calc(15 * var(--u)); line-height: 1.6; letter-spacing: .0096em; }
-  .stabs__tab i { display: none; }
-  .stabs__tab span { font-size: calc(12 * var(--u)); line-height: 1.334; letter-spacing: .0252em; }
   .stabs--fixed { width: 350px; }
   .stabs--fixed .stabs__tab { height: calc(40 * var(--u)); }
-  .stabs--fixed .stabs__tab span { display: none; }
 
   .pv { left: 12px; bottom: 12px; }
   .pv__btn { height: 36px; padding: 0 12px; font-size: 13px; }
