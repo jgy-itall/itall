@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>만점자 배너 예시 — 화면 리모컨</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="css/remote.css?v=8">
+</head>
+<body>
+<main class="stage" data-device="pc">
+  <div class="stage__frame">
+    <iframe class="stage__view" id="view" title="미리보기 화면" src="main.html"></iframe>
+  </div>
+</main>
+
+<section class="remote" id="remote" aria-label="화면 리모컨">
+  <button class="remote__fold" type="button" aria-expanded="true" aria-controls="remoteBody" aria-label="리모컨 접기">
+    <span class="remote__fold-ic" aria-hidden="true"></span>
+  </button>
+  <div class="remote__body" id="remoteBody">
+    <div class="remote__group">
+      <span class="remote__label">페이지</span>
+      <div class="seg" data-key="page">
+        <span class="seg__ind" aria-hidden="true"></span>
+        <button type="button" data-val="main">메인</button>
+        <button type="button" data-val="recruit">모집안내</button>
+        <button type="button" data-val="detail">모집 상세</button>
+      </div>
+    </div>
+    <div class="remote__group">
+      <span class="remote__label">화면</span>
+      <div class="seg" data-key="device">
+        <span class="seg__ind" aria-hidden="true"></span>
+        <button type="button" data-val="pc">PC</button>
+        <button type="button" data-val="tablet">태블릿</button>
+        <button type="button" data-val="mobile">모바일</button>
+      </div>
+    </div>
+    <div class="remote__group" data-only="main">
+      <span class="remote__label">메인 배너</span>
+      <div class="seg" data-key="v">
+        <span class="seg__ind" aria-hidden="true"></span>
+        <button type="button" data-val="a">상단 띠배너</button>
+        <button type="button" data-val="b">좌측 플로팅</button>
+      </div>
+    </div>
+    <div class="remote__group">
+      <span class="remote__label">만점자 문구</span>
+      <div class="seg" data-key="c">
+        <span class="seg__ind" aria-hidden="true"></span>
+        <button type="button" data-val="2">2명</button>
+        <button type="button" data-val="1">1명</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="js/remote.js?v=8"></script>
+</body>
+</html>

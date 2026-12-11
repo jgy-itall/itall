@@ -1,0 +1,227 @@
+@charset "utf-8";
+/* ============================================================
+   모집안내 (recruit.html) — 신규 콘텐츠 띠배너 포함
+   기준: PC 1920(내부 1280) / 태블릿 768 / 모바일 390
+   띠배너만 PC 레이아웃 ≥1200 (그 아래는 겹침 방지로 태블릿형)
+   ============================================================ */
+:root{
+  --line-normal: #e1e3e5;     /* color/semantic/line/normal */
+  --text-strong: #0d0f14;     /* Semantic/Text/Strong */
+  --text-assistive: #bebfc1;  /* Semantic/Text/Assitive */
+  --text-white: #f6f7f8;      /* Semantic/Text/White */
+  --fill-normal: #f1f2f4;     /* Semantic/Fill/Normal */
+  --green-50: #51aa5e;        /* Palette/DOMITORY(Green)/50 */
+  --green-95: #dff1e4;        /* Palette/DOMITORY(Green)/95 */
+  --sparta-primary: #d0121b;  /* Semantic/SPARTA/Primary/Normal */
+}
+html{scroll-behavior:smooth}
+
+/* ---------- common.css 보완 (이 페이지 한정) ---------- */
+/* 모집안내 시안(태블릿·모바일)엔 메인용 LNB 칩이 없음 */
+.page-recruit .lnb{display:none}
+/* 검정 모집 바: 태블릿·모바일은 3분할 세로 배치(시안 390 기준) */
+@media (max-width:1023px){
+  .page-recruit .recruit-bar__list{height:60px;padding:0;max-width:none}
+  .page-recruit .recruit-bar__item{flex:1 1 0;min-width:0;height:100%}
+  .page-recruit .recruit-bar__item a{flex-direction:column;justify-content:center;gap:4px;height:100%;padding:0 8px;font-size:13px;line-height:18px}
+  .page-recruit .recruit-bar__logo{height:12px;margin:2px 0}
+  .page-recruit .recruit-bar__item--molip{order:2}
+  .page-recruit .recruit-bar__item--gisuk{order:3}
+  .page-recruit .container{padding:0 20px}
+}
+
+/* ============================================================
+   1. 페이지 골격
+   ============================================================ */
+.recruit{padding:40px 0 140px}
+.recruit__inner{display:flex;flex-direction:column;gap:28px}
+.recruit__top{display:flex;flex-direction:column;gap:24px}
+
+/* ---------- 제목 ---------- */
+.recruit-head{display:flex;flex-direction:column;gap:8px}
+.recruit-head__title{font-weight:700;font-size:40px;line-height:1.3;letter-spacing:-.0282em;color:var(--text-strong)}
+.recruit-head__row{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.recruit-head__sub{font-weight:600;font-size:24px;line-height:1.45;letter-spacing:-.023em;color:var(--text-normal)}
+.recruit-head__crumb ol{display:flex;align-items:center;gap:8px;height:35px}
+.recruit-head__crumb li{display:flex;align-items:center;gap:8px;font-weight:600;font-size:16px;line-height:1.5;letter-spacing:.0057em;color:var(--text-assistive);white-space:nowrap}
+.recruit-head__crumb li + li::before{content:"";width:24px;height:24px;background:url(../assets/recruit_ic_breadcrumb.svg) center/8.2px 14.8px no-repeat}
+.recruit-head__crumb a{transition:color .2s}
+
+
+/* ---------- 필터 ---------- */
+.recruit-filter{display:flex;flex-direction:column;gap:8px;padding-bottom:16px}
+.recruit-filter__group{display:flex;align-items:center}
+.recruit-filter__group--target{gap:12px}
+.recruit-filter__chip,.recruit-filter__text{display:flex;align-items:center;justify-content:center;padding:8px 12px;border-radius:48px;font-weight:600;font-size:15px;line-height:1.625;letter-spacing:.0096em;white-space:nowrap}
+.recruit-filter__chip{width:78px;background:var(--fill-normal);color:var(--text-alt)}
+
+.recruit-filter__chip.is-active{background:var(--text-normal);color:var(--text-white)}
+.recruit-filter__text{color:var(--text-assistive)}
+
+.recruit-filter__text.is-active{color:var(--text-strong)}
+
+/* ============================================================
+   2. 신규 띠배너 (만점자 배출) — PC 1216×66
+   ============================================================ */
+.recruit-strip{position:relative;display:block;height:66px;border:1px solid var(--line-normal);border-radius:8px;overflow:hidden;isolation:isolate}
+
+.recruit-strip img{max-width:none}
+.recruit-strip__bg{position:absolute;inset:0;z-index:-1}
+.recruit-strip__bg::after{content:"";position:absolute;inset:0;background:linear-gradient(176.17deg,rgba(255,255,255,.4) 44.457%,rgba(255,157,157,.4) 108.09%)}
+.recruit-strip__bg-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.recruit-strip__bg-img--tablet,.recruit-strip__bg-img--mobile,
+.recruit-strip__light-img--tablet,.recruit-strip__light-img--mobile,
+.recruit-strip__glow-img--tablet{display:none}
+
+/* 빛 번짐(곱하기, 180° 회전, 좌우 페이드) */
+.recruit-strip__light{position:absolute;right:149px;bottom:0;width:181px;height:66px}
+.recruit-strip__light-img{position:absolute;inset:0;width:100%;height:100%;transform:rotate(180deg);mix-blend-mode:multiply;-webkit-mask-image:linear-gradient(to left,transparent 0,#000 15%,#000 87.5%,transparent 100%);mask-image:linear-gradient(to left,transparent 0,#000 15%,#000 87.5%,transparent 100%)}
+/* 좌측 빛 */
+.recruit-strip__glow{position:absolute;left:-1px;top:-1px;width:346px;height:66px;overflow:hidden}
+.recruit-strip__glow-img{position:absolute;left:0;top:0;width:203px;height:155px}
+
+/* 트로피 + 리본 */
+.recruit-strip__art{position:absolute;left:calc(50% + 263px);top:-1px;width:314px;height:66px;transform:translateX(-50%);overflow:hidden}
+.recruit-strip__confetti{position:absolute;overflow:hidden}
+.recruit-strip__confetti img{position:absolute}
+.recruit-strip__confetti--1{left:3px;bottom:31px;width:52px;height:35px}
+.recruit-strip__confetti--1 img{left:-57.38%;top:0;width:395.02%;height:373.33%}
+.recruit-strip__confetti--2{left:34px;bottom:-4px;width:52px;height:35px}
+.recruit-strip__confetti--2 img{left:-153.03%;top:-60.42%;width:395.02%;height:373.33%}
+.recruit-strip__confetti--3{left:227px;bottom:31px;width:102px;height:35px}
+.recruit-strip__confetti--3 img{left:-139.29%;top:0;width:239.36%;height:440%}
+.recruit-strip__trophy{position:absolute;left:21px;bottom:-152px;width:251px;height:230px;object-fit:cover}
+
+
+/* 문구 */
+.recruit-strip__lead{position:absolute;left:59px;top:calc(50% - 12px);font-weight:600;font-size:18px;line-height:1.445;letter-spacing:-.0002em;color:var(--text-normal);white-space:nowrap}
+.recruit-strip__title{position:absolute;left:calc(50% - 108px);top:calc(50% - 15px);transform:translateX(-50%);font-family:var(--font-gm);font-weight:700;font-size:28px;line-height:1.2;letter-spacing:-.04em;color:var(--black);text-align:center;white-space:nowrap}
+.recruit-strip__t2{font-style:normal;color:var(--primary-strong)}
+.recruit-strip__cnt--tablet{display:none}
+.recruit-strip__more{position:absolute;right:59px;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:8px;font-weight:600;font-size:16px;line-height:1.5;letter-spacing:.0057em;color:var(--text-normal);white-space:nowrap}
+.recruit-strip__more img{width:16px;height:16px}
+
+
+/* ============================================================
+   3. 모집 카드 목록
+   ============================================================ */
+.recruit-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.recruit-card__link{display:flex;flex-direction:column;gap:24px;height:100%}
+.recruit-card__thumb{position:relative;display:block;aspect-ratio:289/384;border-radius:20px;overflow:hidden;background:var(--fill-normal);-webkit-mask-image:-webkit-radial-gradient(white,black)}
+.recruit-card__img{width:100%;height:100%;object-fit:cover}
+.recruit-card__label{position:absolute;left:0;top:0;right:0;display:flex;align-items:center;justify-content:center;gap:16px;height:42px;padding:12px 16px;background:rgba(0,0,0,.6)}
+.recruit-card__label img{width:auto;height:18px}
+.recruit-card__bar{width:1px;height:18px;background:rgba(255,255,255,.7)}
+.recruit-card__plus{position:absolute;right:16px;bottom:16px;display:flex;align-items:center;justify-content:center;width:32px;height:32px;padding:4px;border-radius:100px;background:rgba(0,0,0,.6);opacity:0;transform:scale(.85)}
+.recruit-card__plus img{width:20px;height:20px}
+
+/* 인터랙션 없음: + 아이콘은 PC 시안대로 첫 카드만 표시 */
+.recruit-list > li:first-child .recruit-card__plus{opacity:1;transform:none}
+
+.recruit-card__body{display:flex;flex-direction:column;gap:12px}
+.recruit-card__title{font-weight:700;font-size:28px;line-height:1.358;letter-spacing:-.0236em;color:var(--text-strong)}
+.recruit-card__desc{display:block;min-height:48px;font-weight:500;font-size:16px;line-height:1.5;letter-spacing:.0057em;color:var(--text-normal)}
+.recruit-card__desc-mo{display:none}
+.recruit-card__tags{display:flex;flex-wrap:wrap;gap:8px;max-width:210px}
+.recruit-card__tag{display:flex;align-items:center;justify-content:center;padding:6px 12px;border-radius:40px;background:var(--fill-normal);font-weight:600;font-size:14px;line-height:1.429;letter-spacing:.0145em;color:var(--text-neutral);white-space:nowrap}
+.recruit-card__tag--open{background:var(--green-95);color:var(--green-50)}
+
+/* ============================================================
+   4. 하단 플로팅
+   ============================================================ */
+.recruit-fab{position:fixed;left:0;right:52px;bottom:40px;z-index:28;display:flex;justify-content:flex-end;pointer-events:none}
+.recruit-fab a{pointer-events:auto}
+.recruit-fab__cta{display:none;align-items:center;justify-content:center;padding:12px 16px;border-radius:42px;background:var(--sparta-primary);box-shadow:0 4px 8px rgba(148,148,165,.2);font-weight:600;font-size:16px;line-height:1.5;letter-spacing:.0057em;color:var(--text-white);white-space:nowrap;transition:background-color .25s ease,transform .25s ease}
+.recruit-fab__cta:hover{background:var(--primary-strong);transform:translateY(-2px)}
+.recruit-fab__top{display:flex;align-items:center;justify-content:center;width:48px;height:48px;padding:12px;border-radius:48px;background:rgba(0,0,0,.4);transition:background-color .25s ease}
+.recruit-fab__top:hover{background:rgba(0,0,0,.6)}
+.recruit-fab__top img{width:24px;height:24px}
+
+/* ============================================================
+   반응형
+   ============================================================ */
+/* 1200 미만: 띠배너를 태블릿형(728×80)으로 — 문구 겹침 방지 */
+@media (max-width:1199px){
+  .recruit-strip{height:80px;border-radius:12px}
+  .recruit-strip__bg::after{background:linear-gradient(172.29deg,rgba(255,255,255,.4) 44.457%,rgba(255,157,157,.4) 108.09%)}
+  .recruit-strip__bg-img--pc,.recruit-strip__light-img--pc,.recruit-strip__glow-img--pc{display:none}
+  .recruit-strip__bg-img--tablet,.recruit-strip__light-img--tablet,.recruit-strip__glow-img--tablet{display:block}
+  .recruit-strip__light{right:0;top:-1px;bottom:auto;width:219.39px;height:80px}
+  .recruit-strip__glow{width:226px;height:80px}
+  .recruit-strip__glow-img{width:124px;height:80px}
+  .recruit-strip__art{left:auto;right:118px;width:226px;height:80px;transform:none}
+  .recruit-strip__confetti--1{left:-3px;top:0;bottom:auto;width:142.13px;height:45.1px}
+  .recruit-strip__confetti--1 img{left:-6.77%;top:0;width:117.38%;height:233.33%}
+  .recruit-strip__confetti--2{left:164.3px;top:0;bottom:auto;width:69.7px;height:23.92px}
+  .recruit-strip__confetti--2 img{left:-139.29%;top:0;width:239.36%;height:440%}
+  .recruit-strip__confetti--3{display:none}
+  .recruit-strip__trophy{left:-18px;top:-8px;bottom:auto;width:226px;height:206px}
+  .recruit-strip__lead{left:36px;top:9px;font-size:15px;line-height:1.625;letter-spacing:.0096em}
+  .recruit-strip__title{left:206.59px;top:35.5px;font-size:24px}
+  .recruit-strip__cnt--tablet{display:inline}
+  .recruit-strip__cnt--default{display:none}
+  .recruit-strip__more{right:19px}
+}
+
+/* 태블릿 600–1023 */
+@media (max-width:1023px){
+  .recruit{padding:28px 0 140px}
+  .recruit__top{gap:20px}
+  .recruit-head__title{font-weight:600;font-size:24px;line-height:1.45;letter-spacing:-.023em}
+  .recruit-head__sub{font-size:16px;line-height:1.5;letter-spacing:.0057em}
+  .recruit-head__crumb{display:none}
+  .recruit-filter__chip,.recruit-filter__text{padding:6px 12px;font-size:14px;line-height:1.429;letter-spacing:.0145em}
+  .recruit-filter__chip{width:74px}
+  .recruit-strip{margin-bottom:-8px}
+
+  .recruit-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px}
+  .recruit-card--priority-day{order:1}
+  .recruit-card--priority-dorm{order:2}
+  .recruit-card--jaesu-day{order:3}
+  .recruit-card--jaesu-dorm{order:4}
+  .recruit-card__link{gap:20px}
+  .recruit-card__thumb{aspect-ratio:354/472}
+  .recruit-card__plus{opacity:1;transform:none;width:auto;height:auto}
+  .recruit-card__plus img{width:24px;height:24px}
+  .recruit-card__title{font-weight:600;font-size:24px;line-height:1.45;letter-spacing:-.023em}
+  .recruit-card__desc-pc{display:none}
+  .recruit-card__desc-mo{display:inline}
+  .recruit-card__tags{max-width:none}
+
+  .recruit-fab{right:0;bottom:20px;justify-content:center}
+  .recruit-fab__cta{display:flex}
+  .recruit-fab__top{position:absolute;right:0;bottom:0}
+}
+
+/* 모바일 <600 */
+@media (max-width:599px){
+  .recruit-strip{height:84px;border-radius:8px}
+  .recruit-strip__bg::after{background:linear-gradient(163.52deg,rgba(255,255,255,.4) 44.457%,rgba(255,157,157,.4) 108.09%)}
+  .recruit-strip__bg-img--tablet,.recruit-strip__light-img--tablet,.recruit-strip__glow{display:none}
+  .recruit-strip__bg-img--mobile,.recruit-strip__light-img--mobile{display:block}
+  .recruit-strip__bg-img--mobile{object-fit:fill}
+  .recruit-strip__light{right:-1px;top:-1px;width:227.93px;height:83.11px}
+  .recruit-strip__light-img{-webkit-mask-image:linear-gradient(to left,#000 0,#000 87.5%,transparent 100%);mask-image:linear-gradient(to left,#000 0,#000 87.5%,transparent 100%)}
+  .recruit-strip__art{left:0;right:auto;top:0;width:100%;height:100%}
+  .recruit-strip__confetti--1{left:-16px;top:-1px;width:83.13px;height:39.38px}
+  .recruit-strip__confetti--1 img{left:-10.12%;top:0;width:175.61%;height:233.85%}
+  .recruit-strip__confetti--2{left:95.44px;top:2.28px;width:36.09px;height:19.69px;z-index:1}
+  .recruit-strip__confetti--2 img{left:-223.7%;top:0;width:384.42%;height:440%}
+  .recruit-strip__trophy{left:-31.43px;top:-1px;width:169.95px;height:155.31px}
+  .recruit-strip__lead{left:calc(50% - 24px);top:calc(50% - 34px);font-size:13px;line-height:1.385;letter-spacing:.0194em}
+  .recruit-strip__title{left:calc(50% + 60px);top:calc(50% - 14px);font-size:20px}
+  .recruit-strip__t1,.recruit-strip__t2{display:block}
+  .recruit-strip__cnt--tablet{display:none}
+  .recruit-strip__cnt--default{display:inline}
+  .recruit-strip__more{display:none}
+
+  .recruit-list{grid-template-columns:minmax(0,1fr);gap:40px}
+  .recruit-card__thumb{aspect-ratio:350/466}
+}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+}
+
+/* 띠배너·필터·카드: 눌림(active) 표시도 없음 */
+.page-recruit .recruit-head a,.page-recruit .recruit-filter button,.page-recruit .recruit-strip,.page-recruit .recruit-card__link{-webkit-tap-highlight-color:transparent}
