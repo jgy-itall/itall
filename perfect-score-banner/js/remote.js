@@ -11,6 +11,8 @@
   new URLSearchParams(location.hash.slice(1)).forEach(function (val, key) {
     if (key in state) state[key] = val;
   });
+  state.v = 'a'; // 좌측 플로팅 안은 시안에서 빠져 상단 띠배너로 고정
+  state.c = '2'; // 1명 문구는 예시에서 제외 (2명 고정)
 
   // 매번 새로 받아 오도록 시각값을 붙임 (브라우저에 저장된 예전 페이지가 보이지 않게)
   function src() { return PAGES[state.page] + '?v=' + state.v + '&c=' + state.c + '&t=' + Date.now(); }

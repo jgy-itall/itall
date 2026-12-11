@@ -155,3 +155,7 @@ html[data-variant="b"] .result__item--medical{display:flex}
   .clip-item__name{font-size:14px}
   .sns{grid-template-columns:1fr}
 }
+
+/* 화면별 문구 (입시결과 주석) */
+.mo-only{display:none}
+@media (max-width:1023px){ .pc-only{display:none} .mo-only{display:block} }

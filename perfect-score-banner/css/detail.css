@@ -35,7 +35,7 @@
 /* ---------- 상세 페이지: 공통 헤더 보정 (common.css 미수정, 여기서 덮어씀) ---------- */
 .page-detail{background:var(--d-fill)}
 .page-detail .lnb{display:none}            /* 상세 모바일 시안엔 LNB 칩 없음 */
-.page-detail .recruit-bar{position:relative;z-index:21}
+.page-detail .topbar{position:relative;z-index:21}
 @media (max-width:599px){
   /* 모바일 시안: 3칸 · 로고(16) 위 + 문구(13) 아래, 높이 60, 순서 스파르타·몰입관·기숙 */
   .page-detail .recruit-bar__list{height:60px;padding:0}
@@ -133,24 +133,11 @@
 /* ============================================================
    3. NEW · 수능 만점자 배너 (PC 우측 정보 영역 하단 / 모바일 상단)
    ============================================================ */
-.detail-banner{position:relative;display:block;height:103px;border:1px solid var(--d-line);border-radius:12px;overflow:hidden;background:#fff;isolation:isolate;-webkit-tap-highlight-color:transparent}
-.detail-banner__bg{position:absolute;inset:0;z-index:-1;pointer-events:none}
-.detail-banner__bg img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:fill}
-.detail-banner__bg .m{mix-blend-mode:multiply}
-.detail-banner__bg::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,255,255,.4) 44.457%,rgba(255,157,157,.4) 108.09%)}
-.detail-banner__text{position:absolute;left:19px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:flex-start;gap:12px}
-.detail-banner__title{font-family:var(--font-itall);font-weight:800;font-size:20px;line-height:1.35;letter-spacing:.02em;color:var(--d-text-strong);white-space:nowrap}
-.detail-banner__title em{font-style:normal;color:var(--primary-strong)}
-.detail-banner__link{display:flex;align-items:center;font-weight:600;font-size:16px;line-height:1.5;letter-spacing:.0057em;color:var(--d-text-strong);white-space:nowrap}
-.detail-banner__link img{width:24px;height:24px}
-.detail-banner__medal{position:absolute;right:-9px;bottom:1px;width:87px;height:87px;max-width:none;object-fit:cover;pointer-events:none;transform-origin:50% 20%}
 
 
 
 
 @media (max-width:1279px) and (min-width:1024px){
-  .detail-banner__title{font-size:17px}
-  .detail-banner__medal{width:72px;height:72px;right:-8px;bottom:2px}
 }
 
 /* ============================================================
@@ -635,4 +622,38 @@ sup{font-size:.645em;line-height:0;vertical-align:.5em}
 @media (prefers-reduced-motion:reduce){
   .d-hero__kv{animation:none}
   [data-slider-track],[data-carousel]{scroll-behavior:auto}
+}
+
+/* ===== 수능 만점자 배너 (시안 12439:19078 PC / 12450:7480 MO) ===== */
+.detail-banner{position:relative;display:block;height:103px;border:1px solid #eab7b7;border-radius:12px;overflow:hidden;background:#fff;isolation:isolate;-webkit-tap-highlight-color:transparent}
+.detail-banner__bg{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden;border-radius:12px}
+.detail-banner__bg img{position:absolute;left:-.06%;top:-30.73%;width:105.18%;height:161.25%;max-width:none}
+.detail-banner__bg .m{left:-5.16%;top:-44.76%;transform:rotate(180deg);mix-blend-mode:multiply}
+.detail-banner__bg::after{content:"";position:absolute;inset:0;background:linear-gradient(129.24deg,rgba(255,202,202,.4) 34.5%,rgba(255,72,75,.4) 85.9%)}
+.detail-banner__text{position:absolute;left:19px;top:50%;transform:translateY(-50%);z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.detail-banner__title{font-family:'Pretendard',sans-serif;font-weight:800;font-size:22px;line-height:1.45;letter-spacing:-.0194em;color:var(--d-text-strong);white-space:nowrap}
+.detail-banner__title em{font-style:normal;color:var(--primary-strong)}
+html[data-count="1"] .detail-banner__title .k{color:var(--primary-strong)}
+.detail-banner__link{display:flex;align-items:center;font-weight:600;font-size:16px;line-height:1.5;letter-spacing:.0057em;color:var(--d-text-strong);white-space:nowrap}
+.detail-banner__link img{width:24px;height:24px}
+.detail-banner__art{position:absolute;right:-1px;top:9.94px;width:182px;height:92.06px;pointer-events:none}
+.detail-banner__art .r{position:absolute;overflow:hidden}
+.detail-banner__art img{position:absolute;max-width:none}
+.db-medal,.db-c{position:absolute;display:flex;align-items:center;justify-content:center}
+.db-medal{left:78px;top:33.06px;width:65.47px;height:76.01px}
+.db-medal .r{position:relative;width:51.58px;height:65.82px;transform:rotate(13.44deg)}
+.db-medal img{height:100%;width:127.63%;left:-13.75%;top:0}
+.db-c--a{left:126px;top:41.06px;width:53.01px;height:30.01px}
+.db-c--a .r{position:relative;width:52.18px;height:28.46px;transform:rotate(1.71deg)}
+.db-c--a img{height:440.91%;width:385.22%;left:-274.49%;top:-169.03%}
+.db-c--b{left:36px;top:54.06px;width:40.46px;height:33.09px}
+.db-c--b .r{position:relative;width:39.52px;height:31.92px;transform:rotate(1.71deg)}
+.db-c--b img{height:902.82%;width:1170.46%;left:-581.79%;top:-592.29%}
+.db-c--c{left:3px;top:46.71px;width:34.42px;height:27.8px}
+.db-c--c .r{position:relative;width:34.42px;height:27.8px}
+.db-c--c img{height:902.82%;width:1170.46%;left:-611.6%;top:-100.41%}
+@media (max-width:599px){
+  .detail-banner__text{gap:12px}
+  .detail-banner__title{font-size:20px;line-height:1.4;letter-spacing:-.012em}
+  .detail-banner__art{transform:scale(.8);transform-origin:100% 100%}
 }
