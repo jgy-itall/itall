@@ -69,7 +69,9 @@ html:not([data-count="1"]) .recruit-strip__t2 .k{color:var(--black)}
 .recruit-bar__list{display:flex;align-items:center;justify-content:space-between;height:56px}
 .recruit-bar__item a{display:flex;align-items:center;gap:8px;font-family:var(--font-nsn);font-weight:800;font-size:16px;line-height:24px;white-space:nowrap}
 .recruit-bar__logo{height:17px;width:auto}
+.recruit-bar__item--sparta .recruit-bar__logo{margin:0 3px}  /* 시안 100px 로고 박스와 문구 시작점 맞춤 */
 @media (max-width:1023px){
+  .recruit-bar__item--sparta .recruit-bar__logo{margin:0}
   .recruit-bar__list{height:40px;padding:0 20px}
   .recruit-bar__item a{gap:4px;font-size:13px;line-height:18px}
   .recruit-bar__logo{height:11px}

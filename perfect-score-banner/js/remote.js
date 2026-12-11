@@ -12,7 +12,8 @@
     if (key in state) state[key] = val;
   });
 
-  function src() { return PAGES[state.page] + '?v=' + state.v + '&c=' + state.c; }
+  // 매번 새로 받아 오도록 시각값을 붙임 (브라우저에 저장된 예전 페이지가 보이지 않게)
+  function src() { return PAGES[state.page] + '?v=' + state.v + '&c=' + state.c + '&t=' + Date.now(); }
   function saveHash() {
     history.replaceState(null, '', '#' + new URLSearchParams(state).toString());
   }
