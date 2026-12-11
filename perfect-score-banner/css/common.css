@@ -286,6 +286,7 @@ html[data-count="1"] .float-card__title .t2{color:var(--primary-strong)}
 .strip-a__rib1 img{height:449.05%;width:797.85%;left:-145.69%;top:.56%}
 .strip-a__rib2{left:145px;bottom:2px;width:63px;height:31px}
 .strip-a__rib2 img{height:440%;width:341.94%;left:-241.2%;top:-160.66%}
+.strip--a.is-art-hidden .strip-a__art{visibility:hidden}
 @media (max-width:1279px){
   .strip-a__art{left:auto;right:120px;transform:translateY(-50%)}
 }

@@ -88,4 +88,26 @@
     if (reduce && pauseBtn) pauseBtn.hidden = true;
     start();
   });
+  // 상단 띠배너: 문구와 메달 이미지가 겹치면 이미지 숨김
+  function fitStripArt() {
+    document.querySelectorAll('.strip--a').forEach(function (strip) {
+      var art = strip.querySelector('.strip-a__art');
+      if (!art) return;
+      var textRight = 0;
+      strip.querySelectorAll('.strip__title, .strip__note').forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        if (r.width) textRight = Math.max(textRight, r.right);
+      });
+      var a = art.getBoundingClientRect();
+      if (!a.width) return;
+      var artLeft = a.right;
+      Array.prototype.forEach.call(art.children, function (el) {
+        artLeft = Math.min(artLeft, Math.max(a.left, el.getBoundingClientRect().left));
+      });
+      strip.classList.toggle('is-art-hidden', textRight - 4 > artLeft); // 4px 이내 맞닿음은 허용
+    });
+  }
+  fitStripArt();
+  window.addEventListener('resize', fitStripArt);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitStripArt);
 })();
