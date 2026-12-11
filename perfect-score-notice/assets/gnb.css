@@ -1,0 +1,165 @@
+  /* ============ 잇올 사이트 GNB (gen_gnb.py 생성 · 실측 www/dormitory.itall.com) ============ */
+  @font-face { font-family: "nanumSquareNeo"; font-weight: 400; font-display: swap; src: url("https://hangeul.pstatic.net/hangeul_static/webfont/NanumSquareNeo/NanumSquareNeoTTF-bRg.woff") format("woff"); }
+  @font-face { font-family: "nanumSquareNeo"; font-weight: 700; font-display: swap; src: url("https://hangeul.pstatic.net/hangeul_static/webfont/NanumSquareNeo/NanumSquareNeoTTF-cBd.woff") format("woff"); }
+  @font-face { font-family: "nanumSquareNeo"; font-weight: 800; font-display: swap; src: url("https://hangeul.pstatic.net/hangeul_static/webfont/NanumSquareNeo/NanumSquareNeoTTF-dEb.woff") format("woff"); }
+
+  .site-head, .gnb-m, .gnb-sheet { color: #3e3a39; font-family: nanumSquareNeo, Pretendard, sans-serif; word-break: keep-all; }
+  .site-head a, .gnb-m a, .gnb-sheet a { color: inherit; text-decoration: none; }
+  .site-head ul, .gnb-m ul, .gnb-sheet ul { margin: 0; padding: 0; list-style: none; }
+  .site-head img, .gnb-m img, .gnb-sheet img { display: block; max-width: none; }
+  .site-head button, .gnb-m button { padding: 0; border: 0; background: none; cursor: pointer; }
+  .site-head { position: sticky; top: 0; z-index: 100; background: #fff; }
+  .gnb-lock, .gnb-lock body { overflow: hidden; }
+
+  /* 공용 — 수능 D-day · 패밀리 사이트 목록 */
+  .gnb__dday { padding: 4px 12px; border-radius: 8px; background: #0d0f14; color: #fff; font-family: Pretendard, sans-serif; font-size: 13px; line-height: 1.5; white-space: nowrap; }
+  .gnb-family__link { display: flex; align-items: center; justify-content: space-between; padding: 16px 0; border-bottom: 1px solid #e6e6e6; }
+  .gnb-family__list li:last-child .gnb-family__link { border-bottom: 0; }
+  .gnb-family__brand { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+  .gnb-family__brand img { width: auto; height: 16px; }
+  .gnb-family__brand span { color: #7f7f7f; font-size: 13px; line-height: 1.5; }
+  .gnb-family__promo { display: flex; flex-direction: column; gap: 8px; padding: 16px; border-radius: 16px; background: #f8f8f8; font-size: 13px; line-height: 1.4; }
+  .gnb-family__promo span { color: #4d4847; }
+  .gnb-family__promo b { color: #7f7f7f; font-weight: 800; }
+
+  /* ── PC (1024~) ── */
+  .gnb { display: none; }
+
+  @media (min-width: 1024px) {
+    .gnb { display: flex; align-items: center; justify-content: space-between; height: 76px; padding: 16px 60px; }
+    .gnb__brand { display: flex; flex-shrink: 0; align-items: center; }
+    .gnb__family { position: relative; }
+    .gnb__family-btn { display: grid; place-items: center; width: 44px; height: 44px; }
+
+    /* 1차 메뉴 — 1024~1279: 14px·간격 12 / 1280~: 16px·30 / 1536~: 48 */
+    .gnb__menu { display: flex; gap: 12px; white-space: nowrap; }
+    .gnb__menu > li { position: relative; }
+    .gnb__link { display: block; font-size: 14px; font-weight: 700; line-height: 1.5; }
+
+    .gnb__shine {
+      background: linear-gradient(90deg, #e6433b, #ff6b63, #fca5a5, #e6433b) 0 center / 200% 100%;
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      animation: gnb-shine 2s linear infinite;
+    }
+
+    /* 2차 메뉴 (1차 메뉴 가운데 정렬, GNB 행 기준 top 39) */
+    .gnb__sub { position: absolute; top: 13px; left: 50%; display: none; padding-top: 16px; transform: translateX(-50%); }
+    .gnb__menu > li:hover .gnb__sub,
+    .gnb__menu > li:focus-within .gnb__sub { display: block; }
+    .gnb__sub ul {
+      display: flex; flex-direction: column; min-width: 224px; padding: 16px 0;
+      border-radius: 24px; background: #fff; filter: drop-shadow(0 8px 12px rgba(148, 148, 165, .36));
+    }
+    .gnb__sub a {
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
+      padding: 6px 32px; color: #4d4847; font-size: 16px; font-weight: 700; line-height: 1.5; white-space: nowrap;
+    }
+    .gnb__sub a:hover, .gnb__sub a:focus-visible { background: #f3f3f3; }
+    .gnb__badge {
+      display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center;
+      width: 50px; padding: 2px 6px; border-radius: 999px; background: #c40f06;
+      color: #fff; font-size: 10px; font-weight: 700; line-height: 1.4;
+    }
+    .gnb__badge--dorm { background: #00b450; }
+
+    /* 패밀리 사이트 (⊙ 버튼 호버) */
+    .gnb__family-panel {
+      position: absolute; top: 37px; right: -60px; z-index: 10; padding-top: 10px;
+      opacity: 0; visibility: hidden; transform: translateY(-8px);
+      transition: opacity .3s cubic-bezier(.4, 0, .2, 1), transform .3s cubic-bezier(.4, 0, .2, 1), visibility .3s;
+    }
+    .gnb__family:hover .gnb__family-panel,
+    .gnb__family:focus-within .gnb__family-panel { opacity: 1; visibility: visible; transform: translateY(0); }
+    .gnb__family-panel .gnb-family { width: 250px; padding: 12px 16px 41px; border-radius: 16px; background: #fff; box-shadow: 0 0 12px rgba(9, 13, 18, .16); }
+
+    .gnb__util { display: flex; flex-shrink: 0; align-items: center; gap: 8px; }
+    .gnb__util .gnb__dday { padding: 4px 16px; }
+    .gnb__util-box {
+      display: flex; align-items: center; justify-content: center; min-width: 118px; height: 28px; padding: 4px 18px;
+      border: 1px solid #e6e6e6; border-radius: 6px; background: #fff; font-size: 13px; font-weight: 800; line-height: 1.5;
+    }
+
+    .gnb-bar, .gnb-m, .gnb-sheet { display: none !important; }
+  }
+  @media (min-width: 1280px) {
+    .gnb__menu { gap: 30px; }
+    .gnb__link { font-size: 16px; }
+    .gnb__util { gap: 16px; }
+  }
+  @media (min-width: 1536px) {
+    .gnb__menu { gap: 48px; }
+  }
+  @keyframes gnb-shine { to { background-position: 200% center; } }
+
+  /* ── MO (~1023) — 헤더 행 69 ── */
+  .gnb-bar { display: flex; align-items: center; justify-content: space-between; height: 69px; padding: 0 20px; background: #fff; }
+  .gnb-bar__brand { display: flex; align-items: center; gap: 4px; }
+  .gnb-bar__family { padding: 4px !important; }
+  .gnb-bar__util { display: flex; align-items: center; }
+  .gnb-bar__box {
+    display: flex; align-items: center; justify-content: center; min-width: 100px; height: 29px; padding: 4px 12px;
+    border: 1px solid #e6e6e6; border-radius: 6px; background: #fff; font-size: 12px; font-weight: 800; line-height: 1.5; white-space: nowrap;
+  }
+  .gnb-bar__menu { margin-left: 16px; }
+
+  /* 전체 메뉴 */
+  .gnb-m { position: fixed; inset: 0; z-index: 1001; overflow-y: auto; overscroll-behavior: contain; padding-bottom: 20px; background: #fff; transform: translateZ(0); }
+  .gnb-m__top { display: flex; align-items: center; justify-content: space-between; height: 68px; padding: 0 20px; }
+  .gnb-m__util { display: flex; align-items: center; gap: 12px; }
+  .gnb-m__close { margin-left: 4px; }
+  .gnb-m__body { padding: 0 20px; }
+  .gnb-m__title { margin: 0; color: #000; font-size: 24px; font-weight: 700; line-height: 1.4; }
+  .gnb-m__title span { display: block; color: #c40f06; }
+  .gnb-m__pair { display: flex; gap: 8px; }
+  .gnb-m__stack { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+  .gnb-m--sparta .gnb-m__pair { margin-top: 24px; }
+  .gnb-m__btn {
+    display: flex; flex: 1; align-items: center; justify-content: center; min-height: 38px; padding: 8px 18px;
+    border-radius: 6px; font-size: 13px; font-weight: 800; line-height: 1.5; text-align: center;
+  }
+  .gnb-m__btn--dark { border: 1px solid #3e3a39; background: #000; color: #fff !important; }
+  .gnb-m__btn--line { border: 1px solid #e6e6e6; background: #fff; color: #000 !important; }
+  .gnb-m__btn--line em { margin: 0 .25em; color: #c40f06; font-style: normal; }
+  .gnb-m__list { margin-top: 32px !important; }
+  .gnb-m__row { display: flex; align-items: center; justify-content: space-between; height: 60px; border-bottom: 1px solid #e6e6e6; }
+  .gnb-m__label { flex: 1; color: #000 !important; font-size: 16px; font-weight: 800; line-height: 1.8; }
+  .gnb-m__toggle { display: flex; align-items: center; height: 100%; padding-left: 32px !important; }
+  .gnb-m__toggle img { transition: transform .2s cubic-bezier(.4, 0, .2, 1); }
+  .gnb-m__toggle[aria-expanded="true"] img { transform: rotate(180deg); }
+  .gnb-m__sub { display: flex; flex-direction: column; gap: 20px; padding: 20px 0 !important; animation: gnb-unfold .3s cubic-bezier(.34, 1.4, .64, 1); transform-origin: top; }
+  .gnb-m__sub[hidden] { display: none; }
+  .gnb-m__sub a { display: flex; align-items: center; justify-content: space-between; color: #000 !important; font-size: 14px; line-height: 1.5; white-space: nowrap; }
+  .gnb-m__badge {
+    display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center; width: 50px; height: 18px;
+    border-radius: 20px; background: #c40f06; color: #fff; font-size: 10px; font-weight: 700; line-height: 1;
+  }
+  .gnb-m__badge--dorm { background: #00b450; }
+  @keyframes gnb-unfold { from { opacity: 0; transform: scaleY(.6); } to { opacity: 1; transform: scaleY(1); } }
+
+  /* 패밀리 사이트 바텀시트 */
+  .gnb-sheet { position: fixed; inset: 0; z-index: 1002; display: flex; align-items: flex-end; }
+  .gnb-sheet[hidden] { display: none; }
+  .gnb-sheet__dim { position: absolute; inset: 0; background: rgba(0, 0, 0, .5); opacity: 0; transition: opacity .3s ease; }
+  .gnb-sheet__panel {
+    position: relative; width: 100%; max-height: 90dvh; overflow-y: auto; padding: 40px 20px 60px;
+    border-radius: 8px 8px 0 0; background: #fff; transform: translateY(100%); transition: transform .3s cubic-bezier(.4, 0, .2, 1);
+  }
+  .gnb-sheet.is-open .gnb-sheet__dim { opacity: 1; }
+  .gnb-sheet.is-open .gnb-sheet__panel { transform: translateY(0); }
+  .gnb-sheet__title { margin: 0 0 8px; color: #222; font-size: 18px; font-weight: 800; line-height: 1.4; }
+
+  /* 맨 위로 버튼 (GNB 공용) — MO 우하단 20 / PC 우하단 40 */
+  .gnb-top {
+    position: fixed; z-index: 50; right: 20px; bottom: 20px; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%;
+    background: none; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity .3s;
+  }
+  .gnb-top img { display: block; width: 40px; height: 40px; }
+  .gnb-top.is-show { opacity: 1; pointer-events: auto; }
+  .gnb-top:focus-visible { outline: 2px solid #3e3a39; outline-offset: 2px; }
+  @media (min-width: 1024px) { .gnb-top { right: 40px; bottom: 40px; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gnb__shine, .gnb-m__sub { animation: none; }
+    .gnb-sheet__dim, .gnb-sheet__panel, .gnb__family-panel, .gnb-top { transition: none; }
+  }
+  /* ============ /잇올 사이트 GNB ============ */
