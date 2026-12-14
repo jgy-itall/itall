@@ -64,7 +64,7 @@
 .p26-card__photo { flex: none; width: calc(274 * var(--u)); height: calc(274 * var(--u)); object-fit: cover; }
 
 /* 아코디언 */
-.qa { border-bottom: 1px solid var(--line-normal); }
+.qa { } /* 시안: 마지막 문항 아래 선 없음 */
 .qa__item { }
 .qa__head { box-shadow: inset 0 1px 0 var(--line-normal); } /* 시안 선은 안쪽 1px → 문항 높이 PC 80 · MO 108/84 */
 .qa__h { font: inherit; }
