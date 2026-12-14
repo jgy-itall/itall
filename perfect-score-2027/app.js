@@ -263,38 +263,52 @@
     document.addEventListener('pv:change', updateFixed);
   }
 
-  /* ── 시안 확인용 전환 탭 (왼쪽 아래): 만점자 1명 ↔ 2명 예시. 주소에 ?students=2 를 붙이면 2명 화면으로 열림 ── */
+  /* ── 시안 확인용 전환 탭 (왼쪽 아래): 두 번째 만점자 이름 「박준혁」(둘 다 노출) ↔ 「박○○」(최민서 단일 노출). 기본 = 단일 노출, 주소 ?name=full ── */
   var pv = document.querySelector('[data-pv]');
   if (pv) {
     var pvInd = pv.querySelector('.pv__ind');
     var pvBtns = [].slice.call(pv.querySelectorAll('.pv__btn'));
-    var placePv = function () {   /* 흰 선택 표시를 켜진 버튼 위치·폭에 맞춤 */
+    var placePv = function () {
       var on = pv.querySelector('.pv__btn.is-on');
       if (on) { pvInd.style.width = on.offsetWidth + 'px'; pvInd.style.transform = 'translateX(' + on.offsetLeft + 'px)'; }
     };
-    var setStudents = function (n, keepUrl) {
-      root.classList.toggle('is-two', n === 2);
+    var setName = function (mode, keepUrl) {
+      root.classList.add('is-two');
+      root.classList.toggle('is-anon', mode === 'anon');
       pvBtns.forEach(function (btn) {
-        var on = Number(btn.getAttribute('data-students')) === n;
+        var on = btn.getAttribute('data-name') === mode;
         btn.classList.toggle('is-on', on);
         btn.setAttribute('aria-pressed', String(on));
       });
       placePv();
-      if (n !== 2) selectStudent(0);
       if (!keepUrl && window.history && history.replaceState) {
         var url = new URL(window.location.href);
-        if (n === 2) url.searchParams.set('students', '2'); else url.searchParams.delete('students');
+        if (mode === 'full') url.searchParams.set('name', 'full'); else url.searchParams.delete('name');
         history.replaceState(null, '', url);
       }
       document.dispatchEvent(new CustomEvent('pv:change'));
     };
     pv.addEventListener('click', function (e) {
       var btn = e.target.closest('.pv__btn');
-      if (btn) setStudents(Number(btn.getAttribute('data-students')));
+      if (btn) setName(btn.getAttribute('data-name'));
     });
-    var initial = new URLSearchParams(window.location.search).get('students') === '2' ? 2 : 1;
-    setStudents(initial, true);
+    setName(new URLSearchParams(window.location.search).get('name') === 'full' ? 'full' : 'anon', true);
     window.addEventListener('resize', placePv);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(placePv);
   }
+
+  /* ── 인터뷰 영상: 썸네일 클릭 시 유튜브 iframe 으로 교체해 재생 (페이지 열 때는 유튜브를 불러오지 않음) ── */
+  [].forEach.call(document.querySelectorAll('[data-yt]'), function (box) {
+    var poster = box.querySelector('.video__poster');
+    poster.addEventListener('click', function () {
+      var f = document.createElement('iframe');
+      f.className = 'video__frame';
+      f.src = 'https://www.youtube-nocookie.com/embed/' + box.getAttribute('data-yt') + '?autoplay=1&rel=0&playsinline=1';
+      f.title = box.getAttribute('data-yt-title') || '인터뷰 영상';
+      f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      f.allowFullscreen = true;
+      box.replaceChild(f, poster);
+      f.focus();
+    });
+  });
 })();

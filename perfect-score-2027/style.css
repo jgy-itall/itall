@@ -83,7 +83,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* ───────── 키비주얼 ───────── */
 .kv { position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: flex-start; height: calc(420 * var(--u)); padding: calc(80 * var(--u)) calc(180 * var(--u)) 0; overflow: hidden; overflow: clip; /* clip: 안쪽으로 스크롤되지 않게 (포커스 이동 등으로 KV 안이 밀리는 것 방지) */ }
 /* 만점자 2명 예시: 학생 정보가 한 줄 늘어 키비주얼이 440 (문구는 세로 가운데) */
-.is-two .kv { height: calc(440 * var(--u)); padding-top: calc(75 * var(--u)); }
+.is-two .kv { height: calc(500 * var(--u)); padding-top: calc(50 * var(--u)); }
 .kv__bg { position: absolute; left: 0; top: calc(-126.6 * var(--u)); width: 100%; height: calc(717.2 * var(--u)); max-width: none; }
 .kv__bg--flip { display: none; }
 .kv__trophy { position: absolute; left: calc(572.2 * var(--u)); top: calc(8.2 * var(--u)); width: calc(565.9 * var(--u)); height: calc(517.7 * var(--u)); max-width: none; object-fit: contain; }
@@ -134,8 +134,28 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .is-two .confetti--pc2 { left: calc(667 * var(--u)); top: calc(15 * var(--u)); }
   .is-two .confetti--pc3 { left: calc(1068 * var(--u)); top: calc(344 * var(--u)); }
   .is-two .confetti--pc4 { left: calc(1143 * var(--u)); top: calc(245 * var(--u)); }
-  .is-two .confetti--pc5 { left: calc(482 * var(--u)); top: calc(294 * var(--u)); }
+  .is-two .confetti--pc5 { left: calc(574 * var(--u)); top: calc(257 * var(--u)); }
 }
+
+/* ── v1.1 KV 문구 (재원기간 추가 버전) ── */
+.kv__copy { gap: calc(16 * var(--u)); }
+.kv__head { display: flex; flex-direction: column; align-items: flex-start; gap: calc(12 * var(--u)); }
+.kv__sub { font-size: calc(24 * var(--u)); font-weight: 700; line-height: calc(32 * var(--u)); letter-spacing: .02em; color: var(--text-strong); }
+.is-two .kv__title, .kv__title { display: flex; flex-direction: column; align-items: flex-start; font-size: calc(49 * var(--u)); padding-bottom: 0; letter-spacing: 0; }
+.kv__l1 { font-size: calc(48.5 * var(--u)); line-height: calc(60 * var(--u)); letter-spacing: .02em; }
+.kv__l2 { font-size: calc(57 * var(--u)); line-height: calc(68 * var(--u)); letter-spacing: -.056em; }
+.kv__l3 { font-size: calc(100 * var(--u)); line-height: calc(114 * var(--u)); letter-spacing: .01em; font-style: normal; color: var(--primary-strong); }
+.kv__students { list-style: none; display: flex; flex-direction: column; }
+.kv__students li { display: flex; align-items: center; gap: calc(12 * var(--u)); height: calc(32 * var(--u)); font-size: calc(22 * var(--u)); font-weight: 600; letter-spacing: -.0194em; color: var(--text-strong); white-space: nowrap; }
+.kv__students i { flex: none; width: 1px; height: calc(16 * var(--u)); background: var(--text-strong); }
+.kv__name small { font-size: calc(18 * var(--u)); font-weight: 500; letter-spacing: -.0002em; color: var(--text-neutral); }
+.kv__foot { font-size: max(13px, calc(13 * var(--u))); font-weight: 400; line-height: 1.385; letter-spacing: .0194em; color: var(--neutral-30); white-space: nowrap; }
+/* 두 번째 만점자 이름 — 실명(둘 다 노출) / 익명(최민서 단일 노출) */
+.nm-anon { display: none; }
+.is-anon .nm-full { display: none; }
+.is-anon .nm-anon { display: inline; }
+.mo-txt { display: none; }
+.stay__title .stay__sub { font-size: calc(16 * var(--u)); font-weight: 500; color: var(--text-neutral); }
 
 /* 학년도 드롭다운 — 버튼은 검정 채움, 목록은 화면 위에 겹쳐서 열림 */
 .year { position: absolute; top: calc(24 * var(--u)); right: calc(32 * var(--u)); z-index: 5; }
@@ -159,14 +179,18 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
     linear-gradient(90deg, #f0eeed 0%, #f2f0ef 12.5%, #f2f0f0 25%, #f4f1f1 37.5%, #f5f3f2 50%, #f6f5f4 62.5%, #f6f4f3 75%, #f5f2f2 87.5%, #f3f2f1 100%); }
 
 /* 인터뷰 영상 (16:9) */
-.video { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(24 * var(--u)); width: 100%; aspect-ratio: 856 / 480; border-radius: calc(24 * var(--u)); overflow: hidden;
+.video { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(24 * var(--u)); width: 100%; aspect-ratio: 16 / 9; /* 유튜브 16:9 — 856×480 이면 좌우 검정 줄 생김 */ border-radius: calc(24 * var(--u)); overflow: hidden;
   background: linear-gradient(90deg, #15161a, #4a0f13); }
 .video__trophy { position: absolute; left: calc(370 * var(--u)); top: calc(16 * var(--u)); width: calc(526 * var(--u)); height: calc(481 * var(--u)); max-width: none; object-fit: contain; opacity: .3; filter: blur(calc(5 * var(--u))); }
 .video__play { position: relative; width: calc(72 * var(--u)); height: calc(72 * var(--u)); transition: transform .25s cubic-bezier(.2, .7, .2, 1); }
 .video__title { position: relative; font-family: "GmarketSans", sans-serif; font-size: calc(48 * var(--u)); font-weight: 700; line-height: 1.24; letter-spacing: .04em; color: #fff; white-space: nowrap; }
+.video { background: #0d0f14; }
+.video__poster { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; cursor: pointer; }
+.video__thumb { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.video__frame { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .video:hover .video__play { transform: scale(1.06); }
 .video:active .video__play { transform: scale(.97); }
-.video:focus-visible { outline: 2px solid #fff; outline-offset: calc(-8 * var(--u)); }
+.video__poster:focus-visible { outline: 2px solid #fff; outline-offset: calc(-8 * var(--u)); }
 
 /* 안내 모달 — 공용 Modal/Alert 컴포넌트 (이 페이지는 PC 500 · MO 350, 고정 px) */
 .modal { position: fixed; inset: 0; margin: auto; width: 500px; max-width: calc(100% - 40px); height: fit-content; padding: 24px; border: 0; border-radius: 16px; background: #fff; box-shadow: 0 2px 8px rgba(165, 163, 171, .08); color: #0d0f14;
@@ -202,6 +226,21 @@ html { scrollbar-gutter: stable; }
 html:has(.modal[open]) { overflow: hidden; }
 
 /* 인터뷰 카드 */
+/* ───────── 재원 기간 (Figma v1.1 재원기간 추가) ───────── */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.stay { --stay-line: #e5e6e9; --stay-sum: #f5f6f7; display: flex; flex-direction: column; gap: calc(40 * var(--u)); padding: calc(40 * var(--u)); border-radius: calc(24 * var(--u)); background: #fff; box-shadow: 0 calc(8 * var(--u)) calc(24 * var(--u)) rgba(0, 0, 0, .06); }
+.stay__block { display: flex; flex-direction: column; gap: calc(16 * var(--u)); }
+.stay__block--two { display: none; }
+.is-two .stay__block--two { display: flex; }
+.stay__title { font-size: calc(20 * var(--u)); font-weight: 600; line-height: 1.4; color: var(--text-strong); word-break: keep-all; }
+.stay__table { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0; border-radius: calc(8 * var(--u)); overflow: hidden; outline: 1px solid var(--stay-line); outline-offset: -1px; /* 시안처럼 테두리를 안쪽에 그려 높이에 넣지 않음 */
+  font-size: calc(16 * var(--u)); font-weight: 500; line-height: 1.4; color: var(--text-strong); text-align: center; word-break: keep-all; }
+.stay__table .c1 { width: calc(160 / 776 * 100%); } .stay__table .c2 { width: calc(320 / 776 * 100%); } .stay__table .c3 { width: calc(160 / 776 * 100%); } .stay__table .c4 { width: calc(136 / 776 * 100%); }
+.stay__table th, .stay__table td { height: calc(49 * var(--u)); /* 시안: 행 48 + 아래 선 1 */ padding: 0 calc(4 * var(--u)); border-bottom: 1px solid var(--stay-line); vertical-align: middle; }
+.stay__table thead th { background: var(--text-strong); color: #fff; font-weight: 600; border-bottom: 0; }
+.stay__table tfoot th, .stay__table tfoot td { height: calc(48 * var(--u)); background: var(--stay-sum); font-weight: 600; border-bottom: 0; }
+.stay__merge { border-right: 1px solid var(--stay-line); }
+
 .interview { padding: calc(48 * var(--u)) calc(40 * var(--u)); border-radius: calc(32 * var(--u)); background: #fff; box-shadow: 0 calc(8 * var(--u)) calc(24 * var(--u)) rgba(0, 0, 0, .06); }
 .interview__head { display: flex; align-items: center; gap: calc(40 * var(--u)); }
 .interview__copy { flex: none; width: calc(455 * var(--u)); display: flex; flex-direction: column; align-items: flex-start; gap: calc(16 * var(--u)); }
@@ -215,13 +254,15 @@ html:has(.modal[open]) { overflow: hidden; }
 .interview__note li { display: flex; gap: calc(4 * var(--u)); }
 .interview__note li::before { content: "※"; flex: none; }
 .mo-br { display: none; }
-.interview__photo { position: relative; flex: none; width: calc(239 * var(--u)); height: calc(212 * var(--u)); overflow: hidden; }
+.interview__photo { position: relative; flex: none; width: calc(248 * var(--u)); height: calc(220 * var(--u)); overflow: hidden; }
 .interview__photo img { position: absolute; left: -34.89%; top: -16.38%; width: 183.09%; height: 137.54%; max-width: none; }
 
 /* 아코디언 */
 .acc { border-top: 1px solid var(--line-normal); }
 .acc__item { border-bottom: 1px solid var(--line-normal); transition: background-color .3s var(--ease); }
 .acc__item.is-open { background: var(--open-bg); }
+/* v1.1: 마지막 문항(닫힘)은 아래 여백 없이 카드 여백으로 마무리 (PC 시안 Q12 높이 80) */
+@media (min-width: 1024px) { .acc__item:last-child:not(.is-open) .acc__head { padding-bottom: 0; } }
 .acc__h { font: inherit; }
 .acc__head { display: flex; align-items: center; gap: calc(20 * var(--u)); width: 100%; padding: calc(28 * var(--u)) calc(24 * var(--u)); text-align: left; }
 .acc__head:focus-visible { outline-offset: -2px; }
@@ -291,6 +332,16 @@ html:has(.modal[open]) { overflow: hidden; }
 
 /* ═════════ MO (시안 390 기준) — 1024px 미만 ═════════ */
 @media (max-width: 1023px) {
+  /* 재원 기간 — MO 390 */
+  .stay { gap: calc(28 * var(--u)); padding: calc(20 * var(--u)); border-radius: calc(20 * var(--u)); }
+  .stay__block { gap: calc(12 * var(--u)); }
+  .stay__title { font-size: calc(16 * var(--u)); }
+  .stay__title .stay__sub { display: block; font-size: max(13px, calc(13 * var(--u))); }
+  .stay__table { font-size: max(13px, calc(13 * var(--u))); }
+  .stay__table .c1 { width: calc(64 / 310 * 100%); } .stay__table .c2 { width: calc(120 / 310 * 100%); } .stay__table .c3 { width: calc(64 / 310 * 100%); } .stay__table .c4 { width: calc(62 / 310 * 100%); }
+  .stay__table th, .stay__table td { height: calc(53 * var(--u)); }
+  .stay__table thead th { height: calc(41 * var(--u)); }
+  .stay__table tfoot th, .stay__table tfoot td { height: calc(52 * var(--u)); }
   .page-head { max-width: none; padding: 28px 20px 20px; }
   .page-head__title { font-size: 22px; white-space: normal; }
   .page-head__back { display: block; }
@@ -409,7 +460,7 @@ html:has(.modal[open]) { overflow: hidden; }
   .stabs--fixed { width: 350px; }
   .stabs--fixed .stabs__tab { height: calc(40 * var(--u)); }
 
-  .pv { left: 12px; bottom: 12px; }
+  .pv { left: 50%; bottom: 12px; transform: translateX(-50%); } /* 태블릿·모바일: 가운데 정렬 */
   .pv__btn { height: 36px; padding: 0 12px; font-size: 13px; }
 }
 
@@ -420,4 +471,22 @@ html:has(.modal[open]) { overflow: hidden; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }
+}
+
+/* v1.1 KV 문구 — MO 390 (기존 모바일 규칙 뒤에 두어 덮어씀) */
+@media (max-width: 1023px) {
+  /* v1.1 KV 문구 — MO 390 (가운데 정렬, 간격 12) */
+  .kv__copy { gap: calc(12 * var(--u)); }
+  .kv__head { align-items: center; gap: calc(12 * var(--u)); }
+  .kv__sub { font-size: calc(18 * var(--u)); line-height: calc(24 * var(--u)); letter-spacing: .03em; }
+  .is-two .kv__title, .kv__title { align-items: center; gap: calc(1 * var(--u)); margin-top: 0; padding-bottom: 0; }
+  .kv__l1 { font-size: calc(37 * var(--u)); line-height: calc(46 * var(--u)); letter-spacing: 0; }
+  .kv__l2 { font-size: calc(40 * var(--u)); line-height: calc(50 * var(--u)); letter-spacing: 0; }
+  .kv__l3 { font-size: calc(79 * var(--u)); line-height: calc(93 * var(--u)); letter-spacing: 0; }
+  .kv__students { align-items: center; }
+  .kv__students li { gap: calc(8 * var(--u)); height: calc(24 * var(--u)); font-size: calc(16 * var(--u)); letter-spacing: .0057em; }
+  .kv__students i { height: calc(13 * var(--u)); }
+  .kv__name small { font-size: calc(14 * var(--u)); letter-spacing: .0145em; }
+  .pc-txt { display: none; }
+  .mo-txt { display: inline; }
 }

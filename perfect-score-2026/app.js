@@ -43,7 +43,7 @@
   var qa = document.getElementById('qa');
   if (qa) {
     qa.innerHTML = QA.map(function (item, i) {
-      var open = i === 0;
+      var open = false;   /* 시안(2026 v1.0)은 처음에 모든 문항 닫힘 */
       return '<div class="qa__item' + (open ? ' is-open' : '') + '">' +
         '<h3 class="qa__h"><button class="qa__head" type="button" aria-expanded="' + open + '" aria-controls="qa-panel-' + i + '" id="qa-head-' + i + '">' +
           '<span class="qa__num">Q' + (i + 1) + '</span>' +
