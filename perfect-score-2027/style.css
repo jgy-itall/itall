@@ -260,6 +260,7 @@ html:has(.modal[open]) { overflow: hidden; }
 /* 아코디언 */
 .acc { border-top: 1px solid var(--line-normal); }
 .acc__item { border-bottom: 1px solid var(--line-normal); transition: background-color .3s var(--ease); }
+.acc__item:last-child { border-bottom: 0; } /* 시안: 마지막 문항 아래 선 없음 */
 .acc__item.is-open { background: var(--open-bg); }
 /* v1.1: 마지막 문항(닫힘)은 아래 여백 없이 카드 여백으로 마무리 (PC 시안 Q12 높이 80) */
 @media (min-width: 1024px) { .acc__item:last-child:not(.is-open) .acc__head { padding-bottom: 0; } }

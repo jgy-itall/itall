@@ -100,6 +100,7 @@
       if (!head) return;
       var item = head.closest('.acc__item');
       var willOpen = !item.classList.contains('is-open');
+      if (willOpen) accAnchor(item, '.acc__head');
       acc.querySelectorAll('.acc__item.is-open').forEach(function (el) { setOpen(el, false); });
       if (willOpen) setOpen(item, true);
     });
@@ -206,6 +207,41 @@
   /* ── 학생 탭 (만점자 2명 이상일 때만 노출): 두 탭은 각각의 버튼(선택 시 색이 부드럽게 바뀜), 탭을 바꾸면 아코디언은 첫 문항만 펼친 상태로 초기화 ──
      두 번째 학생의 영상·인터뷰 원고는 아직 없어, 예시에서는 배지 이름만 바뀌고 본문은 같은 내용을 보여 줌 */
   var root = document.documentElement;
+
+  /* ── 아코디언 열 때 위치 보정 (운영 페이지 itall.com/glory_honor/perfect-story/2027 과 같은 방식) ──
+        위에 열려 있던 문항이 닫히면서 새로 연 문항 머리가 화면 위(GNB·상단 고정 탭 뒤)로 밀려 올라가는 경우에만,
+        그 머리가 GNB(+고정 탭) 아래 16px 에 오도록 부드럽게 스크롤. 600ms 뒤 한 번 더 맞추고, 그 사이 휠·터치·키 입력이 있으면 멈춤 */
+  var accAnchorStop = null;
+  var accTopOffset = function () {
+    var head = document.querySelector('.site-head');
+    var tabs = document.querySelector('[data-stabs-fixed]');
+    var tabsOn = tabs && document.documentElement.classList.contains('is-two');
+    return (head ? head.offsetHeight : 0) + (tabsOn ? 16 + tabs.offsetHeight : 0) + 16;
+  };
+  var accAnchor = function (item, headSel) {
+    if (accAnchorStop) accAnchorStop();
+    var prev = [].find.call(item.parentElement.children, function (el) { return el !== item && el.classList.contains('is-open'); });
+    var above = prev && (prev.compareDocumentPosition(item) & Node.DOCUMENT_POSITION_FOLLOWING);
+    var shrink = above ? prev.offsetHeight - prev.querySelector(headSel).offsetHeight : 0;
+    var g = item.getBoundingClientRect().top - shrink - accTopOffset();
+    if (g >= 0) return;
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var behavior = reduce ? 'auto' : 'smooth';
+    var evs = ['wheel', 'touchstart', 'keydown'];
+    requestAnimationFrame(function () { requestAnimationFrame(function () {
+      window.scrollTo({ top: window.scrollY + g, behavior: behavior });
+      var timer;
+      var stop = function () { clearTimeout(timer); evs.forEach(function (ev) { window.removeEventListener(ev, stop); }); if (accAnchorStop === stop) accAnchorStop = null; };
+      timer = setTimeout(function () {
+        stop();
+        if (!item.isConnected || !item.classList.contains('is-open')) return;
+        var d = item.getBoundingClientRect().top - accTopOffset();
+        if (Math.abs(d) > 5) window.scrollTo({ top: window.scrollY + d, behavior: behavior });
+      }, 600);
+      evs.forEach(function (ev) { window.addEventListener(ev, stop, { passive: true }); });
+      accAnchorStop = stop;
+    }); });
+  };
   var tabSets = [].slice.call(document.querySelectorAll('[data-stabs], [data-stabs-fixed]'));
   var mainTabs = document.querySelector('[data-stabs]');
   var fixedTabs = document.querySelector('[data-stabs-fixed]');
@@ -303,7 +339,7 @@
     poster.addEventListener('click', function () {
       var f = document.createElement('iframe');
       f.className = 'video__frame';
-      f.src = 'https://www.youtube-nocookie.com/embed/' + box.getAttribute('data-yt') + '?autoplay=1&rel=0&playsinline=1';
+      f.src = 'https://www.youtube-nocookie.com/embed/' + box.getAttribute('data-yt') + '?playsinline=1&rel=0&autoplay=1';
       f.title = box.getAttribute('data-yt-title') || '인터뷰 영상';
       f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
       f.allowFullscreen = true;
