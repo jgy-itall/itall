@@ -84,7 +84,7 @@
 .qa__item.is-open .qa__panel { grid-template-rows: 1fr; opacity: 1; }
 .qa__clip { overflow: hidden; }
 .qa__body { display: flex; flex-direction: column; gap: calc(24 * var(--u)); padding: calc(40 * var(--u)); border-top: 1px solid var(--line-normal); background: #f1f2f4; }
-.qa__body p { font-size: max(13px, calc(16 * var(--u))); font-weight: 400; line-height: 1.5; letter-spacing: .0057em; color: var(--text-normal); }
+.qa__body p { font-size: calc(16 * var(--u)); font-weight: 400; line-height: 1.5; letter-spacing: .0057em; color: var(--text-normal); }
 .qa__body strong { font-weight: 600; color: var(--p-hl); }
 
 /* ═════════ MO (시안 390 기준) — 1024px 미만 ═════════ */
@@ -131,5 +131,5 @@
   .qa__chev { grid-column: 2; grid-row: 1; width: calc(24 * var(--u)); height: calc(24 * var(--u)); }
   .qa__q { grid-column: 1 / -1; grid-row: 2; font-size: calc(15 * var(--u)); line-height: calc(24 * var(--u)); letter-spacing: .0096em; }
   .qa__body { gap: calc(20 * var(--u)); padding: calc(20 * var(--u)) calc(16 * var(--u)); }
-  .qa__body p { font-size: max(13px, calc(14 * var(--u))); line-height: 1.429; letter-spacing: .0145em; }
+  .qa__body p { font-size: calc(14 * var(--u)); line-height: 1.429; letter-spacing: .0145em; }
 }
