@@ -244,6 +244,7 @@ html:has(.modal[open]) { overflow: hidden; }
 .interview { padding: calc(48 * var(--u)) calc(40 * var(--u)); border-radius: calc(32 * var(--u)); background: #fff; box-shadow: 0 calc(8 * var(--u)) calc(24 * var(--u)) rgba(0, 0, 0, .06); }
 .interview__head { display: flex; align-items: center; gap: calc(40 * var(--u)); }
 .interview__copy { flex: none; width: calc(455 * var(--u)); display: flex; flex-direction: column; align-items: flex-start; gap: calc(16 * var(--u)); }
+@media (min-width: 1024px) { .interview__head { align-items: flex-start; } } /* 시안: 문구 묶음 위쪽 맞춤 */
 .badge { padding: calc(8 * var(--u)) calc(16 * var(--u)); border-radius: calc(20 * var(--u)); background: var(--text-normal); font-size: calc(16 * var(--u)); font-weight: 600; line-height: 1.5; letter-spacing: .0057em; color: #fff; white-space: nowrap; }
 .badge b { font-weight: inherit; color: var(--yellow-70); }
 .interview__title { font-size: calc(36 * var(--u)); font-weight: 800; line-height: 1.334; letter-spacing: -.027em; color: var(--text-normal); }
@@ -336,13 +337,16 @@ html:has(.modal[open]) { overflow: hidden; }
   /* 재원 기간 — MO 390 */
   .stay { gap: calc(28 * var(--u)); padding: calc(20 * var(--u)); border-radius: calc(20 * var(--u)); }
   .stay__block { gap: calc(12 * var(--u)); }
-  .stay__title { font-size: calc(16 * var(--u)); }
-  .stay__title .stay__sub { display: block; font-size: max(13px, calc(13 * var(--u))); }
+  .stay__title { font-size: calc(16 * var(--u)); line-height: calc(22 * var(--u)); }
+  .stay__title .stay__sub { display: block; font-size: max(13px, calc(13 * var(--u))); line-height: calc(18 * var(--u)); }
   .stay__table { font-size: max(13px, calc(13 * var(--u))); }
-  .stay__table .c1 { width: calc(64 / 310 * 100%); } .stay__table .c2 { width: calc(120 / 310 * 100%); } .stay__table .c3 { width: calc(64 / 310 * 100%); } .stay__table .c4 { width: calc(62 / 310 * 100%); }
+  .stay__table .c1 { width: calc(76 / 310 * 100%); } .stay__table .c2 { width: calc(106 / 310 * 100%); } .stay__table .c3 { width: calc(64 / 310 * 100%); } .stay__table .c4 { width: calc(64 / 310 * 100%); }
   .stay__table th, .stay__table td { height: calc(53 * var(--u)); }
   .stay__table thead th { height: calc(41 * var(--u)); }
   .stay__table tfoot th, .stay__table tfoot td { height: calc(52 * var(--u)); }
+  /* 시안: 합계 행만 64 / 246 칸 → 글자 중심을 왼쪽으로 6 이동 */
+  .stay__table tfoot th { padding-right: calc(16 * var(--u)); }
+  .stay__table tfoot td { padding-right: calc(16 * var(--u)); }
   .page-head { max-width: none; padding: 28px 20px 20px; }
   .page-head__title { font-size: 22px; white-space: normal; }
   .page-head__back { display: block; }
