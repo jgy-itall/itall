@@ -148,6 +148,11 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .kv__students { list-style: none; display: flex; flex-direction: column; }
 .kv__students li { display: flex; align-items: center; gap: calc(12 * var(--u)); height: calc(32 * var(--u)); font-size: calc(22 * var(--u)); font-weight: 600; letter-spacing: -.0194em; color: var(--text-strong); white-space: nowrap; }
 .kv__students i { flex: none; width: 1px; height: calc(16 * var(--u)); background: var(--text-strong); }
+/* PC: 두 줄의 구분선(|)이 같은 자리에 오도록 센터명 칸 폭을 긴 쪽에 맞춤 (시안: 센터명 칸 241 고정) */
+@media (min-width: 1024px) {
+  .kv__students { display: grid; grid-template-columns: max-content 1px max-content; column-gap: calc(12 * var(--u)); justify-content: start; }
+  .kv__students li { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; }
+}
 .kv__name small { font-size: calc(18 * var(--u)); font-weight: 500; letter-spacing: -.0002em; color: var(--text-neutral); }
 .kv__foot { font-size: calc(13 * var(--u)); font-weight: 400; line-height: 1.385; letter-spacing: .0194em; color: var(--neutral-30); white-space: nowrap; }
 /* 두 번째 만점자 이름 — 실명(둘 다 노출) / 익명(최민서 단일 노출) */
@@ -228,18 +233,42 @@ html:has(.modal[open]) { overflow: hidden; }
 /* 인터뷰 카드 */
 /* ───────── 재원 기간 (Figma v1.1 재원기간 추가) ───────── */
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-.stay { --stay-line: #e5e6e9; --stay-sum: #f5f6f7; display: flex; flex-direction: column; gap: calc(40 * var(--u)); padding: calc(40 * var(--u)); border-radius: calc(24 * var(--u)); background: #fff; box-shadow: 0 calc(8 * var(--u)) calc(24 * var(--u)) rgba(0, 0, 0, .06); }
+.stay, .notice { --stay-line: var(--line-normal); --stay-sum: #f1f2f4; }
+.stay { display: flex; flex-direction: column; gap: calc(40 * var(--u)); padding: calc(40 * var(--u)); border-radius: calc(24 * var(--u)); background: #fff; box-shadow: 0 calc(8 * var(--u)) calc(24 * var(--u)) rgba(0, 0, 0, .06); }
 .stay__block { display: flex; flex-direction: column; gap: calc(16 * var(--u)); }
-.stay__block--two { display: none; }
-.is-two .stay__block--two { display: flex; }
 .stay__title { font-size: calc(20 * var(--u)); font-weight: 600; line-height: 1.4; color: var(--text-strong); word-break: keep-all; }
-.stay__table { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0; border-radius: calc(8 * var(--u)); overflow: hidden; outline: 1px solid var(--stay-line); outline-offset: -1px; /* 시안처럼 테두리를 안쪽에 그려 높이에 넣지 않음 */
+.stay__table { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0; border-top: 1px solid var(--stay-line); border-bottom: 1px solid var(--stay-line); /* v1.2: 모서리 없이 위·아래 선만 */
   font-size: calc(16 * var(--u)); font-weight: 500; line-height: 1.4; color: var(--text-strong); text-align: center; word-break: keep-all; }
 .stay__table .c1 { width: calc(160 / 776 * 100%); } .stay__table .c2 { width: calc(320 / 776 * 100%); } .stay__table .c3 { width: calc(160 / 776 * 100%); } .stay__table .c4 { width: calc(136 / 776 * 100%); }
 .stay__table th, .stay__table td { height: calc(49 * var(--u)); /* 시안: 행 48 + 아래 선 1 */ padding: 0 calc(4 * var(--u)); border-bottom: 1px solid var(--stay-line); vertical-align: middle; }
-.stay__table thead th { background: var(--text-strong); color: #fff; font-weight: 600; border-bottom: 0; }
-.stay__table tfoot th, .stay__table tfoot td { height: calc(48 * var(--u)); background: var(--stay-sum); font-weight: 600; border-bottom: 0; }
+.stay__table thead th { height: calc(48 * var(--u)); /* 표 위쪽 선 1 포함 49 */ background: var(--text-strong); color: #fff; font-weight: 600; }
+.stay__table tfoot th, .stay__table tfoot td { height: calc(47 * var(--u)); /* 표 아래쪽 선 1 포함 48 */ background: var(--stay-sum); font-weight: 600; border-bottom: 0; }
 .stay__merge { border-right: 1px solid var(--stay-line); }
+
+/* ───────── 탭별 내용 전환 (v1.2) — html.is-park 이면 두 번째 만점자(공지 카드) ───────── */
+[data-panel="1"] { display: none; }
+.is-park [data-panel="0"] { display: none; }
+.is-park .notice { display: flex; }
+
+/* ───────── 공지 카드 (v1.2 · 두 번째 만점자 탭) — 인사 → 재원 이력 → 만점자 세부 현황 → 맺음말 ───────── */
+.notice { flex-direction: column; gap: calc(48 * var(--u)); padding: calc(48 * var(--u)) calc(40 * var(--u)); border-radius: calc(32 * var(--u)); background: #fff; box-shadow: 0 calc(8 * var(--u)) calc(24 * var(--u)) rgba(0, 0, 0, .06); color: var(--text-strong); word-break: keep-all; }
+.notice__intro { display: flex; flex-direction: column; gap: calc(12 * var(--u)); }
+.notice__sec { display: flex; flex-direction: column; gap: calc(28 * var(--u)); }
+/* 제목 — 왼쪽 붉은 막대(4×22) + 24 ExtraBold */
+.notice__h { position: relative; padding-left: calc(16 * var(--u)); font-size: calc(24 * var(--u)); font-weight: 800; line-height: 1.45; letter-spacing: -.023em; color: var(--text-strong); }
+.notice__h::before { content: ""; position: absolute; left: 0; top: calc(6.5 * var(--u)); width: calc(4 * var(--u)); height: calc(22 * var(--u)); border-radius: calc(2 * var(--u)); background: var(--primary-strong); }
+.notice__lead { font-size: calc(18 * var(--u)); font-weight: 500; line-height: 1.445; letter-spacing: -.0002em; }
+/* 만점자 세부 현황 — 위 굵은 선 2, 행마다 아래 선 1 */
+.notice__list { border-top: 2px solid var(--text-strong); }
+.notice__list > div { display: flex; padding: calc(20 * var(--u)); border-bottom: 1px solid var(--line-normal); }
+.notice__list dt { flex: none; width: calc(140 * var(--u)); font-size: calc(16 * var(--u)); font-weight: 600; line-height: 1.5; letter-spacing: .0057em; color: var(--text-neutral); }
+.notice__list dd { font-size: calc(18 * var(--u)); font-weight: 500; line-height: 1.445; letter-spacing: -.0002em; }
+/* 맺음말 */
+.notice__closing { display: flex; flex-direction: column; gap: calc(20 * var(--u)); padding: calc(32 * var(--u)); border: 1px solid #e2aaa5; border-radius: calc(24 * var(--u)); background: var(--open-bg); }
+.notice__closing-title { font-size: calc(20 * var(--u)); font-weight: 800; line-height: 1.4; letter-spacing: -.012em; color: var(--text-strong); }
+.notice__closing p { font-size: calc(16 * var(--u)); font-weight: 400; line-height: 1.625; letter-spacing: .0057em; color: var(--text-normal); }
+.notice__closing .notice__closing-lead { font-size: calc(18 * var(--u)); line-height: 1.445; letter-spacing: -.0002em; }
+.notice__closing .notice__thanks { font-size: calc(18 * var(--u)); font-weight: 600; line-height: 1.445; letter-spacing: -.0002em; color: var(--primary-strong); }
 
 .interview { padding: calc(48 * var(--u)) calc(40 * var(--u)); border-radius: calc(32 * var(--u)); background: #fff; box-shadow: 0 calc(8 * var(--u)) calc(24 * var(--u)) rgba(0, 0, 0, .06); }
 .interview__head { display: flex; align-items: center; gap: calc(40 * var(--u)); }
@@ -263,8 +292,8 @@ html:has(.modal[open]) { overflow: hidden; }
 .acc__item { border-bottom: 1px solid var(--line-normal); transition: background-color .3s var(--ease); }
 .acc__item:last-child { border-bottom: 0; } /* 시안: 마지막 문항 아래 선 없음 */
 .acc__item.is-open { background: var(--open-bg); }
-/* v1.1: 마지막 문항(닫힘)은 아래 여백 없이 카드 여백으로 마무리 (PC 시안 Q12 높이 80) */
-@media (min-width: 1024px) { .acc__item:last-child:not(.is-open) .acc__head { padding-bottom: 0; } }
+/* 마지막 문항(닫힘)은 아래 여백 없이 카드 여백으로 마무리 (시안 Q12 높이 PC 80 · MO 118) */
+.acc__item:last-child:not(.is-open) .acc__head { padding-bottom: 0; }
 .acc__h { font: inherit; }
 .acc__head { display: flex; align-items: center; gap: calc(20 * var(--u)); width: 100%; padding: calc(28 * var(--u)) calc(24 * var(--u)); text-align: left; }
 .acc__head:focus-visible { outline-offset: -2px; }
@@ -342,11 +371,25 @@ html:has(.modal[open]) { overflow: hidden; }
   .stay__table { font-size: calc(13 * var(--u)); }
   .stay__table .c1 { width: calc(76 / 310 * 100%); } .stay__table .c2 { width: calc(106 / 310 * 100%); } .stay__table .c3 { width: calc(64 / 310 * 100%); } .stay__table .c4 { width: calc(64 / 310 * 100%); }
   .stay__table th, .stay__table td { height: calc(53 * var(--u)); }
-  .stay__table thead th { height: calc(41 * var(--u)); }
-  .stay__table tfoot th, .stay__table tfoot td { height: calc(52 * var(--u)); }
-  /* 시안: 합계 행만 64 / 246 칸 → 글자 중심을 왼쪽으로 6 이동 */
-  .stay__table tfoot th { padding-right: calc(16 * var(--u)); }
-  .stay__table tfoot td { padding-right: calc(16 * var(--u)); }
+  .stay__table thead th { height: calc(40 * var(--u)); }
+  .stay__table tfoot th, .stay__table tfoot td { height: calc(51 * var(--u)); }
+  /* 공지 카드의 재원 이력 표 — MO 318 (76 / 114 / 64 / 64) */
+  .stay__table--park .c1 { width: calc(76 / 318 * 100%); } .stay__table--park .c2 { width: calc(114 / 318 * 100%); } .stay__table--park .c3 { width: calc(64 / 318 * 100%); } .stay__table--park .c4 { width: calc(64 / 318 * 100%); }
+  /* 공지 카드 — MO 390 */
+  .notice { gap: calc(40 * var(--u)); margin-top: calc(12 * var(--u)); /* 탭과 간격 24 (영상은 12) */ padding: calc(24 * var(--u)) calc(16 * var(--u)); border-radius: calc(24 * var(--u)); }
+  .notice__intro { padding: calc(4 * var(--u)) 0; }
+  .notice__sec { gap: calc(20 * var(--u)); }
+  .notice__h { font-size: calc(20 * var(--u)); line-height: 1.4; letter-spacing: -.012em; }
+  .notice__h::before { top: calc(3 * var(--u)); }
+  .notice__lead { font-size: calc(16 * var(--u)); line-height: 1.5; letter-spacing: .0057em; }
+  .notice__list > div { flex-direction: column; gap: calc(4 * var(--u)); padding: calc(16 * var(--u)); }
+  .notice__list dt { width: auto; font-size: calc(15 * var(--u)); line-height: 1.6; letter-spacing: .0096em; }
+  .notice__list dd { font-size: calc(16 * var(--u)); line-height: 1.5; letter-spacing: .0057em; }
+  .notice__closing { gap: calc(16 * var(--u)); padding: calc(20 * var(--u)); border-radius: calc(16 * var(--u)); }
+  .notice__closing-title { font-size: calc(18 * var(--u)); font-weight: 600; line-height: 1.445; letter-spacing: -.0002em; }
+  .notice__closing p { font-size: calc(15 * var(--u)); line-height: 1.6; letter-spacing: .0096em; }
+  .notice__closing .notice__closing-lead { font-size: calc(16 * var(--u)); line-height: 1.625; letter-spacing: .0057em; }
+  .notice__closing .notice__thanks { font-size: calc(16 * var(--u)); line-height: 1.5; letter-spacing: .0057em; }
   .page-head { max-width: none; padding: 28px 20px 20px; }
   .page-head__title { font-size: 22px; white-space: normal; }
   .page-head__back { display: block; }

@@ -204,8 +204,8 @@
     });
     yearMenu.querySelector('[aria-current="page"]').addEventListener('click', function (e) { e.preventDefault(); setYear(false); });
   }
-  /* ── 학생 탭 (만점자 2명 이상일 때만 노출): 두 탭은 각각의 버튼(선택 시 색이 부드럽게 바뀜), 탭을 바꾸면 아코디언은 첫 문항만 펼친 상태로 초기화 ──
-     두 번째 학생의 영상·인터뷰 원고는 아직 없어, 예시에서는 배지 이름만 바뀌고 본문은 같은 내용을 보여 줌 */
+  /* ── 학생 탭 (v1.2): 탭을 누르면 같은 화면에서 내용이 바뀜 ──
+     최민서 = 영상 → 재원 기간 → 인터뷰 / 두 번째 만점자 = 공지 카드 (html.is-park). 탭을 바꾸면 아코디언은 첫 문항만 펼친 상태로 초기화 */
   var root = document.documentElement;
 
   /* ── 아코디언 열 때 위치 보정 (운영 페이지 itall.com/glory_honor/perfect-story/2027 과 같은 방식) ──
@@ -245,7 +245,6 @@
   var tabSets = [].slice.call(document.querySelectorAll('[data-stabs], [data-stabs-fixed]'));
   var mainTabs = document.querySelector('[data-stabs]');
   var fixedTabs = document.querySelector('[data-stabs-fixed]');
-  var badgeName = document.querySelector('.badge b');
   var selectStudent = function (i) {
     tabSets.forEach(function (set) {
       [].forEach.call(set.querySelectorAll('.stabs__tab'), function (tab, n) {
@@ -253,7 +252,7 @@
         tab.setAttribute('aria-selected', String(n === i));
       });
     });
-    if (badgeName && mainTabs) badgeName.textContent = mainTabs.querySelectorAll('.stabs__tab b')[i].textContent.replace(' 학생', '');
+    root.classList.toggle('is-park', i === 1);
     if (acc) [].forEach.call(acc.querySelectorAll('.acc__item'), function (item, n) {
       item.classList.toggle('is-open', n === 0);
       item.querySelector('.acc__head').setAttribute('aria-expanded', String(n === 0));
@@ -263,8 +262,9 @@
   tabSets.forEach(function (set) {
     set.addEventListener('click', function (e) {
       var tab = e.target.closest('.stabs__tab');
-      if (!tab || tab.hasAttribute('data-modal-open')) return;   /* 준비 전인 예시 학생 탭: 안내 모달만 뜨고 전환하지 않음 */
+      if (!tab) return;
       selectStudent(Number(tab.getAttribute('data-student')));
+      document.dispatchEvent(new CustomEvent('student:change'));
       /* 상단 고정 탭에서 바꾸면 해당 학생 내용의 처음(탭 위치)으로 이동 */
       if (set === fixedTabs && mainTabs) {
         var y = mainTabs.getBoundingClientRect().top + window.scrollY - headBottom() - 16;
@@ -283,10 +283,10 @@
       var passed = mainTabs.getBoundingClientRect().bottom < hb;      /* 원래 탭이 GNB 위로 지나감 */
       fixedTabs.style.setProperty('--stabs-top', (hb + 16) + 'px');
       /* 고정 탭을 본문 탭과 같은 폭·같은 가로 위치로 맞추고, 글자·높이도 본문 탭과 같은 비율로 맞춤
-         (본문 탭 높이 = 시안 PC 64 · MO 56). 본문 탭이 숨겨진 상태(만점자 1명)에서는 건드리지 않음 */
+         (본문 탭 높이 = 시안 PC 64 · MO 40). 본문 탭이 숨겨진 상태(만점자 1명)에서는 건드리지 않음 */
       var mr = mainTabs.getBoundingClientRect();
       if (mr.width > 0) {
-        var baseH = window.matchMedia('(max-width: 1023px)').matches ? 56 : 64;
+        var baseH = window.matchMedia('(max-width: 1023px)').matches ? 40 : 64;
         fixedTabs.style.setProperty('--u', (mr.height / baseH) + 'px');
         fixedTabs.style.width = mr.width + 'px';
         fixedTabs.style.maxWidth = 'none';
@@ -297,6 +297,7 @@
     window.addEventListener('scroll', updateFixed, { passive: true });
     window.addEventListener('resize', updateFixed);
     document.addEventListener('pv:change', updateFixed);
+    document.addEventListener('student:change', updateFixed);
   }
 
   /* ── 시안 확인용 전환 탭 (왼쪽 아래): 두 번째 만점자 이름 「박준혁」(둘 다 노출) ↔ 「박○○」(최민서 단일 노출). 기본 = 단일 노출, 주소 ?name=full ── */
@@ -345,6 +346,11 @@
       f.allowFullscreen = true;
       box.replaceChild(f, poster);
       f.focus();
+    });
+    /* 다른 학생 탭으로 바꾸면 재생 중인 영상을 멈추고 썸네일로 되돌림 */
+    document.addEventListener('student:change', function () {
+      var f = box.querySelector('.video__frame');
+      if (f) box.replaceChild(poster, f);
     });
   });
 })();

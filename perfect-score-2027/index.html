@@ -414,8 +414,65 @@
   </section>
 
   <div class="body">
-    <!-- ───────── 재원 기간 (Figma v1.1 재원기간 추가) — 두 번째 학생 표는 만점자 2명 예시에서만 노출 ───────── -->
-    <section class="stay" aria-label="만점자 재원 기간">
+    <!-- ───────── 학생 탭 + 탭별 첫 영역 (Figma v1.2) ─────────
+         탭을 누르면 같은 화면에서 내용이 바뀜 — 최민서: 영상 → 재원 기간 → 인터뷰 / 두 번째 만점자: 공지 카드 -->
+    <section class="video-sec" aria-label="만점자별 내용">
+      <div class="stabs" role="tablist" aria-label="만점자 선택" data-stabs>
+        <button class="stabs__tab is-on" type="button" role="tab" aria-selected="true" data-student="0"><b>최민서 학생</b></button>
+        <button class="stabs__tab" type="button" role="tab" aria-selected="false" data-student="1"><b><span class="nm-full">박준혁</span><span class="nm-anon">박○○</span> 학생</b></button>
+      </div>
+
+      <!-- [최민서] 인터뷰 영상: 썸네일(Figma 「최민서 썸네일」) → 재생 버튼 클릭 시 유튜브 영상으로 바꿔 재생 (자동 재생 안 함) -->
+      <div class="video" data-panel="0" data-yt="Q5WmWXkKkt0" data-yt-title="최민서 학생 인터뷰 영상">
+        <button class="video__poster" type="button" aria-label="최민서 학생 인터뷰 영상 재생">
+          <picture><source media="(max-width: 1023px)" srcset="assets/thumb_choi_mo.webp" width="1050" height="588"><img class="video__thumb" src="assets/thumb_choi.webp" width="1712" height="959" alt="" loading="lazy"></picture>
+          <img class="video__play" src="assets/ic_play.svg" width="72" height="72" alt="" aria-hidden="true">
+        </button>
+      </div>
+
+      <!-- [두 번째 만점자] 공지 카드: 인사 → 재원 이력 → 만점자 세부 현황 → 맺음말. 이름은 리모컨에서 실명/익명 전환 -->
+      <article class="notice" data-panel="1" aria-labelledby="notice-title">
+        <div class="notice__intro">
+          <h2 class="notice__h" id="notice-title">잇올 스파르타 광주 봉선센터 <br class="mo-br"><span class="nm-full">박준혁</span><span class="nm-anon">박○○</span> 학생</h2>
+          <p class="notice__lead">2025년 1월, 고등학교 1학년 겨울방학에 잇올 윈터스쿨을 통해 학습을 시작했습니다.<br>이후 방학과 학기 중은 물론 수능을 앞둔 마지막 준비 기간까지 <br class="pc-only">약 2년에 걸쳐 잇올에서 차근차근 실력을 쌓아왔습니다.<br>학교생활과 수능 준비를 병행하는 가운데 주어진 시간을 충실히 활용하며, <br class="pc-only">현역 수능 만점이라는 뛰어난 성과를 거두었습니다.</p>
+        </div>
+
+        <section class="notice__sec" aria-labelledby="notice-stay">
+          <h3 class="notice__h" id="notice-stay">재원 이력</h3>
+          <table class="stay__table stay__table--park">
+            <caption class="sr-only">두 번째 만점자 재원 이력</caption>
+            <colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"></colgroup>
+            <thead><tr><th scope="col">재원 센터</th><th scope="col">재원 기간</th><th scope="col">재원 일수</th><th scope="col">비고</th></tr></thead>
+            <tbody>
+              <tr><td rowspan="4" class="stay__merge">광주 <br class="mo-br">봉선센터</td><td>2025.01.01 ~ <br class="mo-br">2025.02.10</td><td>41일</td><td>윈터스쿨</td></tr>
+              <tr><td>2025.03.05 ~ <br class="mo-br">2025.07.22</td><td>140일</td><td>고등 몰입 관리반</td></tr>
+              <tr><td>2026.01.19 ~ <br class="mo-br">2026.02.18</td><td>31일</td><td>윈터스쿨</td></tr>
+              <tr><td>2026.09.01 ~ <br class="mo-br">2026.11.17</td><td>78일</td><td>고등 몰입 관리반</td></tr>
+            </tbody>
+            <tfoot><tr><th scope="row">합계</th><td colspan="3">290일 (수능 전날까지 재원)</td></tr></tfoot>
+          </table>
+        </section>
+
+        <section class="notice__sec" aria-labelledby="notice-detail">
+          <h3 class="notice__h" id="notice-detail">만점자 세부 현황</h3>
+          <dl class="notice__list">
+            <div><dt>응시 과목</dt><dd>국어(언어와 매체), 수학(미적분), 화학Ⅱ, 생명과학Ⅱ</dd></div>
+            <div><dt>만점 기준</dt><dd>국어·수학·탐구 2과목 만점, 영어·한국사 1등급</dd></div>
+          </dl>
+        </section>
+
+        <div class="notice__closing">
+          <h3 class="notice__closing-title">서로 다른 수험 과정을 거쳐 자신의 목표를 이루어낸 <br class="pc-only">두 학생에게 진심으로 축하의 마음을 전합니다.</h3>
+          <p class="notice__closing-lead">두 학생의 소중한 도전과 성장의 과정에 잇올이 함께할 수 있어 더욱 뜻깊습니다.</p>
+          <p>아울러 성적표를 받아 든 모든 수험생 여러분, 정말 고생 많으셨습니다.<br>기대했던 성적을 얻은 학생도, 아쉬움이 남는 학생도 있겠지만 <br class="pc-only">그동안 최선을 다해 온 시간만큼은 충분히 값지고 소중합니다.<br>남은 입시 전형에서도 그동안 갈고닦은 실력을 마음껏 발휘하시길 바랍니다.</p>
+          <p>여러분이 꿈꾸는 대학에서 설레는 새 출발을 맞이할 수 있도록 <br class="pc-only">잇올은 마지막 순간까지 여러분의 도전을 응원하겠습니다.</p>
+          <p class="notice__thanks">감사합니다.</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- ───────── [최민서] 재원 기간 (Figma v1.2) — 영상 아래, 인터뷰 위 ───────── -->
+    <section class="stay" data-panel="0" aria-label="최민서 학생 재원 기간">
       <div class="stay__block">
         <h3 class="stay__title">잇올 스파르타 대치/잠실센터 최민서 <span class="stay__sub">(N수/영동일고)</span></h3>
         <table class="stay__table">
@@ -428,38 +485,6 @@
           </tbody>
           <tfoot><tr><th scope="row">합계</th><td colspan="3">379일 (수능 전날까지 재원)</td></tr></tfoot>
         </table>
-      </div>
-      <div class="stay__block stay__block--two">
-        <h3 class="stay__title">잇올 스파르타 광주 봉선센터 <span class="nm-full">박준혁</span><span class="nm-anon">박○○</span> <span class="stay__sub">(현역/광주 문성고)</span></h3>
-        <table class="stay__table">
-          <caption class="sr-only">두 번째 만점자 재원 기간</caption>
-          <colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"></colgroup>
-          <thead><tr><th scope="col">재원 센터</th><th scope="col">재원 기간</th><th scope="col">재원 일수</th><th scope="col">비고</th></tr></thead>
-          <tbody>
-            <tr><td rowspan="4" class="stay__merge">광주 봉선센터</td><td>2025.01.01 ~ <br class="mo-br">2025.02.10</td><td>41일</td><td>윈터스쿨</td></tr>
-            <tr><td>2025.03.05 ~ <br class="mo-br">2025.07.22</td><td>140일</td><td>고등 몰입 관리반</td></tr>
-            <tr><td>2026.01.19 ~ <br class="mo-br">2026.02.18</td><td>31일</td><td>윈터스쿨</td></tr>
-            <tr><td>2026.09.01 ~ <br class="mo-br">2026.11.17</td><td>78일</td><td>고등 몰입 관리반</td></tr>
-          </tbody>
-          <tfoot><tr><th scope="row">합계</th><td colspan="3">290일 (수능 전날까지 재원)</td></tr></tfoot>
-        </table>
-      </div>
-    </section>
-
-    <!-- ───────── 인터뷰 영상 (공개 전: COMING SOON → 클릭 시 안내 모달) ───────── -->
-    <section class="video-sec" aria-label="인터뷰 영상">
-      <!-- 학생 탭 — 만점자 2명 이상일 때만 노출 (만점자 2명 예시에서만 보임).
-           두 번째 학생은 예시(콘텐츠 준비 전)라 클릭 시 안내 모달만 뜨고 탭은 바뀌지 않음 — 개발 페이지와 같은 동작 -->
-      <div class="stabs" role="tablist" aria-label="만점자 선택" data-stabs>
-        <button class="stabs__tab is-on" type="button" role="tab" aria-selected="true" data-student="0"><b>최민서 학생</b></button>
-        <button class="stabs__tab" type="button" role="tab" aria-selected="false" data-student="1" data-modal-open="soon-modal" aria-haspopup="dialog"><b><span class="nm-full">박준혁</span><span class="nm-anon">박○○</span> 학생</b></button>
-      </div>
-      <!-- 인터뷰 영상: 썸네일(Figma 「최민서 썸네일」) → 재생 버튼 클릭 시 유튜브 영상으로 바꿔 재생 (자동 재생 안 함) -->
-      <div class="video" data-yt="Q5WmWXkKkt0" data-yt-title="최민서 학생 인터뷰 영상">
-        <button class="video__poster" type="button" aria-label="최민서 학생 인터뷰 영상 재생">
-          <picture><source media="(max-width: 1023px)" srcset="assets/thumb_choi_mo.webp" width="1050" height="588"><img class="video__thumb" src="assets/thumb_choi.webp" width="1712" height="959" alt="" loading="lazy"></picture>
-          <img class="video__play" src="assets/ic_play.svg" width="72" height="72" alt="" aria-hidden="true">
-        </button>
       </div>
     </section>
 
@@ -474,8 +499,8 @@
       </div>
     </dialog>
 
-    <!-- ───────── 인터뷰 카드 ───────── -->
-    <section class="interview" aria-labelledby="interview-title">
+    <!-- ───────── [최민서] 인터뷰 카드 ───────── -->
+    <section class="interview" data-panel="0" aria-labelledby="interview-title">
       <header class="interview__head">
         <div class="interview__copy">
           <p class="badge"><b>최민서</b> 학생의 이야기</p>
@@ -499,7 +524,7 @@
 <!-- 상단 고정 학생 탭 — 원래 탭이 화면 위로 지나간 뒤에는 스크롤 방향과 관계없이 GNB 아래에 계속 노출 (만점자 2명 예시에서만) -->
 <div class="stabs stabs--fixed" role="tablist" aria-label="만점자 선택 (상단 고정)" data-stabs-fixed>
   <button class="stabs__tab is-on" type="button" role="tab" aria-selected="true" data-student="0"><b>최민서 학생</b></button>
-  <button class="stabs__tab" type="button" role="tab" aria-selected="false" data-student="1" data-modal-open="soon-modal" aria-haspopup="dialog"><b><span class="nm-full">박준혁</span><span class="nm-anon">박○○</span> 학생</b></button>
+  <button class="stabs__tab" type="button" role="tab" aria-selected="false" data-student="1"><b><span class="nm-full">박준혁</span><span class="nm-anon">박○○</span> 학생</b></button>
 </div>
 
 <!-- 시안 확인용 전환 탭 (왼쪽 아래) — 두 번째 만점자 이름 노출 버전 전환. 기본 = 최민서 단일 노출, 주소 ?name=full 이면 이름 둘 다 노출로 열림. 실제 배포 시에는 제거 -->
