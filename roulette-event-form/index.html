@@ -226,7 +226,7 @@
     .roulette__pin { position: absolute; top: -2px; left: 0; width: 100%; height: 100%; transform-origin: 48.83% 7.2%; filter: drop-shadow(0 1px 1.5px rgba(0,0,0,.3)); pointer-events: none; } /* 시안 포인터 그대로, 고정 */
     .roulette__glow { position: absolute; inset: 6%; border-radius: 50%; box-shadow: 0 0 0 0 rgba(255, 214, 120, 0); transition: box-shadow .35s ease; pointer-events: none; }
     .roulette.is-spinning .roulette__glow { box-shadow: 0 0 28px 6px rgba(255, 214, 120, .45); }
-    .roulette.is-landed .roulette__glow { animation: landed .6s ease 2; }
+    .roulette.is-landed .roulette__glow { animation: landed .4s ease 1; }
     @keyframes landed { 50% { box-shadow: 0 0 40px 14px rgba(255, 220, 140, .75); } }
     .btn:not(:disabled):active { transform: scale(.97); }
     .btn { transition: opacity .2s ease, background-color .2s ease, transform .12s ease; }
@@ -751,17 +751,34 @@
         var img = x.getImageData(0, 0, 640, 640), d = img.data, o = new Uint8ClampedArray(d);
         var a = 40 * Math.PI / 180, cs = Math.cos(a), sn = Math.sin(a);
         var pc = $('#pin').getContext('2d'), pinData = pc.createImageData(640, 640);
-        for (var j = 42; j <= 72; j++) {
-          for (var i = 290; i <= 336; i++) {
-            var k = (j * 640 + i) * 4;
-            if (d[k] > 170 && d[k + 1] > 150 && d[k + 2] > 150) {
-              var dx = i - CX, dy = j - CY;
-              var si = Math.round(CX + dx * cs - dy * sn), sj = Math.round(CY + dx * sn + dy * cs);
-              var q = (sj * 640 + si) * 4;
-              pinData.data[k] = o[k]; pinData.data[k + 1] = o[k + 1]; pinData.data[k + 2] = o[k + 2]; pinData.data[k + 3] = o[k + 3];
-              d[k] = o[q]; d[k + 1] = o[q + 1]; d[k + 2] = o[q + 2]; d[k + 3] = o[q + 3];
-            }
+        // 1) 포인터 영역: 흰색 + 가장자리 안티앨리어싱(붉은빛 섞인 경계)까지 포함하도록 2px 넓힘
+        var X0 = 284, X1 = 342, Y0 = 36, Y1 = 78, W = X1 - X0 + 1, H = Y1 - Y0 + 1;
+        var core = new Uint8Array(W * H), mask = new Uint8Array(W * H), ii, jj;
+        for (jj = 0; jj < H; jj++) for (ii = 0; ii < W; ii++) {
+          var kk = ((jj + Y0) * 640 + ii + X0) * 4;
+          if (jj + Y0 >= 42 && jj + Y0 <= 72 && ii + X0 >= 290 && ii + X0 <= 336 && o[kk] > 170 && o[kk + 1] > 150 && o[kk + 2] > 150) core[jj * W + ii] = 1;
+        }
+        for (jj = 0; jj < H; jj++) for (ii = 0; ii < W; ii++) {
+          if (!core[jj * W + ii]) continue;
+          for (var my = -2; my <= 2; my++) for (var mx = -2; mx <= 2; mx++) {
+            var ny = jj + my, nx = ii + mx;
+            if (ny >= 0 && ny < H && nx >= 0 && nx < W) mask[ny * W + nx] = 1;
           }
+        }
+        // 2) 룰렛판: 넓힌 영역을 40° 옆 칸 픽셀로 채움 / 포인터 레이어: 흰색을 밝기 비율 알파로 (붉은 테두리 없이)
+        for (jj = 0; jj < H; jj++) for (ii = 0; ii < W; ii++) {
+          if (!mask[jj * W + ii]) continue;
+          var i = ii + X0, j = jj + Y0, k = (j * 640 + i) * 4;
+          var dx = i - CX, dy = j - CY;
+          // 포인터는 두 칸의 경계 위 → 왼쪽 절반은 왼쪽 칸 안쪽(−11°), 오른쪽 절반은 오른쪽 칸 안쪽(+11°)에서 같은 반지름 픽셀을 가져옴
+          // (40° 옆 칸은 색이 달라 경계가 보였음) / 가운데 구분선은 40° 옆 구분선을 그대로 사용
+          var ca = cs, sa = sn;
+          if (Math.abs(dx) > 1.2) { var b = (dx > 0 ? 11 : -11) * Math.PI / 180; ca = Math.cos(b); sa = Math.sin(b); }
+          var si = Math.round(CX + dx * ca - dy * sa), sj = Math.round(CY + dx * sa + dy * ca);
+          var q = (sj * 640 + si) * 4;
+          var wv = Math.max(0, Math.min(1, (Math.min(o[k + 1], o[k + 2]) - 60) / 170));
+          pinData.data[k] = 255; pinData.data[k + 1] = 255; pinData.data[k + 2] = 255; pinData.data[k + 3] = Math.round(255 * wv * (o[k + 3] / 255));
+          d[k] = o[q]; d[k + 1] = o[q + 1]; d[k + 2] = o[q + 2]; d[k + 3] = o[q + 3];
         }
         x.putImageData(img, 0, 0);
         pc.putImageData(pinData, 0, 0);
@@ -781,9 +798,10 @@
     var v0 = reduce ? 180 : 1260, idx = Math.max(0, WHEEL.indexOf(prizeId));
     var c = idx * 40 + 20 + (Math.random() * 24 - 12);           // 칸 안 임의 위치(가장자리 피함)
     var targetMod = ((360 - c) % 360 + 360) % 360;
-    var minT = angle + v0 * 2.4 / 3;                              // 약 2.4초 감속 거리
+    var D = reduce ? 0.75 : 0.8;                                  // 감속 시간 고정 → 클릭부터 멈출 때까지 약 1초
+    var minT = angle + 360;                                       // 최소 한 바퀴 더 돌고 착지
     var T = minT + (((targetMod - (minT % 360)) % 360) + 360) % 360;
-    land = { A0: angle, T: T, D: 3 * (T - angle) / v0, t0: performance.now(), done: 0, cb: onDone };
+    land = { A0: angle, T: T, D: D, t0: performance.now(), done: 0, cb: onDone };
   }
   function spinLoop(start) {
     var last = start; stopAt = 0; land = null; lastSeg = Math.floor(angle / 40); pinAng = 0; pinVel = 0;
@@ -797,7 +815,7 @@
         angle = land.A0 + (land.T - land.A0) * (1 - Math.pow(1 - u, 3));
         v = dt > 0 ? (angle - prev) / dt : 0;
         if (u >= 1 && !land.done) { land.done = now; $('#roulette').classList.add('is-landed'); }
-        if (land.done && now - land.done > 600 && Math.abs(pinAng) < 0.6) { var cb = land.cb; land = null; spinning = false; if (cb) cb(); return; }
+        if (land.done && now - land.done > 400 && Math.abs(pinAng) < 0.6) { var cb = land.cb; land = null; spinning = false; if (cb) cb(); return; }
       } else {
         if (stopAt) {                                          // 감속(ease-out) 후 정지 — 회전 테스트용
           var k = Math.max(0, 1 - (now - stopAt) / 1400);
@@ -837,7 +855,7 @@
       setTimeout(function () { cur.classList.remove('is-leaving'); renderResult(prize, false); }, reduce ? 0 : 260);
     }
     var mode = ($('input[name="spinMode"]:checked') || {}).value || 'stop';
-    if (mode === 'stop') setTimeout(function () { startLanding(prize.id, go); }, 1200);   // 1.2초 고속 회전 → 당첨 칸에 멈춘 뒤 이동
+    if (mode === 'stop') setTimeout(function () { startLanding(prize.id, go); }, 200);    // 0.2초 가속 → 0.8초 감속해 당첨 칸에 멈춤(총 1초) → 이동
     else setTimeout(go, 1000);                                                             // 기획안: 1초 뒤 이동 (회전 유지)
   });
 
