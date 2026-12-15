@@ -217,9 +217,9 @@
     .kv__badge { margin-top: 20px; padding: 6px 16px; border-radius: 999px; background: #fff; color: var(--badge-text); }
     .kv__badge em { font-style: normal; color: var(--badge-point); }
     .snow { position: relative; z-index: 2; width: 390px; height: 43px; margin-top: -28px; object-fit: cover; object-position: top; }
-    .event__body { position: relative; z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 24px; padding: 0 20px 40px; margin-top: -3px; }
+    .event__body { position: relative; z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 24px; padding: 20px 20px 40px; margin-top: -3px; } /* 상단 20: 눈 띠와 룰렛 사이 간격 */
     /* 룰렛: 원판만 실제 원 중심으로 회전, 포인터는 고정 */
-    .roulette { position: relative; width: 350px; height: 350px; }
+    .roulette { position: relative; width: 350px; height: 350px; margin-bottom: -20px; } /* 이미지 아래 투명 여백(약 22px)만큼 당겨 안내 박스와 보이는 간격 24 */
     .roulette__wheel { position: absolute; inset: 0; width: 100%; height: 100%; transform-origin: 48.83% 48.52%; will-change: transform; filter: drop-shadow(0 6px 14px rgba(0,0,0,.35)); }
     /* 포인터가 흔들려도 원판 원 밖으로 넘어가지 않게 — 회전하지 않는 바깥 틀에서 원으로 자름 */
     .roulette__pinclip { position: absolute; inset: 0; clip-path: circle(45.08% at 48.83% 48.52%); pointer-events: none; }
@@ -798,7 +798,7 @@
     var v0 = reduce ? 180 : 1260, idx = Math.max(0, WHEEL.indexOf(prizeId));
     var c = idx * 40 + 20 + (Math.random() * 24 - 12);           // 칸 안 임의 위치(가장자리 피함)
     var targetMod = ((360 - c) % 360 + 360) % 360;
-    var D = reduce ? 0.75 : 0.8;                                  // 감속 시간 고정 → 클릭부터 멈출 때까지 약 1초
+    var D = reduce ? 0.75 : 1.2;                                  // 감속 시간 고정 → 클릭부터 멈출 때까지 약 1.5초
     var minT = angle + 360;                                       // 최소 한 바퀴 더 돌고 착지
     var T = minT + (((targetMod - (minT % 360)) % 360) + 360) % 360;
     land = { A0: angle, T: T, D: D, t0: performance.now(), done: 0, cb: onDone };
@@ -855,7 +855,7 @@
       setTimeout(function () { cur.classList.remove('is-leaving'); renderResult(prize, false); }, reduce ? 0 : 260);
     }
     var mode = ($('input[name="spinMode"]:checked') || {}).value || 'stop';
-    if (mode === 'stop') setTimeout(function () { startLanding(prize.id, go); }, 200);    // 0.2초 가속 → 0.8초 감속해 당첨 칸에 멈춤(총 1초) → 이동
+    if (mode === 'stop') setTimeout(function () { startLanding(prize.id, go); }, 300);    // 0.3초 가속 → 1.2초 감속해 당첨 칸에 멈춤(총 1.5초) → 이동
     else setTimeout(go, 1000);                                                             // 기획안: 1초 뒤 이동 (회전 유지)
   });
 
