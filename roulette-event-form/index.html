@@ -397,7 +397,7 @@
 
     /* 도구 버튼 */
     .rc-tools { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .rc-tool { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 8px 12px; border: 1px solid rgba(13,15,20,.08); border-radius: 10px; background: rgba(255,255,255,.7); color: var(--text-strong); transition: background-color .2s ease, border-color .2s ease, transform .12s ease; }
+    .rc-tool { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 12px 16px; font-size: 14px; font-weight: 600; line-height: 1.429; letter-spacing: 0.0145em; border: 1px solid rgba(13,15,20,.08); border-radius: 10px; background: rgba(255,255,255,.7); color: var(--text-strong); transition: background-color .2s ease, border-color .2s ease, transform .12s ease; }
     .rc-tool:active { transform: scale(.97); }
     .rc-tool--wide { grid-column: 1 / -1; }
     .rc-tool[aria-pressed="true"] { border-color: var(--text-strong); background: var(--text-strong); color: #fff; }
@@ -1074,7 +1074,8 @@
   }
   /* 회전 방식·만 14세를 바꾸면 바로 확인할 수 있게 룰렛 화면으로 이동 */
   function goRoulette() { if (!$('.screen.is-active[data-screen="roulette"]')) show('roulette'); }
-  $$('input[name="spinMode"]').forEach(function (r) { r.addEventListener('change', function () { movePills(); goRoulette(); }); });
+  /* 이미 선택된 항목을 다시 눌러도(값 변화 없음) 룰렛 화면으로 이동하도록 click으로 처리 */
+  $$('input[name="spinMode"]').forEach(function (r) { r.addEventListener('click', function () { movePills(); goRoulette(); }); });
   window.addEventListener('resize', movePills);
   movePills();
 
@@ -1083,7 +1084,7 @@
     var st = $('.stage');
     if (window.innerWidth <= 440) { st.style.zoom = ''; st.style.minHeight = ''; return; }
     var need = 868 + 48;                                   /* 휴대폰 프레임 + 위아래 여백 */
-    var z = +(Math.min(1, window.innerHeight / need) * 0.9).toFixed(3);   /* 한 단계 더 작게 (90%) */
+    var z = +(Math.min(1, window.innerHeight / need) * 0.95).toFixed(3);  /* 창 높이 맞춤의 95% */
     st.style.zoom = z;
     st.style.minHeight = (window.innerHeight / z) + 'px';                 /* 줄인 뒤에도 창 높이를 꽉 채워 세로 가운데 */
     movePills();
