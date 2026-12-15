@@ -77,7 +77,7 @@
       align-items: flex-start;
       justify-content: center;
       gap: 32px;
-      padding: 32px 16px;
+      padding: 24px 16px;
     }
     .phone {
       position: relative;
@@ -133,7 +133,6 @@
       z-index: 20;
       height: 94px;
       background: #fff;
-      border-bottom: 1px solid #babdc4;
     }
     .chrome__status {
       display: flex;
@@ -353,7 +352,7 @@
     .toast.is-show { opacity: 1; transform: translate(-50%, 0); }
 
     /* ===== 조작 패널 공통 — 밝은 글래스 ===== */
-    .rc-panels { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 20px; position: sticky; top: 32px; }
+    .rc-panels { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 20px; position: sticky; top: 24px; }
     .rc-panel { position: relative; width: 300px; height: 868px; overflow-y: auto; scrollbar-width: thin; padding: 20px; border-radius: 20px; color: var(--text-normal); /* 휴대폰 프레임(844 + 베젤 24)과 같은 높이 */
       background: linear-gradient(160deg, rgba(255,255,255,.78), rgba(255,255,255,.52));
       border: 1px solid rgba(255,255,255,.9);
@@ -1067,12 +1066,27 @@
       var pill = g.querySelector('.rc-pill'), on = g.querySelector('input:checked');
       if (!pill || !on) return;
       var lab = on.closest('label');
-      pill.style.height = lab.offsetHeight + 'px'; pill.style.transform = 'translateY(' + lab.offsetTop + 'px)';
+      var z = parseFloat($('.stage').style.zoom) || 1;      /* 화면 맞춤 배율을 되돌려 실제 CSS 크기로 계산 */
+      var gr = g.getBoundingClientRect(), lr = lab.getBoundingClientRect();
+      pill.style.height = (lr.height / z) + 'px'; pill.style.transform = 'translateY(' + ((lr.top - gr.top) / z) + 'px)';
     });
   }
-  $$('input[name="spinMode"]').forEach(function (r) { r.addEventListener('change', movePills); });
+  /* 회전 방식·만 14세를 바꾸면 바로 확인할 수 있게 룰렛 화면으로 이동 */
+  function goRoulette() { if (!$('.screen.is-active[data-screen="roulette"]')) show('roulette'); }
+  $$('input[name="spinMode"]').forEach(function (r) { r.addEventListener('change', function () { movePills(); goRoulette(); }); });
   window.addEventListener('resize', movePills);
   movePills();
+
+  /* 창 높이에 맞춰 무대 전체를 살짝 줄임 → 페이지 스크롤 없이 한 화면에 (좁은 화면은 그대로) */
+  function fitStage() {
+    var st = $('.stage');
+    if (window.innerWidth <= 440) { st.style.zoom = ''; return; }
+    var need = 868 + 48;                                   /* 휴대폰 프레임 + 위아래 여백 */
+    st.style.zoom = Math.min(1, window.innerHeight / need).toFixed(3);
+    movePills();
+  }
+  window.addEventListener('resize', fitStage);
+  fitStage();
   renderFlow(scenario());
 
   /* 이동 버튼 */
@@ -1121,7 +1135,7 @@
   /* 리모컨 */
   var sel = $('#prizeSel');
   sel.innerHTML = '<option value="random">랜덤</option>' + PRIZES.map(function (p) { return '<option value="' + p.id + '">' + p.short.replace(' 당첨', '') + '</option>'; }).join('');
-  $('#under14').addEventListener('change', function () { $('#guardianRow').hidden = !this.checked; });
+  $('#under14').addEventListener('change', function () { $('#guardianRow').hidden = !this.checked; goRoulette(); });
 
   show('done');
 })();
