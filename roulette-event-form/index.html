@@ -219,9 +219,11 @@
     .snow { position: relative; z-index: 2; width: 390px; height: 43px; margin-top: -28px; object-fit: cover; object-position: top; }
     .event__body { position: relative; z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 24px; padding: 0 20px 40px; margin-top: -3px; }
     /* 룰렛: 원판만 실제 원 중심으로 회전, 포인터는 고정 */
-    .roulette { position: relative; width: 310px; height: 310px; }
+    .roulette { position: relative; width: 350px; height: 350px; }
     .roulette__wheel { position: absolute; inset: 0; width: 100%; height: 100%; transform-origin: 48.83% 48.52%; will-change: transform; filter: drop-shadow(0 6px 14px rgba(0,0,0,.35)); }
-    .roulette__pin { position: absolute; inset: 0; width: 100%; height: 100%; transform-origin: 48.83% 7.2%; filter: drop-shadow(0 1px 1.5px rgba(0,0,0,.3)); pointer-events: none; } /* 시안 포인터 그대로, 테두리 안쪽 기준점에서 흔들림 */
+    /* 포인터가 흔들려도 원판 원 밖으로 넘어가지 않게 — 회전하지 않는 바깥 틀에서 원으로 자름 */
+    .roulette__pinclip { position: absolute; inset: 0; clip-path: circle(45.08% at 48.83% 48.52%); pointer-events: none; }
+    .roulette__pin { position: absolute; top: -2px; left: 0; width: 100%; height: 100%; transform-origin: 48.83% 7.2%; filter: drop-shadow(0 1px 1.5px rgba(0,0,0,.3)); pointer-events: none; } /* 시안 포인터 그대로, 고정 */
     .roulette__glow { position: absolute; inset: 6%; border-radius: 50%; box-shadow: 0 0 0 0 rgba(255, 214, 120, 0); transition: box-shadow .35s ease; pointer-events: none; }
     .roulette.is-spinning .roulette__glow { box-shadow: 0 0 28px 6px rgba(255, 214, 120, .45); }
     .roulette.is-landed .roulette__glow { animation: landed .6s ease 2; }
@@ -422,7 +424,7 @@
             <div class="roulette" id="roulette" role="img" aria-label="룰렛 — 1개월 무료 이용권, 50% 할인권, 20% 할인권, 배민 3만 원, 교촌 허니콤보, 던킨 도너츠, 배스킨라빈스 파인트, 메가MGC 아메리카노, 꽝">
               <span class="roulette__glow" aria-hidden="true"></span>
               <img class="roulette__wheel" id="wheel" src="assets/roulette.png" width="640" height="640" alt="">
-              <canvas class="roulette__pin" id="pin" width="640" height="640" aria-hidden="true"></canvas>
+              <span class="roulette__pinclip" aria-hidden="true"><canvas class="roulette__pin" id="pin" width="640" height="640"></canvas></span>
             </div>
             <div class="glass">
               <h2 class="t-headline">수능 만점자 4명 중 2명 배출 기념!</h2>
@@ -805,14 +807,7 @@
         angle += v * dt;
       }
       $('#wheel').style.transform = 'rotate(' + angle + 'deg)';
-      // 포인터: 칸(40°)을 지날 때마다 튕김 → 스프링으로 흔들리며 복귀
-      var seg = Math.floor(angle / 40);
-      if (!reduce && seg !== lastSeg) { pinVel -= 520 * Math.min(1, v / 700); lastSeg = seg; }
-      var acc = -320 * pinAng - 20 * pinVel;
-      pinVel += acc * dt; pinAng += pinVel * dt;
-      if (pinAng < -20) { pinAng = -20; pinVel = Math.max(0, pinVel); }
-      if (pinAng > 8) { pinAng = 8; pinVel = Math.min(0, pinVel); }
-      $('#pin').style.transform = 'rotate(' + pinAng.toFixed(2) + 'deg)';
+      // 포인터는 고정 (흔들림 없음)
       if (spinning) raf = requestAnimationFrame(frame);
     }
     raf = requestAnimationFrame(frame);
