@@ -430,7 +430,18 @@
     .flow__down::after { content: ""; position: absolute; left: 16px; bottom: 0; width: 12px; height: 8px;
       background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1.5 1.5L6 6l4.5-4.5' fill='none' stroke='%230d0f14' stroke-opacity='.4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 12px 8px no-repeat; }
     .flow__down:empty { min-height: 28px; }
+    .flow__down--split::before { bottom: -6px; }   /* 갈래 앞은 화살촉 없이 가지 선으로 바로 이어짐 */
+    .flow__down--split::after { display: none; }
     .flow__chip { display: inline-flex; padding: 2px 8px; border-radius: 6px; background: rgba(13,15,20,.05); }
+    /* 두 갈래 — 세로 가지 선에서 각 칸으로 꺾여 들어감 */
+    .flow__fork { position: relative; display: flex; flex-direction: column; gap: 12px; margin-left: 21px; padding: 4px 0 0 27px; }
+    .flow__fork::before { content: ""; position: absolute; left: 0; top: -6px; bottom: 22px; width: 2px; border-radius: 1px; background: rgba(13,15,20,.28); }
+    .flow__branch { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+    .flow__branch::before { content: ""; position: absolute; left: -27px; bottom: 21px; width: 19px; height: 2px; border-radius: 1px; background: rgba(13,15,20,.28); }
+    .flow__branch::after { content: ""; position: absolute; left: -10px; bottom: 16px; width: 8px; height: 12px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='12' viewBox='0 0 8 12'%3E%3Cpath d='M1.5 1.5L6 6l-4.5 4.5' fill='none' stroke='%230d0f14' stroke-opacity='.4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 8px 12px no-repeat; }
+    .flow__chip--ok { background: rgba(38, 147, 54, .12); color: #1f7a2e; }
+    .flow__chip--no { background: rgba(208, 18, 27, .1); color: #b3121a; }
     .flow__skip { margin-top: 12px; padding: 12px; border-radius: 12px; background: rgba(13,15,20,.05); color: var(--text-neutral); }
 
     @media (max-width: 440px) {
@@ -1031,7 +1042,7 @@
     already: { steps: [['reserve','입학상담 예약','go'], ['done','신청 접수 완료','go','[룰렛 이벤트 참가하기]'], ['pass','PASS 본인인증','go','인증 완료 · 참여 이력 있음'], ['already','이미 참여 안내','jump']] },
     blocked: { steps: [['reserve','입학상담 예약','go'], ['done','신청 접수 완료','go','[룰렛 이벤트 참가하기]'], ['pass','PASS 본인인증','go','인증 완료 · 예약 없음 또는 재원생'], ['blocked','참여 불가 안내','jump','[입학상담 예약하기]'], ['reserve','입학상담 예약','go']] },
     ended:   { steps: [['reserve','입학상담 예약','go'], ['done','신청 접수 완료','go','[룰렛 이벤트 참가하기] · 기간 지남'], ['ended','이벤트 기간 종료 안내','jump']], note: 'PASS 본인인증 없이 바로 안내해요. 버튼은 [닫기]만 있어요.' },
-    error:   { steps: [['reserve','입학상담 예약','go'], ['done','신청 접수 완료','go','[룰렛 이벤트 참가하기]'], ['pass','PASS 본인인증','go','인증 완료 · 참여 가능'], ['roulette','룰렛','go','[룰렛 돌리기] · 처리 실패'], ['error','일시적 오류 안내','jump','[다시 시도]'], ['roulette','룰렛','go']] }
+    error:   { steps: [['reserve','입학상담 예약','go'], ['done','신청 접수 완료','go','[룰렛 이벤트 참가하기]'], ['pass','PASS 본인인증','go','인증 완료 · 참여 가능'], ['roulette','룰렛','go','[룰렛 돌리기] · 처리 실패'], ['error','일시적 오류 안내','jump','[다시 시도]']], fork: [['성공','roulette','룰렛','go'], ['실패','error','일시적 오류 안내로 돌아감','jump', 5]] }
   };
   var curFlowKey = 'done';
   function renderFlow(sc) {
@@ -1049,12 +1060,26 @@
         b.appendChild(num); b.appendChild(lb); b.dataset.flow = st[0];
         if (st[2] === 'go') b.dataset.go = st[0]; else b.dataset.jump = st[0];
         b.style.setProperty('--i', i * 2); box.appendChild(b);
-        if (i < f.steps.length - 1) {
-          var d = document.createElement('div'); d.className = 'flow__down t-label2'; d.style.setProperty('--i', i * 2 + 1);
+        if (i < f.steps.length - 1 || f.fork) {
+          var d = document.createElement('div'); d.className = 'flow__down t-label2' + (i === f.steps.length - 1 ? ' flow__down--split' : ''); d.style.setProperty('--i', i * 2 + 1);
           if (st[3]) { var ch = document.createElement('span'); ch.className = 'flow__chip'; ch.textContent = st[3]; d.appendChild(ch); } else d.setAttribute('aria-hidden', 'true');
           box.appendChild(d);
         }
       });
+      if (f.fork) {                                   /* 두 갈래: 조건 칩 + 가지 선 + 칸 */
+        var fk = document.createElement('div'); fk.className = 'flow__fork'; fk.style.setProperty('--i', f.steps.length * 2);
+        f.fork.forEach(function (br) {
+          var row = document.createElement('div'); row.className = 'flow__branch';
+          var cd = document.createElement('span'); cd.className = 'flow__chip flow__chip--' + (br[0] === '성공' ? 'ok' : 'no'); cd.textContent = br[0];
+          var bb = document.createElement('button'); bb.type = 'button'; bb.className = 'flow__node flow__node--end'; bb.dataset.flow = br[1];
+          if (br[3] === 'go') bb.dataset.go = br[1]; else bb.dataset.jump = br[1];
+          var nm = document.createElement('span'); nm.className = 'flow__num'; nm.textContent = br[4] || f.steps.length + 1;   /* 되돌아가는 칸은 원래 단계 번호 */ nm.setAttribute('aria-hidden', 'true');
+          var tx = document.createElement('span'); tx.textContent = br[2];
+          bb.appendChild(nm); bb.appendChild(tx);
+          row.appendChild(cd); row.appendChild(bb); fk.appendChild(row);
+        });
+        box.appendChild(fk);
+      }
       if (f.note) { var n = document.createElement('p'); n.className = 'flow__skip t-label2'; n.textContent = f.note; box.appendChild(n); }
       setFlow(curFlowKey);
       box.classList.remove('is-swap');
