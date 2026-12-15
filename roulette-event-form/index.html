@@ -430,14 +430,14 @@
     .flow__down::after { content: ""; position: absolute; left: 16px; bottom: 0; width: 12px; height: 8px;
       background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1.5 1.5L6 6l4.5-4.5' fill='none' stroke='%230d0f14' stroke-opacity='.4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 12px 8px no-repeat; }
     .flow__down:empty { min-height: 28px; }
-    .flow__down--split::before { bottom: -12px; background: rgba(13,15,20,.28); }   /* 갈래 앞은 화살촉 없이 가지 선으로 바로 이어짐 */
+    .flow__down--split::before { bottom: -12px; background: #c0c0c3; }   /* 겹쳐도 진해지지 않게 불투명 색 */   /* 갈래 앞은 화살촉 없이 가지 선으로 바로 이어짐 */
     .flow__down--split::after { display: none; }
     .flow__chip { display: inline-flex; padding: 2px 8px; border-radius: 6px; background: rgba(13,15,20,.05); }
     /* 두 갈래 — 세로 가지 선에서 각 칸으로 꺾여 들어감 */
     .flow__fork { position: relative; display: flex; flex-direction: column; gap: 12px; padding: 4px 0 0 48px; }
-    .flow__fork::before { content: ""; position: absolute; left: 21px; top: -12px; bottom: 22px; width: 2px; background: rgba(13,15,20,.28); }
+    .flow__fork::before { content: ""; position: absolute; left: 21px; top: -12px; bottom: 22px; width: 2px; background: #c0c0c3; }
     .flow__branch { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
-    .flow__branch::before { content: ""; position: absolute; left: -27px; bottom: 21px; width: 19px; height: 2px; border-radius: 1px; background: rgba(13,15,20,.28); }
+    .flow__branch::before { content: ""; position: absolute; left: -27px; bottom: 21px; width: 19px; height: 2px; border-radius: 1px; background: #c0c0c3; }
     .flow__branch::after { content: ""; position: absolute; left: -10px; bottom: 16px; width: 8px; height: 12px;
       background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='12' viewBox='0 0 8 12'%3E%3Cpath d='M1.5 1.5L6 6l-4.5 4.5' fill='none' stroke='%230d0f14' stroke-opacity='.4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 8px 12px no-repeat; }
     .flow__chip--ok { background: rgba(38, 147, 54, .12); color: #1f7a2e; }
