@@ -215,6 +215,7 @@
     .kv__text { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; padding-top: 40px; text-align: center; color: #fff; }
     .kv__title { width: 309.5px; height: 138.6px; margin-top: 8px; object-fit: fill; transform: translateX(-3.6px); } /* Figma 6168:521과 동일: 309.5×138.6 채움, 그림 3.6px 왼쪽 이동 */
     .kv__badge { margin-top: 20px; padding: 6px 16px; border-radius: 999px; background: #fff; color: var(--badge-text); }
+    .hl { font-style: normal; color: #ffd768; } /* 강조 문구 — 랜딩 시안(6249:2863)과 같은 색 */
     .kv__badge em { font-style: normal; color: var(--badge-point); }
     .snow { position: relative; z-index: 2; display: block; width: 390px; height: 43px; margin-top: -23px; } /* Figma 6197:507 그대로 내보낸 이미지 */
     .event__body { position: relative; z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 24px; padding: 24px 20px 40px; margin-top: -3px; } /* 눈 띠 아래 → 룰렛 21 (Figma 6121:2544 기준) */
@@ -436,8 +437,8 @@
               </span>
             </div>
             <div class="glass">
-              <h2 class="t-headline">수능 만점자 4명 중 2명 배출 기념!</h2>
-              <p class="t-label1">만점 기운 담은 룰렛, 잇올이 쏩니다.<br>이벤트 기간 동안 입학 상담 신청 완료 시,<br>룰렛 1회 즉시 제공!</p>
+              <h2 class="t-headline"><em class="hl">수능 만점자</em> 4명 중 <em class="hl">2명 배출 기념!</em></h2>
+              <p class="t-label1">만점 기운 담은 룰렛, 잇올이 쏩니다.<br>이벤트 기간 동안 <em class="hl">입학 상담 신청 완료 시,<br>룰렛 1회</em> 즉시 제공!</p>
             </div>
             <div class="agree">
               <div class="agree__row">
