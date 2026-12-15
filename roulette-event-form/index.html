@@ -27,9 +27,16 @@
     }
 
     *, *::before, *::after { box-sizing: border-box; }
+    /* 무대 배경 — 이벤트 무드(밤하늘·금빛·레드)의 빛 번짐, 글래스 패널 뒤로 비침 */
+    .stage::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+      background:
+        radial-gradient(560px 560px at 80% 8%, rgba(255, 215, 104, .38), transparent 70%),
+        radial-gradient(600px 600px at 96% 82%, rgba(255, 150, 150, .30), transparent 70%),
+        radial-gradient(680px 680px at 6% 92%, rgba(150, 170, 255, .26), transparent 70%),
+        linear-gradient(160deg, #f6f4f1 0%, #f1eef0 55%, #eef0f5 100%); }
     html, body { margin: 0; height: 100%; }
     body {
-      background: var(--stage);
+      background: #f3f1f0;
       color: var(--text-normal);
       font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       -webkit-font-smoothing: antialiased;
@@ -62,6 +69,8 @@
 
     /* ===== 무대 (미리보기) ===== */
     .stage {
+      position: relative;
+      isolation: isolate;
       min-height: 100%;
       display: flex;
       flex-wrap: wrap;
@@ -76,10 +85,38 @@
       height: 844px;
       flex: none;
       overflow: hidden;
-      border-radius: 40px;
+      border-radius: 44px;
       background: var(--bg);
-      box-shadow: 0 0 0 10px #111216, 0 24px 60px rgba(0, 0, 0, .45);
     }
+
+    /* ===== 휴대폰 프레임 (CSS로 그림 · 이미지 없음) ===== */
+    .device {
+      position: relative;
+      flex: none;
+      padding: 12px;                     /* 검은 베젤 */
+      border-radius: 58px;
+      background: #0b0c0f;
+      box-shadow:
+        0 0 0 2px #2a2c31,               /* 베젤 바깥 경계 */
+        0 0 0 5px #c9cbd0,               /* 티타늄 테두리 */
+        0 0 0 6px #8e9096,
+        0 32px 64px rgba(40, 30, 40, .28),
+        0 8px 20px rgba(40, 30, 40, .16);
+    }
+    .device::before {                    /* 테두리 위 빛 반사 */
+      content: ""; position: absolute; inset: -5px; border-radius: 63px; pointer-events: none;
+      background: linear-gradient(135deg, rgba(255,255,255,.7), rgba(255,255,255,0) 28%, rgba(255,255,255,0) 72%, rgba(255,255,255,.45));
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+      mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+      padding: 3px;
+    }
+    .device__island { position: absolute; top: 23px; left: 50%; z-index: 60; width: 124px; height: 36px; margin-left: -62px; border-radius: 999px; background: #000; pointer-events: none; }
+    .device__island::after { content: ""; position: absolute; right: 14px; top: 12px; width: 12px; height: 12px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #3b4a8c, #10142a 60%, #05060c); }
+    .device__btn { position: absolute; width: 4px; border-radius: 2px; background: linear-gradient(90deg, #9b9da3, #d4d6da); pointer-events: none; }
+    .device__btn--action { left: -9px; top: 168px; height: 32px; }
+    .device__btn--vol-up { left: -9px; top: 228px; height: 60px; }
+    .device__btn--vol-down { left: -9px; top: 300px; height: 60px; }
+    .device__btn--power { right: -9px; top: 248px; height: 96px; background: linear-gradient(90deg, #d4d6da, #9b9da3); }
     .phone__scroll {
       position: absolute;
       inset: 94px 0 0;
@@ -172,6 +209,7 @@
     .btn--on-dark.btn--primary { background: #fff; color: var(--text-strong); }
     .btn--on-dark.btn--outline { background: transparent; border-color: #fff; color: #fff; }
     .btn:disabled { opacity: .4; cursor: default; }
+    .btn[hidden], .agree__row[hidden] { display: none; } /* display 지정 요소도 hidden이면 숨김 */
     .btn--md { width: 260px; height: 40px; padding: 8px 16px; margin: 0 auto; }
 
     /* ===== 사이트 GNB (dev) ===== */
@@ -213,7 +251,7 @@
     .event { position: relative; flex: 1; background: var(--brick) url("assets/brick.png") center top / 100% auto repeat-y; }
     .kv { position: relative; height: 343px; overflow: hidden; background: #0b0a12 url("assets/kv_sky.png") center top / 390px 343px no-repeat; } /* 복주머니 제외 · Figma 6121:2544 */
     .kv__text { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; padding-top: 40px; text-align: center; color: #fff; }
-    .kv__title { width: 309.5px; height: 138.6px; margin-top: 8px; object-fit: fill; transform: translateX(-3.6px); } /* Figma 6168:521과 동일: 309.5×138.6 채움, 그림 3.6px 왼쪽 이동 */
+    .kv__title { width: 309.5px; height: 138.6px; margin-top: 8px; object-fit: fill; transform: translateX(3px); } /* 그림 오른쪽 투명 여백(515 중 9px)만큼 보정 → 글자 덩어리 가운데 정렬 */
     .kv__badge { margin-top: 20px; padding: 6px 16px; border-radius: 999px; background: #fff; color: var(--badge-text); }
     .hl { font-style: normal; color: #ffd768; } /* 강조 문구 — 랜딩 시안(6249:2863)과 같은 색 */
     .kv__badge em { font-style: normal; color: var(--badge-point); }
@@ -314,22 +352,94 @@
     .toast { position: absolute; left: 50%; bottom: 120px; z-index: 40; max-width: 320px; padding: 12px 16px; border-radius: 8px; background: rgba(13,15,20,.9); color: #fff; text-align: center; transform: translate(-50%, 12px); opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease; }
     .toast.is-show { opacity: 1; transform: translate(-50%, 0); }
 
-    /* ===== 리모컨 ===== */
-    .remote { width: 300px; padding: 20px; border-radius: 16px; background: #fff; color: var(--text-normal); }
-    .remote h2 { margin-bottom: 4px; color: var(--text-strong); }
-    .remote__desc { margin-bottom: 16px; color: var(--text-neutral); }
-    .remote__group { display: flex; flex-direction: column; gap: 8px; padding: 16px 0; border-top: 1px solid var(--line-alt); }
-    .remote__group > p { color: var(--text-strong); }
-    .remote label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
-    .remote select { height: 36px; padding: 0 12px; border: 1px solid var(--line-normal); border-radius: 8px; font: inherit; }
-    .remote__jump { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-    .remote__jump button { padding: 6px 8px; border: 1px solid var(--line-normal); border-radius: 6px; text-align: left; }
-    .remote__jump button:hover { background: var(--fill-alt); }
+    /* ===== 조작 패널 공통 — 밝은 글래스 ===== */
+    .rc-panels { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 20px; position: sticky; top: 32px; }
+    .rc-panel { position: relative; width: 300px; height: 868px; overflow-y: auto; scrollbar-width: thin; padding: 20px; border-radius: 20px; color: var(--text-normal); /* 휴대폰 프레임(844 + 베젤 24)과 같은 높이 */
+      background: linear-gradient(160deg, rgba(255,255,255,.78), rgba(255,255,255,.52));
+      border: 1px solid rgba(255,255,255,.9);
+      box-shadow: 0 24px 48px rgba(60,40,50,.12), 0 2px 8px rgba(60,40,50,.06), inset 0 1px 0 #fff;
+      -webkit-backdrop-filter: blur(24px) saturate(160%); backdrop-filter: blur(24px) saturate(160%); }
+    .rc-head { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .rc-head h2 { color: var(--text-strong); }
+    .rc-dot { width: 8px; height: 8px; border-radius: 50%; background: #ffc83d; box-shadow: 0 0 0 4px rgba(255,200,61,.22); }
+    .rc-desc { margin-bottom: 16px; color: var(--text-neutral); }
+    .rc-group { display: flex; flex-direction: column; gap: 8px; padding: 12px 0; border-top: 1px solid rgba(13,15,20,.06); }
+    .rc-group:last-child { padding-bottom: 0; }
+    .rc-label { color: var(--text-neutral); }
+    .rc-panel :focus-visible { outline: 2px solid #4c8dff; outline-offset: 2px; }
+    .rc-panel button, .rc-panel label, .rc-panel select { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+
+    /* 상황·회전 방식 — 세로 선택, 선택 배경이 미끄러져 이동 */
+    .rc-choice { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 4px; border-radius: 14px; background: rgba(13,15,20,.05); }
+    .rc-pill { position: absolute; left: 4px; right: 4px; top: 0; height: 0; border-radius: 10px; background: #fff; box-shadow: 0 4px 12px rgba(13,15,20,.1), 0 0 0 1px rgba(13,15,20,.04); transition: transform .3s cubic-bezier(.33, 1, .68, 1), height .3s cubic-bezier(.33, 1, .68, 1); pointer-events: none; }
+    .rc-choice label { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 40px; padding: 8px 12px; border-radius: 10px; color: var(--text-neutral); cursor: pointer; transition: color .3s cubic-bezier(.33, 1, .68, 1), transform 140ms ease-out; }
+    .rc-choice label small { font-size: 13px; color: var(--text-alt); }
+    .rc-choice input { position: absolute; opacity: 0; pointer-events: none; }
+    .rc-choice label:has(input:checked) { color: var(--text-strong); font-weight: 600; }
+    .rc-choice label:has(input:focus-visible) { outline: 2px solid #4c8dff; outline-offset: 2px; }
+    .rc-title { display: inline-flex; align-items: center; gap: 6px; }
+    .rc-tag { padding: 0 6px; border-radius: 999px; background: #ffd768; color: var(--text-strong); font-size: 13px; font-style: normal; font-weight: 600; line-height: 1.385; }
+
+    /* 만 14세 — 스위치 */
+    .rc-switch { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 40px; color: var(--text-strong); cursor: pointer; }
+    .rc-switch small { display: block; font-size: 13px; color: var(--text-alt); }
+    .rc-switch input { position: absolute; opacity: 0; pointer-events: none; }
+    .rc-track { position: relative; flex: 0 0 auto; width: 44px; height: 24px; border-radius: 999px; background: rgba(13,15,20,.14); transition: background-color .3s cubic-bezier(.33, 1, .68, 1); }
+    .rc-track::after { content: ""; position: absolute; left: 2px; top: 2px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 2px 4px rgba(0,0,0,.2); transition: transform .3s cubic-bezier(.33, 1, .68, 1); }
+    .rc-switch input:checked + .rc-track { background: var(--text-strong); }
+    .rc-switch input:checked + .rc-track::after { transform: translateX(20px); }
+    .rc-switch input:focus-visible + .rc-track { outline: 2px solid #4c8dff; outline-offset: 2px; }
+
+    /* 당첨 상품 — 셀렉트 */
+    .rc-panel select { width: 100%; height: 40px; padding: 0 36px 0 12px; border: 1px solid rgba(13,15,20,.1); border-radius: 10px; font: inherit; color: var(--text-strong); cursor: pointer; appearance: none;
+      background: rgba(255,255,255,.7) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%230d0f14' stroke-opacity='.6' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 12px center / 12px 8px no-repeat;
+      transition: border-color .2s ease, background-color .2s ease; }
+
+    /* 도구 버튼 */
+    .rc-tools { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .rc-tool { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 8px 12px; border: 1px solid rgba(13,15,20,.08); border-radius: 10px; background: rgba(255,255,255,.7); color: var(--text-strong); transition: background-color .2s ease, border-color .2s ease, transform .12s ease; }
+    .rc-tool:active { transform: scale(.97); }
+    .rc-tool--wide { grid-column: 1 / -1; }
+    .rc-tool[aria-pressed="true"] { border-color: var(--text-strong); background: var(--text-strong); color: #fff; }
+
+    @media (hover: hover) and (pointer: fine) {
+      .rc-choice label:hover { color: var(--text-strong); }
+      .rc-panel select:hover { border-color: rgba(13,15,20,.2); }
+      .rc-tool:not([aria-pressed="true"]):hover { background: #fff; border-color: rgba(13,15,20,.16); }
+      .flow__node:not(.is-current):hover { background: #fff; }
+    }
+    /* 누름 피드백 */
+    .rc-choice label, .flow__node { transform-origin: center; }
+    .rc-choice label:active, .flow__node:active { transform: scale(.98); }
+
+    /* ===== 화면 플로우 (상황별) ===== */
+    .flow__now { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 16px; padding: 4px 12px; border-radius: 999px; background: rgba(255,215,104,.32); color: #a86a00; }
+    .flow__path { position: relative; display: flex; flex-direction: column; transition: opacity 220ms cubic-bezier(.23, 1, .32, 1), transform 220ms cubic-bezier(.23, 1, .32, 1); }
+    .flow__path > * { animation: flowIn 280ms cubic-bezier(.23, 1, .32, 1) both; animation-delay: calc(var(--i, 0) * 40ms); }
+    @keyframes flowIn { from { opacity: 0; transform: translateY(4px); } }
+    .flow__path.is-swap { opacity: 0; transform: translateY(4px); }
+    .flow__node { position: relative; display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 8px 12px 8px 8px; border: 1px solid rgba(13,15,20,.06); border-radius: 12px; background: rgba(255,255,255,.62); color: var(--text-strong); text-align: left; cursor: pointer; transition: background-color .3s cubic-bezier(.33, 1, .68, 1), border-color .3s cubic-bezier(.33, 1, .68, 1), color .3s cubic-bezier(.33, 1, .68, 1), box-shadow .3s cubic-bezier(.33, 1, .68, 1), transform 140ms ease-out; }
+    .flow__num { flex: 0 0 auto; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: rgba(13,15,20,.06); color: var(--text-neutral); font-size: 13px; font-weight: 600; transition: background-color .3s cubic-bezier(.33, 1, .68, 1), color .3s cubic-bezier(.33, 1, .68, 1); }
+    .flow__node > span:nth-child(2) { min-width: 0; }
+    .flow__node.is-current { border-color: var(--text-strong); background: var(--text-strong); color: #fff; box-shadow: 0 8px 20px rgba(13,15,20,.18); }
+    .flow__node.is-current .flow__num { background: #ffd768; color: var(--text-strong); }
+    .flow__node--end .flow__num { background: rgba(255,215,104,.4); color: #a86a00; }
+    /* 단계 사이 연결 — 번호 가운데에 맞춘 세로선 + 둥근 화살촉, 조건은 글자 시작선에 맞춘 작은 칩 */
+    .flow__down { position: relative; display: flex; align-items: center; min-height: 40px; padding: 8px 0 8px 48px; color: var(--text-neutral); }
+    .flow__down::before { content: ""; position: absolute; left: 21px; top: 0; bottom: 6px; width: 2px; border-radius: 1px; background: linear-gradient(rgba(13,15,20,.08), rgba(13,15,20,.28)); }
+    .flow__down::after { content: ""; position: absolute; left: 16px; bottom: 0; width: 12px; height: 8px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1.5 1.5L6 6l4.5-4.5' fill='none' stroke='%230d0f14' stroke-opacity='.4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 12px 8px no-repeat; }
+    .flow__down:empty { min-height: 28px; }
+    .flow__chip { display: inline-flex; padding: 2px 8px; border-radius: 6px; background: rgba(13,15,20,.05); }
+    .flow__skip { margin-top: 12px; padding: 12px; border-radius: 12px; background: rgba(13,15,20,.05); color: var(--text-neutral); }
 
     @media (max-width: 440px) {
       .stage { padding: 0; gap: 0; }
       .phone { width: 100vw; height: 100dvh; border-radius: 0; box-shadow: none; }
-      .remote { width: 100%; border-radius: 0; }
+      .device { padding: 0; border-radius: 0; background: none; box-shadow: none; }
+      .device::before, .device__island, .device__btn { display: none; }
+      .rc-panels { position: static; width: 100%; gap: 0; }
+      .rc-panel { width: 100%; height: auto; border-radius: 0; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
@@ -338,6 +448,12 @@
 </head>
 <body>
 <div class="stage">
+  <div class="device">
+  <span class="device__island" aria-hidden="true"></span>
+  <span class="device__btn device__btn--action" aria-hidden="true"></span>
+  <span class="device__btn device__btn--vol-up" aria-hidden="true"></span>
+  <span class="device__btn device__btn--vol-down" aria-hidden="true"></span>
+  <span class="device__btn device__btn--power" aria-hidden="true"></span>
   <div class="phone" aria-label="모바일 미리보기 390×844">
     <!-- 브라우저 헤더 목업 -->
     <div class="chrome" aria-hidden="true">
@@ -397,7 +513,7 @@
               </div>
             </div>
             <div class="btns">
-              <button type="button" class="btn btn--primary" data-go="pass">룰렛 이벤트 참가하기</button>
+              <button type="button" class="btn btn--primary" id="joinBtn">룰렛 이벤트 참가하기</button>
               <button type="button" class="btn btn--outline" data-go="reserve">처음으로 돌아가기</button>
             </div>
           </div>
@@ -616,47 +732,55 @@
     <p class="toast t-label1m" id="toast" role="status" aria-live="polite"></p>
   </div>
 
+  </div><!-- /device -->
+  <div class="rc-panels">
   <!-- 리모컨 -->
-  <aside class="remote" aria-labelledby="rm-h">
-    <h2 class="t-headline" id="rm-h">리모컨</h2>
-    <p class="remote__desc t-label2">PASS 인증 뒤 보여 줄 상황을 골라 보세요.</p>
-    <div class="remote__group t-label1">
-      <p class="t-label1sb">인증 결과 시나리오</p>
-      <label><input type="radio" name="sc" value="ok" checked aria-label="참여 가능"> 참여 가능 → 룰렛</label>
-      <label><input type="radio" name="sc" value="already" aria-label="이미 참여"> 이미 참여 (이력 있음)</label>
-      <label><input type="radio" name="sc" value="blocked" aria-label="참여 불가"> 참여 불가 (예약 없음 · 재원생)</label>
-      <label><input type="radio" name="sc" value="ended" aria-label="이벤트 기간 종료"> 이벤트 기간 종료</label>
-      <label><input type="radio" name="sc" value="error" aria-label="일시적 오류"> 일시적 오류</label>
+  <aside class="rc-panel remote" aria-labelledby="rm-h">
+    <div class="rc-head"><span class="rc-dot" aria-hidden="true"></span><h2 class="t-headline" id="rm-h">리모컨</h2></div>
+    <p class="rc-desc t-label2">[룰렛 이벤트 참가하기] 뒤 보여 줄 상황을 골라 보세요.</p>
+    <div class="rc-group t-label1m">
+      <p class="rc-label t-label2m">상황 (시나리오)</p>
+      <div class="rc-choice" role="radiogroup" aria-label="상황">
+        <span class="rc-pill" aria-hidden="true"></span>
+        <label><input type="radio" name="sc" value="ok" checked aria-label="참여 가능"><span>참여 가능</span><small>→ 룰렛</small></label>
+        <label><input type="radio" name="sc" value="already" aria-label="이미 참여"><span>이미 참여</span><small>(이력 있음)</small></label>
+        <label><input type="radio" name="sc" value="blocked" aria-label="참여 불가"><span>참여 불가</span><small>(예약 없음 · 재원생)</small></label>
+        <label><input type="radio" name="sc" value="ended" aria-label="이벤트 기간 종료"><span>이벤트 기간 종료</span><small>(PASS 없이 안내)</small></label>
+        <label><input type="radio" name="sc" value="error" aria-label="일시적 오류"><span>일시적 오류</span></label>
+      </div>
     </div>
-    <div class="remote__group t-label1">
-      <p class="t-label1sb">회전 방식</p>
-      <label><input type="radio" name="spinMode" value="stop" checked aria-label="당첨 칸에 멈춘 뒤 이동"> 당첨 칸에 멈춘 뒤 이동</label>
-      <label><input type="radio" name="spinMode" value="1s" aria-label="1초 뒤 이동 (기획안)"> 1초 뒤 이동 (기획안 · 회전 유지)</label>
+    <div class="rc-group t-label1m">
+      <p class="rc-label t-label2m">회전 방식</p>
+      <div class="rc-choice" role="radiogroup" aria-label="회전 방식">
+        <span class="rc-pill" aria-hidden="true"></span>
+        <label><input type="radio" name="spinMode" value="stop" checked aria-label="당첨 칸에 멈춘 뒤 이동"><span class="rc-title">당첨 칸에 멈춘 뒤 이동 <em class="rc-tag">제안</em></span></label>
+        <label><input type="radio" name="spinMode" value="1s" aria-label="1초 뒤 이동 (기획안)"><span>1초 뒤 이동</span><small>(기획안 · 회전 유지)</small></label>
+      </div>
     </div>
-    <div class="remote__group t-label1">
-      <label><input type="checkbox" id="under14" checked aria-label="만 14세 미만"> 만 14세 미만 (보호자 동의 노출)</label>
+    <div class="rc-group t-label1m">
+      <label class="rc-switch"><span><span>만 14세 미만</span><small>(켜면 룰렛 화면에 보호자 동의 체크박스 노출)</small></span><input type="checkbox" id="under14" checked aria-label="만 14세 미만"><span class="rc-track" aria-hidden="true"></span></label>
     </div>
-    <div class="remote__group t-label1">
-      <p class="t-label1sb">당첨 상품</p>
+    <div class="rc-group t-label1m">
+      <p class="rc-label t-label2m">당첨 상품</p>
       <select id="prizeSel" aria-label="당첨 상품"></select>
     </div>
-    <div class="remote__group t-label1">
-      <p class="t-label1sb">화면 바로 가기</p>
-      <div class="remote__jump t-label2">
-        <button type="button" data-go="done">신청 접수 완료</button>
-        <button type="button" data-go="pass">PASS 인증</button>
-        <button type="button" data-go="roulette">룰렛</button>
-        <button type="button" data-jump="result">당첨 결과</button>
-        <button type="button" data-jump="already">이미 참여</button>
-        <button type="button" data-jump="blocked">참여 불가</button>
-        <button type="button" data-jump="ended">기간 종료</button>
-        <button type="button" data-jump="error">일시적 오류</button>
-        <button type="button" data-go="reserve">예약 STEP 1</button>
-        <button type="button" id="openTerms2">개인정보 모달</button>
-        <button type="button" id="spinTest" aria-pressed="false" style="grid-column:1 / -1;text-align:center">룰렛만 돌려 보기 (결과 이동 없음)</button>
+    <div class="rc-group t-label2m">
+      <p class="rc-label">도구</p>
+      <div class="rc-tools">
+        <button type="button" class="rc-tool rc-tool--wide" id="openTerms2">개인정보 모달</button>
+        <button type="button" class="rc-tool rc-tool--wide" id="spinTest" aria-pressed="false">룰렛만 돌려 보기 (결과 이동 없음)</button>
       </div>
     </div>
   </aside>
+
+  <!-- 화면 플로우 (상황별) -->
+  <aside class="rc-panel flow" aria-labelledby="fl-h">
+    <div class="rc-head"><span class="rc-dot" aria-hidden="true"></span><h2 class="t-headline" id="fl-h">화면 플로우</h2></div>
+    <p class="rc-desc t-label2">리모컨에서 고른 상황의 경로예요. 칸을 누르면 그 화면으로 이동해요.</p>
+    <p class="flow__now t-label2m" id="flowNow">참여 가능 경로</p>
+    <div class="flow__path t-label1m" id="flowPath"></div>
+  </aside>
+  </div>
 </div>
 
 <script>
@@ -681,7 +805,7 @@
 
   var NOTICE = {
     blocked: { title: '입학상담 예약 후 참여할 수 있어요', body: '재수정규반 입학상담을 예약하면\n룰렛 1회를 바로 받을 수 있어요.\n예약할 때 입력한 번호인지도 확인해 주세요.', foot: '* 재원생은 이벤트에 참여할 수 없어요.', btn: '입학상담 예약하기', go: 'reserve' },
-    ended:   { title: '이벤트가 종료되었어요', body: '2월 11일(수) ~ 3월 6일(금)\n기간에만 참여할 수 있어요.', foot: '', btn: '내 당첨 확인하기', go: 'pass-already' },
+    ended:   { title: '이벤트가 종료되었어요', body: '2월 11일(수) ~ 3월 6일(금)\n기간에만 참여할 수 있어요.', foot: '', btn: '', go: '' },   // 기간 종료: PASS 인증 없이 안내만, [닫기]만 노출
     error:   { title: '일시적인 오류가 발생했어요', body: '잠시 후 다시 시도해 주세요.\n룰렛을 이미 돌렸다면\n다시 참여 시 결과를 확인할 수 있어요.', foot: '', btn: '다시 시도', go: 'roulette' }
   };
 
@@ -690,8 +814,10 @@
   var scroller = $('#scroller');
   var toastTimer;
 
+  function setFlow(key) { curFlowKey = key; $$('.flow__node').forEach(function (n) { n.classList.toggle('is-current', n.dataset.flow === key); }); }
   function show(name) {
     $$('.screen').forEach(function (s) { s.classList.toggle('is-active', s.dataset.screen === name); });
+    setFlow(name);
     scroller.scrollTop = 0;
     clearTimeout(toastTimer); $('#toast').classList.remove('is-show');
     if (typeof testing !== 'undefined' && testing) { testing = false; var tb = $('#spinTest'); tb.textContent = '룰렛만 돌려 보기 (결과 이동 없음)'; tb.setAttribute('aria-pressed', 'false'); }
@@ -729,6 +855,7 @@
     }
     $('#rsDesc').textContent = desc;
     show('result');
+    setFlow(already ? 'already' : 'result');
   }
 
   function renderNotice(key) {
@@ -740,7 +867,9 @@
     var b = $('#ntPrimary');
     b.textContent = n.btn;
     b.dataset.target = n.go;
+    b.hidden = !n.btn;
     show('notice');
+    setFlow(key);
   }
 
   function afterPass(sc) {
@@ -872,6 +1001,12 @@
     else setTimeout(go, 1000);                                                             // 기획안: 1초 뒤 이동 (회전 유지)
   });
 
+  /* [룰렛 이벤트 참가하기] — 이벤트 기간이 끝났으면 PASS 인증 없이 바로 종료 안내 */
+  $('#joinBtn').addEventListener('click', function () {
+    if (scenario() === 'ended') return renderNotice('ended');
+    show('pass');
+  });
+
   /* PASS */
   $('#passDone').addEventListener('click', function () { afterPass(scenario()); });
 
@@ -889,6 +1024,56 @@
     toast('STEP 2·3은 생략하고 신청 완료 화면으로 이동해요.');
     setTimeout(function () { show('done'); }, 900);
   });
+
+  /* 상황별 화면 플로우 — 리모컨 상황과 연동 */
+  var FLOWS = {
+    ok:      { steps: [['reserve','입학상담 예약','go'], ['done','신청 접수 완료','go','[룰렛 이벤트 참가하기]'], ['pass','PASS 본인인증','go','인증 완료 · 참여 가능'], ['roulette','룰렛','go','[룰렛 돌리기] · 약 1.5초 회전'], ['result','당첨 결과','jump']] },
+    already: { steps: [['reserve','입학상담 예약','go'], ['done','신청 접수 완료','go','[룰렛 이벤트 참가하기]'], ['pass','PASS 본인인증','go','인증 완료 · 참여 이력 있음'], ['already','이미 참여 안내','jump']] },
+    blocked: { steps: [['reserve','입학상담 예약','go'], ['done','신청 접수 완료','go','[룰렛 이벤트 참가하기]'], ['pass','PASS 본인인증','go','인증 완료 · 예약 없음 또는 재원생'], ['blocked','참여 불가 안내','jump','[입학상담 예약하기]'], ['reserve','입학상담 예약','go']] },
+    ended:   { steps: [['reserve','입학상담 예약','go'], ['done','신청 접수 완료','go','[룰렛 이벤트 참가하기] · 기간 지남'], ['ended','이벤트 기간 종료 안내','jump']], note: 'PASS 본인인증 없이 바로 안내해요. 버튼은 [닫기]만 있어요.' },
+    error:   { steps: [['reserve','입학상담 예약','go'], ['done','신청 접수 완료','go','[룰렛 이벤트 참가하기]'], ['pass','PASS 본인인증','go','인증 완료 · 참여 가능'], ['roulette','룰렛','go','[룰렛 돌리기] · 처리 실패'], ['error','일시적 오류 안내','jump','[다시 시도]'], ['roulette','룰렛','go']] }
+  };
+  var curFlowKey = 'done';
+  function renderFlow(sc) {
+    var f = FLOWS[sc] || FLOWS.ok, box = $('#flowPath');
+    var NAMES = { ok: '참여 가능 경로', already: '이미 참여 경로', blocked: '참여 불가 경로', ended: '이벤트 기간 종료 경로', error: '일시적 오류 경로' };
+    $('#flowNow').textContent = NAMES[sc] || NAMES.ok;
+    box.classList.add('is-swap');
+    setTimeout(function () {
+      box.innerHTML = '';
+      f.steps.forEach(function (st, i) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'flow__node' + (i === f.steps.length - 1 ? ' flow__node--end' : '');
+        var num = document.createElement('span'); num.className = 'flow__num'; num.textContent = i + 1; num.setAttribute('aria-hidden', 'true');
+        var lb = document.createElement('span'); lb.textContent = st[1];
+        b.appendChild(num); b.appendChild(lb); b.dataset.flow = st[0];
+        if (st[2] === 'go') b.dataset.go = st[0]; else b.dataset.jump = st[0];
+        b.style.setProperty('--i', i * 2); box.appendChild(b);
+        if (i < f.steps.length - 1) {
+          var d = document.createElement('div'); d.className = 'flow__down t-label2'; d.style.setProperty('--i', i * 2 + 1);
+          if (st[3]) { var ch = document.createElement('span'); ch.className = 'flow__chip'; ch.textContent = st[3]; d.appendChild(ch); } else d.setAttribute('aria-hidden', 'true');
+          box.appendChild(d);
+        }
+      });
+      if (f.note) { var n = document.createElement('p'); n.className = 'flow__skip t-label2'; n.textContent = f.note; box.appendChild(n); }
+      setFlow(curFlowKey);
+      box.classList.remove('is-swap');
+    }, reduce ? 0 : 160);
+  }
+  $$('input[name="sc"]').forEach(function (r) { r.addEventListener('change', function () { renderFlow(r.value); movePills(); }); });
+  /* 리모컨 선택 배경(알약)을 선택한 항목 위치로 이동 */
+  function movePills() {
+    $$('.rc-choice').forEach(function (g) {
+      var pill = g.querySelector('.rc-pill'), on = g.querySelector('input:checked');
+      if (!pill || !on) return;
+      var lab = on.closest('label');
+      pill.style.height = lab.offsetHeight + 'px'; pill.style.transform = 'translateY(' + lab.offsetTop + 'px)';
+    });
+  }
+  $$('input[name="spinMode"]').forEach(function (r) { r.addEventListener('change', movePills); });
+  window.addEventListener('resize', movePills);
+  movePills();
+  renderFlow(scenario());
 
   /* 이동 버튼 */
   document.addEventListener('click', function (e) {
