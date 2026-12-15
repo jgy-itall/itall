@@ -74,7 +74,8 @@
       min-height: 100%;
       display: flex;
       flex-wrap: wrap;
-      align-items: flex-start;
+      align-items: center;
+      align-content: center;
       justify-content: center;
       gap: 32px;
       padding: 24px 16px;
@@ -1080,9 +1081,11 @@
   /* 창 높이에 맞춰 무대 전체를 살짝 줄임 → 페이지 스크롤 없이 한 화면에 (좁은 화면은 그대로) */
   function fitStage() {
     var st = $('.stage');
-    if (window.innerWidth <= 440) { st.style.zoom = ''; return; }
+    if (window.innerWidth <= 440) { st.style.zoom = ''; st.style.minHeight = ''; return; }
     var need = 868 + 48;                                   /* 휴대폰 프레임 + 위아래 여백 */
-    st.style.zoom = Math.min(1, window.innerHeight / need).toFixed(3);
+    var z = +(Math.min(1, window.innerHeight / need) * 0.9).toFixed(3);   /* 한 단계 더 작게 (90%) */
+    st.style.zoom = z;
+    st.style.minHeight = (window.innerHeight / z) + 'px';                 /* 줄인 뒤에도 창 높이를 꽉 채워 세로 가운데 */
     movePills();
   }
   window.addEventListener('resize', fitStage);
