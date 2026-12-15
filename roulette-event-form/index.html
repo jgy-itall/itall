@@ -259,16 +259,16 @@
     .event__body { position: relative; z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 24px; padding: 24px 20px 40px; margin-top: -3px; } /* 눈 띠 아래 → 룰렛 21 (Figma 6121:2544 기준) */
     /* 룰렛: 원판만 실제 원 중심으로 회전, 포인터는 고정 */
     .roulette { position: relative; width: 350px; height: 350px; }
-    .roulette__wheel { position: absolute; inset: 0; width: 100%; height: 100%; transform-origin: 48.83% 48.52%; will-change: transform; backface-visibility: hidden; } /* 회전은 GPU 레이어에서만 처리 */
+    /* 룰렛 3층 (Figma 에셋): 판 302 · 테두리 310 · 중심 50 → 350 틀 기준으로 비례 배치 */
+    .roulette__wheel { position: absolute; left: 1.29%; top: 1.29%; width: 97.42%; height: 97.42%; transform-origin: 50% 50%; will-change: transform; backface-visibility: hidden; } /* 판만 회전 (GPU) */
     /* 포인터가 흔들려도 원판 원 밖으로 넘어가지 않게 — 회전하지 않는 바깥 틀에서 원으로 자름 */
-    .roulette__pinclip { position: absolute; inset: 0; clip-path: circle(45.08% at 48.83% 48.52%); pointer-events: none; }
-    .roulette__pin { position: absolute; top: -2px; left: 0; width: 100%; height: 100%; transform-origin: 48.83% 7.2%; filter: drop-shadow(0 1px 1.5px rgba(0,0,0,.3)); pointer-events: none; } /* 시안 포인터 그대로, 고정 */
     /* 원판 이미지(640)는 둘레에 투명 여백이 있음(원 x24~601, y22~599) → 원판 지름이 350 틀에 꽉 차도록 키워 Figma와 같게 */
-    .roulette__stage { position: absolute; width: calc(350px * 640 / 578); height: calc(350px * 640 / 578); left: calc(-350px * 24 / 578); top: calc(-350px * 22 / 578); }
+    .roulette__stage { position: absolute; inset: 0; }
     /* 그림자: 회전과 분리된 고정 원 (필터를 회전 레이어에 걸면 매 프레임 다시 그려 흔들림·끊김 발생) — Figma 9·12·40·55% */
-    .roulette__shadow { position: absolute; left: 3.75%; top: 3.44%; width: 90.31%; height: 90.31%; border-radius: 50%; box-shadow: 9px 12px 40px rgba(0,0,0,.55); pointer-events: none; }
-    .roulette__ring { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; } /* 흰 테두리는 고정 — 안쪽 칸만 회전해 외곽이 흔들려 보이지 않게 */
-    .roulette__glow { position: absolute; left: 3.75%; top: 3.44%; width: 90.31%; height: 90.31%; /* 원판 원과 정확히 같은 위치 */ border-radius: 50%; box-shadow: 0 0 0 0 rgba(255, 214, 120, 0); transition: box-shadow .35s ease; pointer-events: none; }
+    .roulette__shadow { position: absolute; inset: 0; border-radius: 50%; box-shadow: 9px 12px 40px rgba(0,0,0,.55); pointer-events: none; }
+    .roulette__ring { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; } /* 흰 테두리 고정 (위쪽 홈 = 포인터) */
+    .roulette__hub { position: absolute; left: 41.94%; top: 41.94%; width: 16.13%; height: 16.13%; pointer-events: none; } /* 가운데 중심 고정 */
+    .roulette__glow { position: absolute; inset: 0; /* 테두리 원과 같은 위치 */ border-radius: 50%; box-shadow: 0 0 0 0 rgba(255, 214, 120, 0); transition: box-shadow .35s ease; pointer-events: none; }
     .roulette.is-spinning .roulette__glow { box-shadow: 0 0 28px 6px rgba(255, 214, 120, .45); }
     .roulette.is-landed .roulette__glow { animation: landed .4s ease 1; }
     @keyframes landed { 50% { box-shadow: 0 0 40px 14px rgba(255, 220, 140, .75); } }
@@ -279,7 +279,7 @@
     .screen.is-leaving { display: flex; flex-direction: column; animation: leave .28s ease forwards; }
     @keyframes leave { to { opacity: 0; transform: scale(.98); } }
     .screen.is-active .result__card { animation: pop .5s cubic-bezier(.2,.9,.3,1.25) both; }
-    .screen.is-active .result__card > div > * { animation: bounce .6s .18s cubic-bezier(.2,.9,.3,1.4) both; }
+    .screen.is-active .result__card > #rsImg > * { animation: bounce .6s .18s cubic-bezier(.2,.9,.3,1.4) both; }
     .screen.is-active .result__desc { animation: rise .4s .22s ease both; }
     .screen.is-active .result .btn { animation: rise .4s .32s ease both; }
     @keyframes pop { from { opacity: 0; transform: translateY(16px) scale(.9); } to { opacity: 1; transform: none; } }
@@ -298,13 +298,23 @@
     .agree__row input:focus-visible + .agree__check { outline: 2px solid #4c8dff; outline-offset: 2px; border-radius: 50%; }
     .agree__view { text-decoration: underline; text-underline-offset: 2px; color: #fff; }
     .event__body .btns { align-self: stretch; }
+    /* 동의·버튼 흰 카드 — Figma 2안 (모서리 16, 여백 20, 간격 20) */
+    .consent-card { display: flex; flex-direction: column; gap: 20px; align-self: stretch; padding: 20px; border-radius: 16px; background: #fff; }
+    .consent-card .agree { color: var(--text-normal); }
+    .consent-card .agree__check circle { stroke: var(--text-assist); }
+    .consent-card .agree__check path { stroke: var(--text-assist); }
+    .consent-card .agree__row input:checked + .agree__check circle { fill: var(--text-strong); stroke: var(--text-strong); }
+    .consent-card .agree__row input:checked + .agree__check path { stroke: #fff; }
+    .consent-card .agree__view { color: var(--text-normal); }
+    .consent-card .btns { align-self: stretch; }
 
     /* 결과 */
     .result { display: flex; flex: 1; flex-direction: column; gap: 24px; padding: 40px 20px 32px; }
-    .result__card { display: flex; flex-direction: column; align-items: center; gap: 20px; padding: 24px; border-radius: 16px; background: #fff; text-align: center; color: var(--text-strong); white-space: pre-line; }
-    .result__img { width: 240px; height: 140px; object-fit: contain; }
+    .result__card { align-items: center; gap: 20px; padding: 32px 20px; text-align: center; white-space: pre-line; }   /* Figma 6303:18 card */
+    .result__card h1 { color: var(--text-strong); }
+    .result__img { width: 230px; height: 150px; object-fit: contain; }
     .blank { display: grid; place-items: center; width: 127px; height: 127px; border-radius: 50%; background: linear-gradient(#d9d9d9, #fff); color: #58585a; font-size: 36px; font-weight: 800; }
-    .result__desc { padding: 20px 16px; border-radius: 16px; background: rgba(0,0,0,.5); color: #fff; text-align: center; white-space: pre-line; }
+    .result__desc { color: var(--text-normal); text-align: center; white-space: pre-line; }
 
     /* 참여 불가·공통 */
     .foot { color: var(--text-alt); }
@@ -558,15 +568,17 @@
               <span class="roulette__stage">
                 <span class="roulette__shadow" aria-hidden="true"></span>
                 <span class="roulette__glow" aria-hidden="true"></span>
-                <img class="roulette__wheel" id="wheel" src="assets/roulette.png" width="640" height="640" alt="">
-                <canvas class="roulette__ring" id="ring" width="640" height="640" aria-hidden="true"></canvas>
-                <span class="roulette__pinclip" aria-hidden="true"><canvas class="roulette__pin" id="pin" width="640" height="640"></canvas></span>
+                <img class="roulette__wheel" id="wheel" src="assets/roulette_plate.png" width="755" height="755" alt="">
+                <img class="roulette__ring" src="assets/roulette_rim.png" width="775" height="775" alt="" aria-hidden="true">
+                <img class="roulette__hub" src="assets/roulette_center.png" width="125" height="125" alt="" aria-hidden="true">
+                <span id="pin" hidden></span>
               </span>
             </div>
             <div class="glass">
-              <h2 class="t-headline"><em class="hl">수능 만점자</em> 4명 중 <em class="hl">2명 배출 기념!</em></h2>
-              <p class="t-label1">만점 기운 담은 룰렛, 잇올이 쏩니다.<br>이벤트 기간 동안 <em class="hl">입학 상담 신청 완료 시,<br>룰렛 1회</em> 즉시 제공!</p>
+              <h2 class="t-headline"><em class="hl">만점</em> 기운 담은 룰렛, <em class="hl">잇올이 쏩니다.</em></h2>
+              <p class="t-label1">이벤트 기간 동안 <em class="hl">입학 상담 신청 완료 시,<br>룰렛 1회</em> 즉시 제공!</p>
             </div>
+            <div class="consent-card">
             <div class="agree">
               <div class="agree__row">
                 <label><input type="checkbox" id="agPrivacy" aria-label="개인정보 수집·이용 동의 (필수)">
@@ -577,32 +589,33 @@
               <div class="agree__row" id="guardianRow">
                 <label><input type="checkbox" id="agGuardian" aria-label="보호자(법정대리인) 개인정보 수집 및 이용 동의">
                   <svg class="agree__check" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M7.5 12.3l3 3 6-6.3" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  <span class="t-label1m">보호자(법정대리인)인 본인은 학생의 개인정보 수집 및 이용에 동의합니다.</span></label>
+                  <span class="t-label1m">보호자(법정대리인)인 본인은 학생의 개인정보<br>수집 및 이용에 동의합니다.</span></label>
               </div>
             </div>
             <div class="btns">
-              <button type="button" class="btn btn--primary btn--on-dark" id="spinBtn">룰렛 돌리기</button>
-              <button type="button" class="btn btn--outline btn--on-dark" data-go="done" id="closeBtn">닫기</button>
+              <button type="button" class="btn btn--primary" id="spinBtn">룰렛 돌리기</button>
+              <button type="button" class="btn btn--outline" data-go="done" id="closeBtn">닫기</button>
             </div>
+            </div><!-- /consent-card -->
           </div>
         </div>
       </section>
 
       <!-- 4. 결과 (당첨 · 이미 참여) -->
-      <section class="screen" data-screen="result" aria-labelledby="rs-h">
-        <div class="titlebar titlebar--dark">
+      <section class="screen form" data-screen="result" aria-labelledby="rs-h">
+        <div class="titlebar">
           <button type="button" class="titlebar__back" data-go="done" aria-label="뒤로"><svg width="32" height="32" viewBox="0 0 32 32"><path d="M20 9l-7 7 7 7" stroke="#0d0f14" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           <p class="t-heading1">만점기운! 돌려볼렛?</p>
         </div>
-        <div class="event" style="display:flex;flex-direction:column">
-          <div class="result">
-            <div class="result__card">
-              <h1 class="t-headline" id="rs-h"></h1>
-              <div id="rsImg"></div>
-            </div>
+        <div class="wrap">
+          <div class="card result__card">
+            <h1 class="t-headline" id="rs-h"></h1>
+            <div id="rsImg"></div>
             <p class="result__desc t-label1" id="rsDesc"></p>
-            <div class="spacer"></div>
-            <button type="button" class="btn btn--primary btn--on-dark" data-go="done">확인</button>
+          </div>
+          <div class="spacer"></div>
+          <div class="btns">
+            <button type="button" class="btn btn--primary" data-go="done">확인</button>
           </div>
         </div>
       </section>
@@ -753,19 +766,10 @@
       <p class="rc-label t-label2m">상황 (시나리오)</p>
       <div class="rc-choice" role="radiogroup" aria-label="상황">
         <span class="rc-pill" aria-hidden="true"></span>
+        <label><input type="radio" name="sc" value="landing" aria-label="랜딩에서 바로 진입"><span>랜딩에서 바로 진입</span><small>(PASS 인증부터)</small></label>
         <label><input type="radio" name="sc" value="ok" checked aria-label="참여 가능"><span>참여 가능</span><small>→ 룰렛</small></label>
         <label><input type="radio" name="sc" value="already" aria-label="이미 참여"><span>이미 참여</span><small>(이력 있음)</small></label>
         <label><input type="radio" name="sc" value="blocked" aria-label="참여 불가"><span>참여 불가</span><small>(예약 없음 · 재원생)</small></label>
-        <label><input type="radio" name="sc" value="ended" aria-label="이벤트 기간 종료"><span>이벤트 기간 종료</span><small>(PASS 없이 안내)</small></label>
-        <label><input type="radio" name="sc" value="error" aria-label="일시적 오류"><span>일시적 오류</span></label>
-      </div>
-    </div>
-    <div class="rc-group t-label1m">
-      <p class="rc-label t-label2m">룰렛 회전 방식</p>
-      <div class="rc-choice" role="radiogroup" aria-label="룰렛 회전 방식">
-        <span class="rc-pill" aria-hidden="true"></span>
-        <label><input type="radio" name="spinMode" value="stop" checked aria-label="당첨 칸에 멈춘 뒤 이동"><span class="rc-title">당첨 칸에 멈춘 뒤 이동 <em class="rc-tag">제안</em></span></label>
-        <label><input type="radio" name="spinMode" value="1s" aria-label="1초 뒤 이동 (기획안)"><span>1초 뒤 이동</span><small>(기획안 · 회전 유지)</small></label>
       </div>
     </div>
     <div class="rc-group t-label1m">
@@ -799,11 +803,11 @@
   'use strict';
 
   var PRIZES = [
-    { id: 'free',    type: 'coupon', title: '1개월 무료 혜택 당첨!',          short: '1개월 무료 이용권 당첨', img: 'assets/coupon_free.png', alt: '잇올 스파르타·잇올 몰입관 1개월 무료 이용권',
+    { id: 'free',    type: 'coupon', title: '1개월 무료 혜택 당첨!',          short: '1개월 무료 이용권 당첨', img: 'assets/coupon_free_v2.png', alt: '잇올 스파르타·잇올 몰입관 1개월 무료 이용권',
       desc: '지정한 1지망 센터/캠프에서 사용 가능해요.\n혜택 적용 안내는 익일내로 유선 안내드려요.\n영업일 기준 7일 이내 등원 시 사용 가능합니다.' },
-    { id: 'p50',     type: 'coupon', title: '50% 할인권 당첨!',               short: '50% 할인권 당첨',       img: 'assets/coupon_50.png',  alt: '잇올 스파르타·잇올 몰입관 1개월 50% 할인권',
+    { id: 'p50',     type: 'coupon', title: '50% 할인권 당첨!',               short: '50% 할인권 당첨',       img: 'assets/coupon_50_v2.png',  alt: '잇올 스파르타·잇올 몰입관 1개월 50% 할인권',
       desc: '지정한 1지망 센터/캠프에서 사용 가능해요.\n혜택 적용 안내는 익일내로 유선 안내드려요.\n영업일 기준 7일 이내 등원 시 사용 가능합니다.' },
-    { id: 'p20',     type: 'coupon', title: '20% 할인권 당첨!',               short: '20% 할인권 당첨',       img: 'assets/coupon_20.png',  alt: '잇올 스파르타·잇올 몰입관 1개월 20% 할인권',
+    { id: 'p20',     type: 'coupon', title: '20% 할인권 당첨!',               short: '20% 할인권 당첨',       img: 'assets/coupon_20_v2.png',  alt: '잇올 스파르타·잇올 몰입관 1개월 20% 할인권',
       desc: '지정한 1지망 센터/캠프에서 사용 가능해요.\n혜택 적용 안내는 익일내로 유선 안내드려요.\n영업일 기준 7일 이내 등원 시 사용 가능합니다.' },
     { id: 'baemin',  type: 'gift', title: '배달의민족 3만 원권 당첨!',         short: '배달의민족 3만 원권 당첨', img: 'assets/gift_baemin.png',  alt: '배달의민족 3만 원 상품권' },
     { id: 'kyochon', type: 'gift', title: '교촌 허니콤보 + 콜라 1.25L 당첨!',  short: '교촌 허니콤보 + 콜라 당첨', img: 'assets/gift_kyochon.png', alt: '교촌 허니콤보와 콜라 1.25L' },
@@ -812,7 +816,7 @@
     { id: 'mega',    type: 'gift', title: '메가MGC 아메리카노 당첨!',          short: '메가MGC 아메리카노 당첨', img: 'assets/gift_mega.png',    alt: '메가MGC 아메리카노' },
     { id: 'none',    type: 'none', title: '아쉽게도 꽝이에요!',                short: '아쉽게도 꽝이었어요',    desc: '다음 이벤트에서 다시 만나요.' }
   ];
-  var GIFT_DESC = '축하합니다!\n기프티콘은 3/13(금) 일괄 발송돼요.\n조금만 기다려 주세요!';
+  var GIFT_DESC = '축하합니다!\n기프티콘은 1/22(금) 일괄 발송돼요.\n조금만 기다려 주세요!';
 
   var NOTICE = {
     blocked: { title: '입학상담 예약 후 참여할 수 있어요', body: '재수정규반 입학상담을 예약하면\n룰렛 1회를 바로 받을 수 있어요.\n예약할 때 입력한 번호인지도 확인해 주세요.', foot: '* 재원생은 이벤트에 참여할 수 없어요.', btn: '입학상담 예약하기', go: 'reserve' },
@@ -858,11 +862,11 @@
     if (prize.type === 'none') {
       var b = document.createElement('span'); b.className = 'blank'; b.textContent = '꽝'; b.setAttribute('aria-hidden', 'true'); box.appendChild(b);
     } else {
-      var img = new Image(); img.className = 'result__img'; img.src = prize.img; img.alt = prize.alt; img.width = 240; img.height = 140; box.appendChild(img);
+      var img = new Image(); img.className = 'result__img'; img.src = prize.img; img.alt = prize.alt; img.width = 230; img.height = 150; box.appendChild(img);
     }
     var desc = prize.type === 'gift' ? GIFT_DESC : prize.desc;
     if (already) {
-      desc = '룰렛은 1인 1회만 참여할 수 있어요.\n' + (prize.type === 'gift' ? '기프티콘은 3/13(금) 일괄 발송돼요.' : prize.type === 'none' ? '다음 이벤트에서 다시 만나요.' : '혜택 적용 안내는 익일 내로 유선 안내드려요.');
+      desc = '룰렛은 1인 1회만 참여할 수 있어요.\n' + (prize.type === 'gift' ? '기프티콘은 1/22(금) 일괄 발송돼요.' : prize.type === 'none' ? '다음 이벤트에서 다시 만나요.' : '혜택 적용 안내는 익일 내로 유선 안내드려요.');
     }
     $('#rsDesc').textContent = desc;
     show('result');
@@ -884,62 +888,12 @@
   }
 
   function afterPass(sc) {
+    if (sc === 'landing') return renderNotice('blocked');   /* 랜딩 진입: 입학상담 예약이 없어 참여 불가 → [입학상담 예약하기] */
     if (sc === 'ok') return show('roulette');
     if (sc === 'already') return renderResult(pickPrize(), true);
     renderNotice(sc);
   }
 
-  /* 룰렛 원판 준비: 실제 원(중심 312.5, 310.5 · 반지름 288.5)으로 자르고 안쪽 포인터 삼각형을 옆 칸 색으로 메움 */
-  var CX = 312.5, CY = 310.5, RAD = 288.5;
-  (function prepWheel() {
-    var src = new Image();
-    src.onload = function () {
-      try {
-        var c = document.createElement('canvas'); c.width = 640; c.height = 640;
-        var x = c.getContext('2d');
-        x.save(); x.beginPath(); x.arc(CX, CY, 270.5, 0, Math.PI * 2); x.clip(); x.drawImage(src, 0, 0); x.restore();   // 회전 판: 테두리 안쪽까지만
-        // 흰 테두리(반지름 약 271~289)를 고정 레이어로 분리 → 회전하는 판은 테두리 안쪽만
-        var rc = $('#ring').getContext('2d');
-        rc.save(); rc.beginPath(); rc.arc(CX, CY, RAD + 1.5, 0, Math.PI * 2); rc.arc(CX, CY, 268.5, 0, Math.PI * 2, true); rc.clip('evenodd'); rc.drawImage(src, 0, 0); rc.restore();
-        var img = x.getImageData(0, 0, 640, 640), d = img.data, o = new Uint8ClampedArray(d);
-        var a = 40 * Math.PI / 180, cs = Math.cos(a), sn = Math.sin(a);
-        var pc = $('#pin').getContext('2d'), pinData = pc.createImageData(640, 640);
-        // 1) 포인터 영역: 흰색 + 가장자리 안티앨리어싱(붉은빛 섞인 경계)까지 포함하도록 2px 넓힘
-        var X0 = 284, X1 = 342, Y0 = 36, Y1 = 78, W = X1 - X0 + 1, H = Y1 - Y0 + 1;
-        var core = new Uint8Array(W * H), mask = new Uint8Array(W * H), ii, jj;
-        for (jj = 0; jj < H; jj++) for (ii = 0; ii < W; ii++) {
-          var kk = ((jj + Y0) * 640 + ii + X0) * 4;
-          if (jj + Y0 >= 42 && jj + Y0 <= 72 && ii + X0 >= 290 && ii + X0 <= 336 && o[kk] > 170 && o[kk + 1] > 150 && o[kk + 2] > 150) core[jj * W + ii] = 1;
-        }
-        for (jj = 0; jj < H; jj++) for (ii = 0; ii < W; ii++) {
-          if (!core[jj * W + ii]) continue;
-          for (var my = -2; my <= 2; my++) for (var mx = -2; mx <= 2; mx++) {
-            var ny = jj + my, nx = ii + mx;
-            if (ny >= 0 && ny < H && nx >= 0 && nx < W) mask[ny * W + nx] = 1;
-          }
-        }
-        // 2) 룰렛판: 넓힌 영역을 40° 옆 칸 픽셀로 채움 / 포인터 레이어: 흰색을 밝기 비율 알파로 (붉은 테두리 없이)
-        for (jj = 0; jj < H; jj++) for (ii = 0; ii < W; ii++) {
-          if (!mask[jj * W + ii]) continue;
-          var i = ii + X0, j = jj + Y0, k = (j * 640 + i) * 4;
-          var dx = i - CX, dy = j - CY;
-          // 포인터는 두 칸의 경계 위 → 왼쪽 절반은 왼쪽 칸 안쪽(−11°), 오른쪽 절반은 오른쪽 칸 안쪽(+11°)에서 같은 반지름 픽셀을 가져옴
-          // (40° 옆 칸은 색이 달라 경계가 보였음) / 가운데 구분선은 40° 옆 구분선을 그대로 사용
-          var ca = cs, sa = sn;
-          if (Math.abs(dx) > 1.2) { var b = (dx > 0 ? 11 : -11) * Math.PI / 180; ca = Math.cos(b); sa = Math.sin(b); }
-          var si = Math.round(CX + dx * ca - dy * sa), sj = Math.round(CY + dx * sa + dy * ca);
-          var q = (sj * 640 + si) * 4;
-          var wv = Math.max(0, Math.min(1, (Math.min(o[k + 1], o[k + 2]) - 60) / 170));
-          pinData.data[k] = 255; pinData.data[k + 1] = 255; pinData.data[k + 2] = 255; pinData.data[k + 3] = Math.round(255 * wv * (o[k + 3] / 255));
-          d[k] = o[q]; d[k + 1] = o[q + 1]; d[k + 2] = o[q + 2]; d[k + 3] = o[q + 3];
-        }
-        x.putImageData(img, 0, 0);
-        pc.putImageData(pinData, 0, 0);
-        $('#wheel').src = c.toDataURL('image/png');
-      } catch (e) { /* 실패 시 원본 그대로 */ }
-    };
-    src.src = 'assets/roulette.png';
-  })();
 
   /* 룰렛 회전: 0.35초 가속 → 빠른 속도 유지, 칸(40°)마다 포인터 틱, 1초 뒤 결과로 (회전은 멈추지 않음) */
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -951,7 +905,7 @@
     var v0 = reduce ? 180 : 1260, idx = Math.max(0, WHEEL.indexOf(prizeId));
     var c = idx * 40 + 20 + (Math.random() * 24 - 12);           // 칸 안 임의 위치(가장자리 피함)
     var targetMod = ((360 - c) % 360 + 360) % 360;
-    var D = reduce ? 0.75 : 1.2;                                  // 감속 시간 고정 → 클릭부터 멈출 때까지 약 1.5초
+    var D = reduce ? 0.75 : 1.8;                                  // 감속 시간 고정 → 클릭부터 멈출 때까지 약 2.2초
     var minT = angle + 360;                                       // 최소 한 바퀴 더 돌고 착지
     var T = minT + (((targetMod - (minT % 360)) % 360) + 360) % 360;
     land = { A0: angle, T: T, D: D, t0: performance.now(), done: 0, cb: onDone };
@@ -1007,14 +961,15 @@
       cur.classList.add('is-leaving');
       setTimeout(function () { cur.classList.remove('is-leaving'); renderResult(prize, false); }, reduce ? 0 : 260);
     }
-    var mode = ($('input[name="spinMode"]:checked') || {}).value || 'stop';
-    if (mode === 'stop') setTimeout(function () { startLanding(prize.id, go); }, 300);    // 0.3초 가속 → 1.2초 감속해 당첨 칸에 멈춤(총 1.5초) → 이동
+    var mode = '1s';   /* 확정: 클릭 1초 뒤 결과 화면으로 이동, 그때까지 회전 유지 */
+    if (mode === 'stop') setTimeout(function () { startLanding(prize.id, go); }, 400);    // 0.4초 가속 → 1.8초 감속해 당첨 칸에 멈춤(총 약 2.2초) → 이동
     else setTimeout(go, 1000);                                                             // 기획안: 1초 뒤 이동 (회전 유지)
   });
 
   /* [룰렛 이벤트 참가하기] — 이벤트 기간이 끝났으면 PASS 인증 없이 바로 종료 안내 */
   $('#joinBtn').addEventListener('click', function () {
     if (scenario() === 'ended') return renderNotice('ended');
+    if (scenario() === 'landing') return show('roulette');   /* 랜딩 진입은 이미 PASS 인증 → 예약 완료 후 바로 룰렛 */
     show('pass');
   });
 
@@ -1038,20 +993,20 @@
 
   /* 상황별 화면 플로우 — 리모컨 상황과 연동 */
   var FLOWS = {
-    ok:      { steps: [['reserve','입학상담 예약','go'], ['done','신청 접수 완료','go','[룰렛 이벤트 참가하기]'], ['pass','PASS 본인인증','go','인증 완료 · 참여 가능'], ['roulette','룰렛','go','[룰렛 돌리기] · 약 1.5초 회전'], ['result','당첨 결과','jump']] },
+    ok:      { steps: [['reserve','입학상담 예약','go'], ['done','신청 접수 완료','go','[룰렛 이벤트 참가하기]'], ['pass','PASS 본인인증','go','인증 완료 · 참여 가능'], ['roulette','룰렛','go','[룰렛 돌리기] · 1초 뒤 이동'], ['result','당첨 결과','jump']] },
     already: { steps: [['reserve','입학상담 예약','go'], ['done','신청 접수 완료','go','[룰렛 이벤트 참가하기]'], ['pass','PASS 본인인증','go','인증 완료 · 참여 이력 있음'], ['already','이미 참여 안내','jump']] },
+    landing: { steps: [['pass','PASS 본인인증','go','인증 완료 · 입학상담 예약 없음'], ['blocked','참여 불가 안내','jump','[입학상담 예약하기]'], ['reserve','입학상담 예약','go','STEP 1~3 작성 · 제출'], ['done','신청 접수 완료','go','[룰렛 이벤트 참가하기] · 인증 완료 상태라 PASS 생략'], ['roulette','룰렛','go','[룰렛 돌리기] · 1초 뒤 이동'], ['result','당첨 결과','jump']], lead: '랜딩 페이지 [룰렛 이벤트 참여하기]', note: '랜딩 페이지에서 바로 들어오면 PASS 인증 후 입학상담 예약이 없어 참여 불가 안내가 떠요. [입학상담 예약하기]로 예약을 마치면 신청 접수 완료 화면에서 다시 인증 없이 룰렛으로 이어져요.' },
     blocked: { steps: [['reserve','입학상담 예약','go'], ['done','신청 접수 완료','go','[룰렛 이벤트 참가하기]'], ['pass','PASS 본인인증','go','인증 완료 · 예약 없음 또는 재원생'], ['blocked','참여 불가 안내','jump','[입학상담 예약하기]'], ['reserve','입학상담 예약','go']] },
-    ended:   { steps: [['reserve','입학상담 예약','go'], ['done','신청 접수 완료','go','[룰렛 이벤트 참가하기] · 기간 지남'], ['ended','이벤트 기간 종료 안내','jump']], note: 'PASS 본인인증 없이 바로 안내해요. 버튼은 [닫기]만 있어요.' },
-    error:   { steps: [['reserve','입학상담 예약','go'], ['done','신청 접수 완료','go','[룰렛 이벤트 참가하기]'], ['pass','PASS 본인인증','go','인증 완료 · 참여 가능'], ['roulette','룰렛','go','[룰렛 돌리기] · 처리 실패'], ['error','일시적 오류 안내','jump','[다시 시도]']], fork: [['성공','roulette','룰렛','go'], ['실패','error','일시적 오류 안내로 돌아감','jump', 5]] }
   };
   var curFlowKey = 'done';
   function renderFlow(sc) {
     var f = FLOWS[sc] || FLOWS.ok, box = $('#flowPath');
-    var NAMES = { ok: '참여 가능 경로', already: '이미 참여 경로', blocked: '참여 불가 경로', ended: '이벤트 기간 종료 경로', error: '일시적 오류 경로' };
+    var NAMES = { ok: '참여 가능 경로', already: '이미 참여 경로', blocked: '참여 불가 경로', landing: '랜딩 바로 진입 경로', ended: '이벤트 기간 종료 경로', error: '일시적 오류 경로' };
     $('#flowNow').textContent = NAMES[sc] || NAMES.ok;
     box.classList.add('is-swap');
     setTimeout(function () {
       box.innerHTML = '';
+      if (f.lead) { var ld = document.createElement('div'); ld.className = 'flow__down t-label2'; var lc = document.createElement('span'); lc.className = 'flow__chip'; lc.textContent = f.lead; ld.appendChild(lc); box.appendChild(ld); }
       f.steps.forEach(function (st, i) {
         var b = document.createElement('button');
         b.type = 'button'; b.className = 'flow__node' + (i === f.steps.length - 1 ? ' flow__node--end' : '');
@@ -1087,7 +1042,7 @@
   }
   $$('input[name="sc"]').forEach(function (r) { r.addEventListener('change', function () { renderFlow(r.value); movePills(); }); });
   /* 상황을 누르면(같은 항목 다시 눌러도) 항상 입학상담 예약(1단계) 화면에서 다시 시작 */
-  $$('input[name="sc"]').forEach(function (r) { r.addEventListener('click', function () { show('reserve'); }); });
+  $$('input[name="sc"]').forEach(function (r) { r.addEventListener('click', function () { show(r.value === 'landing' ? 'pass' : 'reserve'); }); });
   /* 리모컨 선택 배경(알약)을 선택한 항목 위치로 이동 */
   function movePills() {
     $$('.rc-choice').forEach(function (g) {
@@ -1102,7 +1057,7 @@
   /* 회전 방식·만 14세를 바꾸면 바로 확인할 수 있게 룰렛 화면으로 이동 */
   function goRoulette() { if (!$('.screen.is-active[data-screen="roulette"]')) show('roulette'); }
   /* 이미 선택된 항목을 다시 눌러도(값 변화 없음) 룰렛 화면으로 이동하도록 click으로 처리 */
-  $$('input[name="spinMode"]').forEach(function (r) { r.addEventListener('click', function () { movePills(); goRoulette(); }); });
+
   window.addEventListener('resize', movePills);
   movePills();
 
