@@ -217,9 +217,9 @@
     .kv__badge { margin-top: 20px; padding: 6px 16px; border-radius: 999px; background: #fff; color: var(--badge-text); }
     .kv__badge em { font-style: normal; color: var(--badge-point); }
     .snow { position: relative; z-index: 2; width: 390px; height: 43px; margin-top: -28px; object-fit: cover; object-position: top; }
-    .event__body { position: relative; z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 24px; padding: 20px 20px 40px; margin-top: -3px; } /* 상단 20: 눈 띠와 룰렛 사이 간격 */
+    .event__body { position: relative; z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 24px; padding: 40px 20px 40px; margin-top: -3px; } /* 상단 40: 눈 띠와 룰렛 사이 간격 (Figma 6121:2544 기준) */
     /* 룰렛: 원판만 실제 원 중심으로 회전, 포인터는 고정 */
-    .roulette { position: relative; width: 350px; height: 350px; margin-bottom: -20px; } /* 이미지 아래 투명 여백(약 22px)만큼 당겨 안내 박스와 보이는 간격 24 */
+    .roulette { position: relative; width: 350px; height: 350px; }
     .roulette__wheel { position: absolute; inset: 0; width: 100%; height: 100%; transform-origin: 48.83% 48.52%; will-change: transform; filter: drop-shadow(0 6px 14px rgba(0,0,0,.35)); }
     /* 포인터가 흔들려도 원판 원 밖으로 넘어가지 않게 — 회전하지 않는 바깥 틀에서 원으로 자름 */
     .roulette__pinclip { position: absolute; inset: 0; clip-path: circle(45.08% at 48.83% 48.52%); pointer-events: none; }
