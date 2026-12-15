@@ -766,8 +766,7 @@
       <p class="rc-label t-label2m">상황 (시나리오)</p>
       <div class="rc-choice" role="radiogroup" aria-label="상황">
         <span class="rc-pill" aria-hidden="true"></span>
-        <label><input type="radio" name="sc" value="landing" checked aria-label="랜딩에서 바로 진입"><span>랜딩에서 바로 진입</span><small>(PASS 인증부터)</small></label>
-        <label><input type="radio" name="sc" value="ok" aria-label="참여 가능"><span>참여 가능</span><small>→ 룰렛</small></label>
+        <label><input type="radio" name="sc" value="ok" checked aria-label="참여 가능"><span>참여 가능</span><small>→ 룰렛</small></label>
         <label><input type="radio" name="sc" value="already" aria-label="이미 참여"><span>이미 참여</span><small>(이력 있음)</small></label>
         <label><input type="radio" name="sc" value="blocked" aria-label="참여 불가"><span>참여 불가</span><small>(예약 없음 · 재원생)</small></label>
       </div>
@@ -993,10 +992,10 @@
 
   /* 상황별 화면 플로우 — 리모컨 상황과 연동 */
   var FLOWS = {
-    ok:      { steps: [['reserve','입학상담 예약','go'], ['done','신청 접수 완료','go','[룰렛 이벤트 참가하기]'], ['pass','PASS 본인인증','go','인증 완료 · 참여 가능'], ['roulette','룰렛','go','[룰렛 돌리기] · 1초 뒤 이동'], ['result','당첨 결과','jump']] },
-    already: { steps: [['reserve','입학상담 예약','go'], ['done','신청 접수 완료','go','[룰렛 이벤트 참가하기]'], ['pass','PASS 본인인증','go','인증 완료 · 참여 이력 있음'], ['already','이미 참여 안내','jump']] },
+    ok:      { steps: [['done','신청 접수 완료 및 랜딩페이지로 진입','go','[룰렛 이벤트 참가하기]'], ['pass','PASS 본인인증','go','인증 완료 · 참여 가능'], ['roulette','룰렛','go','[룰렛 돌리기] · 1초 뒤 이동'], ['result','당첨 결과','jump']] },
+    already: { steps: [['done','신청 접수 완료 및 랜딩페이지로 진입','go','[룰렛 이벤트 참가하기]'], ['pass','PASS 본인인증','go','인증 완료 · 참여 이력 있음'], ['already','이미 참여 안내','jump']] },
     landing: { steps: [['pass','PASS 본인인증','go','인증 완료 · 입학상담 예약 없음'], ['blocked','참여 불가 안내','jump','[입학상담 예약하기]'], ['reserve','입학상담 예약','go','STEP 1~3 작성 · 제출'], ['done','신청 접수 완료','go','[룰렛 이벤트 참가하기] · 인증 완료 상태라 PASS 생략'], ['roulette','룰렛','go','[룰렛 돌리기] · 1초 뒤 이동'], ['result','당첨 결과','jump']], lead: '랜딩 페이지 [룰렛 이벤트 참여하기]' },
-    blocked: { steps: [['reserve','입학상담 예약','go'], ['done','신청 접수 완료','go','[룰렛 이벤트 참가하기]'], ['pass','PASS 본인인증','go','인증 완료 · 예약 없음 또는 재원생'], ['blocked','참여 불가 안내','jump','[입학상담 예약하기]'], ['reserve','입학상담 예약','go']] },
+    blocked: { steps: [['done','신청 접수 완료 및 랜딩페이지로 진입','go','[룰렛 이벤트 참가하기]'], ['pass','PASS 본인인증','go','인증 완료 · 예약 없음 또는 재원생'], ['blocked','참여 불가 안내','jump','[입학상담 예약하기]'], ['reserve','입학상담 예약','go']] },
   };
   var curFlowKey = 'done';
   function renderFlow(sc) {
@@ -1042,7 +1041,7 @@
   }
   $$('input[name="sc"]').forEach(function (r) { r.addEventListener('change', function () { renderFlow(r.value); movePills(); }); });
   /* 상황을 누르면(같은 항목 다시 눌러도) 항상 입학상담 예약(1단계) 화면에서 다시 시작 */
-  $$('input[name="sc"]').forEach(function (r) { r.addEventListener('click', function () { show(r.value === 'landing' ? 'pass' : 'reserve'); }); });
+  $$('input[name="sc"]').forEach(function (r) { r.addEventListener('click', function () { show(r.value === 'landing' ? 'pass' : 'done');   /* 시작: 랜딩(→PASS) 또는 신청 접수 완료 */ }); });
   /* 리모컨 선택 배경(알약)을 선택한 항목 위치로 이동 */
   function movePills() {
     $$('.rc-choice').forEach(function (g) {
@@ -1123,7 +1122,7 @@
   sel.innerHTML = '<option value="random">랜덤</option>' + PRIZES.map(function (p) { return '<option value="' + p.id + '">' + p.short.replace(' 당첨', '') + '</option>'; }).join('');
   $('#under14').addEventListener('change', function () { $('#guardianRow').hidden = !this.checked; goRoulette(); });
 
-  show('pass');   /* 처음 열면 '랜딩에서 바로 진입'(기본 선택) → PASS 인증부터 */
+  show('done');   /* 처음 화면: 신청 접수 완료 */
 })();
 </script>
 </body>
