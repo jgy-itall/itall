@@ -430,12 +430,12 @@
     .flow__down::after { content: ""; position: absolute; left: 16px; bottom: 0; width: 12px; height: 8px;
       background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1.5 1.5L6 6l4.5-4.5' fill='none' stroke='%230d0f14' stroke-opacity='.4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 12px 8px no-repeat; }
     .flow__down:empty { min-height: 28px; }
-    .flow__down--split::before { bottom: -6px; }   /* 갈래 앞은 화살촉 없이 가지 선으로 바로 이어짐 */
+    .flow__down--split::before { bottom: -12px; background: rgba(13,15,20,.28); }   /* 갈래 앞은 화살촉 없이 가지 선으로 바로 이어짐 */
     .flow__down--split::after { display: none; }
     .flow__chip { display: inline-flex; padding: 2px 8px; border-radius: 6px; background: rgba(13,15,20,.05); }
     /* 두 갈래 — 세로 가지 선에서 각 칸으로 꺾여 들어감 */
-    .flow__fork { position: relative; display: flex; flex-direction: column; gap: 12px; margin-left: 21px; padding: 4px 0 0 27px; }
-    .flow__fork::before { content: ""; position: absolute; left: 0; top: -6px; bottom: 22px; width: 2px; border-radius: 1px; background: rgba(13,15,20,.28); }
+    .flow__fork { position: relative; display: flex; flex-direction: column; gap: 12px; padding: 4px 0 0 48px; }
+    .flow__fork::before { content: ""; position: absolute; left: 21px; top: -12px; bottom: 22px; width: 2px; background: rgba(13,15,20,.28); }
     .flow__branch { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
     .flow__branch::before { content: ""; position: absolute; left: -27px; bottom: 21px; width: 19px; height: 2px; border-radius: 1px; background: rgba(13,15,20,.28); }
     .flow__branch::after { content: ""; position: absolute; left: -10px; bottom: 16px; width: 8px; height: 12px;
@@ -761,8 +761,8 @@
       </div>
     </div>
     <div class="rc-group t-label1m">
-      <p class="rc-label t-label2m">회전 방식</p>
-      <div class="rc-choice" role="radiogroup" aria-label="회전 방식">
+      <p class="rc-label t-label2m">룰렛 회전 방식</p>
+      <div class="rc-choice" role="radiogroup" aria-label="룰렛 회전 방식">
         <span class="rc-pill" aria-hidden="true"></span>
         <label><input type="radio" name="spinMode" value="stop" checked aria-label="당첨 칸에 멈춘 뒤 이동"><span class="rc-title">당첨 칸에 멈춘 뒤 이동 <em class="rc-tag">제안</em></span></label>
         <label><input type="radio" name="spinMode" value="1s" aria-label="1초 뒤 이동 (기획안)"><span>1초 뒤 이동</span><small>(기획안 · 회전 유지)</small></label>
@@ -1086,6 +1086,8 @@
     }, reduce ? 0 : 160);
   }
   $$('input[name="sc"]').forEach(function (r) { r.addEventListener('change', function () { renderFlow(r.value); movePills(); }); });
+  /* 상황을 누르면(같은 항목 다시 눌러도) 항상 입학상담 예약(1단계) 화면에서 다시 시작 */
+  $$('input[name="sc"]').forEach(function (r) { r.addEventListener('click', function () { show('reserve'); }); });
   /* 리모컨 선택 배경(알약)을 선택한 항목 위치로 이동 */
   function movePills() {
     $$('.rc-choice').forEach(function (g) {
