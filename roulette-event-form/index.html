@@ -211,20 +211,25 @@
 
     /* ===== 이벤트 (보라 → 벽돌) 영역 ===== */
     .event { position: relative; flex: 1; background: var(--brick) url("assets/brick.png") center top / 100% auto repeat-y; }
-    .kv { position: relative; height: 510px; overflow: hidden; background: #0b0a12 url("assets/kv_bg.png") center top / 390px 510px no-repeat; }
+    .kv { position: relative; height: 343px; overflow: hidden; background: #0b0a12 url("assets/kv_sky.png") center top / 390px 343px no-repeat; } /* 복주머니 제외 · Figma 6121:2544 */
     .kv__text { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; padding-top: 40px; text-align: center; color: #fff; }
-    .kv__title { width: 300px; height: 139px; margin-top: 8px; object-fit: contain; transform: translateX(4px); } /* 그림 오른쪽 투명 여백 보정 → 좌우 간격 동일 */
+    .kv__title { width: 309.5px; height: 138.6px; margin-top: 8px; object-fit: fill; transform: translateX(-3.6px); } /* Figma 6168:521과 동일: 309.5×138.6 채움, 그림 3.6px 왼쪽 이동 */
     .kv__badge { margin-top: 20px; padding: 6px 16px; border-radius: 999px; background: #fff; color: var(--badge-text); }
     .kv__badge em { font-style: normal; color: var(--badge-point); }
-    .snow { position: relative; z-index: 2; width: 390px; height: 43px; margin-top: -28px; object-fit: cover; object-position: top; }
-    .event__body { position: relative; z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 24px; padding: 40px 20px 40px; margin-top: -3px; } /* 상단 40: 눈 띠와 룰렛 사이 간격 (Figma 6121:2544 기준) */
+    .snow { position: relative; z-index: 2; display: block; width: 390px; height: 43px; margin-top: -23px; } /* Figma 6197:507 그대로 내보낸 이미지 */
+    .event__body { position: relative; z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 24px; padding: 24px 20px 40px; margin-top: -3px; } /* 눈 띠 아래 → 룰렛 21 (Figma 6121:2544 기준) */
     /* 룰렛: 원판만 실제 원 중심으로 회전, 포인터는 고정 */
     .roulette { position: relative; width: 350px; height: 350px; }
-    .roulette__wheel { position: absolute; inset: 0; width: 100%; height: 100%; transform-origin: 48.83% 48.52%; will-change: transform; filter: drop-shadow(0 6px 14px rgba(0,0,0,.35)); }
+    .roulette__wheel { position: absolute; inset: 0; width: 100%; height: 100%; transform-origin: 48.83% 48.52%; will-change: transform; backface-visibility: hidden; } /* 회전은 GPU 레이어에서만 처리 */
     /* 포인터가 흔들려도 원판 원 밖으로 넘어가지 않게 — 회전하지 않는 바깥 틀에서 원으로 자름 */
     .roulette__pinclip { position: absolute; inset: 0; clip-path: circle(45.08% at 48.83% 48.52%); pointer-events: none; }
     .roulette__pin { position: absolute; top: -2px; left: 0; width: 100%; height: 100%; transform-origin: 48.83% 7.2%; filter: drop-shadow(0 1px 1.5px rgba(0,0,0,.3)); pointer-events: none; } /* 시안 포인터 그대로, 고정 */
-    .roulette__glow { position: absolute; inset: 6%; border-radius: 50%; box-shadow: 0 0 0 0 rgba(255, 214, 120, 0); transition: box-shadow .35s ease; pointer-events: none; }
+    /* 원판 이미지(640)는 둘레에 투명 여백이 있음(원 x24~601, y22~599) → 원판 지름이 350 틀에 꽉 차도록 키워 Figma와 같게 */
+    .roulette__stage { position: absolute; width: calc(350px * 640 / 578); height: calc(350px * 640 / 578); left: calc(-350px * 24 / 578); top: calc(-350px * 22 / 578); }
+    /* 그림자: 회전과 분리된 고정 원 (필터를 회전 레이어에 걸면 매 프레임 다시 그려 흔들림·끊김 발생) — Figma 9·12·40·55% */
+    .roulette__shadow { position: absolute; left: 3.75%; top: 3.44%; width: 90.31%; height: 90.31%; border-radius: 50%; box-shadow: 9px 12px 40px rgba(0,0,0,.55); pointer-events: none; }
+    .roulette__ring { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; } /* 흰 테두리는 고정 — 안쪽 칸만 회전해 외곽이 흔들려 보이지 않게 */
+    .roulette__glow { position: absolute; left: 3.75%; top: 3.44%; width: 90.31%; height: 90.31%; /* 원판 원과 정확히 같은 위치 */ border-radius: 50%; box-shadow: 0 0 0 0 rgba(255, 214, 120, 0); transition: box-shadow .35s ease; pointer-events: none; }
     .roulette.is-spinning .roulette__glow { box-shadow: 0 0 28px 6px rgba(255, 214, 120, .45); }
     .roulette.is-landed .roulette__glow { animation: landed .4s ease 1; }
     @keyframes landed { 50% { box-shadow: 0 0 40px 14px rgba(255, 220, 140, .75); } }
@@ -419,12 +424,16 @@
               <p class="kv__badge t-label1sb">잇올, 2027학년도 <em>수능 만점자</em> 총 4명 중 <em>2명 배출!</em></p>
             </div>
           </div>
-          <img class="snow" src="assets/snow.png" width="390" height="54" alt="" aria-hidden="true">
+          <img class="snow" src="assets/snow_v2.png" width="390" height="43" alt="" aria-hidden="true">
           <div class="event__body">
             <div class="roulette" id="roulette" role="img" aria-label="룰렛 — 1개월 무료 이용권, 50% 할인권, 20% 할인권, 배민 3만 원, 교촌 허니콤보, 던킨 도너츠, 배스킨라빈스 파인트, 메가MGC 아메리카노, 꽝">
-              <span class="roulette__glow" aria-hidden="true"></span>
-              <img class="roulette__wheel" id="wheel" src="assets/roulette.png" width="640" height="640" alt="">
-              <span class="roulette__pinclip" aria-hidden="true"><canvas class="roulette__pin" id="pin" width="640" height="640"></canvas></span>
+              <span class="roulette__stage">
+                <span class="roulette__shadow" aria-hidden="true"></span>
+                <span class="roulette__glow" aria-hidden="true"></span>
+                <img class="roulette__wheel" id="wheel" src="assets/roulette.png" width="640" height="640" alt="">
+                <canvas class="roulette__ring" id="ring" width="640" height="640" aria-hidden="true"></canvas>
+                <span class="roulette__pinclip" aria-hidden="true"><canvas class="roulette__pin" id="pin" width="640" height="640"></canvas></span>
+              </span>
             </div>
             <div class="glass">
               <h2 class="t-headline">수능 만점자 4명 중 2명 배출 기념!</h2>
@@ -747,7 +756,10 @@
       try {
         var c = document.createElement('canvas'); c.width = 640; c.height = 640;
         var x = c.getContext('2d');
-        x.save(); x.beginPath(); x.arc(CX, CY, RAD, 0, Math.PI * 2); x.clip(); x.drawImage(src, 0, 0); x.restore();
+        x.save(); x.beginPath(); x.arc(CX, CY, 270.5, 0, Math.PI * 2); x.clip(); x.drawImage(src, 0, 0); x.restore();   // 회전 판: 테두리 안쪽까지만
+        // 흰 테두리(반지름 약 271~289)를 고정 레이어로 분리 → 회전하는 판은 테두리 안쪽만
+        var rc = $('#ring').getContext('2d');
+        rc.save(); rc.beginPath(); rc.arc(CX, CY, RAD + 1.5, 0, Math.PI * 2); rc.arc(CX, CY, 268.5, 0, Math.PI * 2, true); rc.clip('evenodd'); rc.drawImage(src, 0, 0); rc.restore();
         var img = x.getImageData(0, 0, 640, 640), d = img.data, o = new Uint8ClampedArray(d);
         var a = 40 * Math.PI / 180, cs = Math.cos(a), sn = Math.sin(a);
         var pc = $('#pin').getContext('2d'), pinData = pc.createImageData(640, 640);
@@ -803,11 +815,11 @@
     var T = minT + (((targetMod - (minT % 360)) % 360) + 360) % 360;
     land = { A0: angle, T: T, D: D, t0: performance.now(), done: 0, cb: onDone };
   }
-  function spinLoop(start) {
+  function spinLoop(start, maxSpeed) {
     var last = start; stopAt = 0; land = null; lastSeg = Math.floor(angle / 40); pinAng = 0; pinVel = 0;
     function frame(now) {
       var t = (now - start) / 1000, dt = Math.min(0.05, (now - last) / 1000); last = now;
-      var vmax = reduce ? 180 : 1260;                         // 초당 도
+      var vmax = reduce ? 180 : (maxSpeed || 1260);           // 초당 도
       var v = vmax * Math.min(1, Math.pow(t / 0.35, 2));       // 가속(ease-in)
       if (land) {                                              // 당첨 칸으로 감속 착지
         var u = Math.min(1, (now - land.t0) / (land.D * 1000));
