@@ -1,0 +1,881 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>만점기운! 돌려볼렛? · 룰렛 이벤트 신청폼 미리보기</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <style>
+    /* ===== 토큰 — Figma 변수명 ===== */
+    :root {
+      --text-strong: #0d0f14;      /* semantic/text/strong */
+      --text-normal: #262628;      /* semantic/text/normal */
+      --text-neutral: #7a7a7c;     /* semantic/text/neutral */
+      --text-alt: #97989a;         /* semantic/text/alternative */
+      --text-assist: #bebfc1;      /* semantic/text/assistive · line/strong */
+      --line-normal: #e1e3e5;      /* semantic/line/normal */
+      --line-alt: #ebedef;         /* semantic/line/alternative */
+      --fill-normal: #f1f2f4;      /* semantic/fill/normal */
+      --fill-alt: #f6f7f8;         /* semantic/fill/alternative */
+      --bg: #ffffff;               /* semantic/background/normal */
+      --sparta: #d0121b;           /* 스파르타 강조색 (토큰 없음) */
+      --brick: #532222;            /* 벽돌 배경 바탕 */
+      --badge-text: #3d384b;
+      --badge-point: #b80003;
+      --stage: #2b2d33;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; }
+    body {
+      background: var(--stage);
+      color: var(--text-normal);
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      word-break: keep-all;
+    }
+    h1, h2, h3, p, ul, ol, figure { margin: 0; }
+    ul, ol { padding: 0; list-style: none; }
+    img, svg { display: block; max-width: 100%; }
+    button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+    :focus-visible { outline: 2px solid #4c8dff; outline-offset: 2px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+    /* ===== 텍스트 스타일 — Figma 공용 스타일 ===== */
+    .t-title3   { font-size: 24px; font-weight: 600; line-height: 1.45;  letter-spacing: -0.023em; }  /* Title3/SemiBold */
+    .t-heading2 { font-size: 20px; font-weight: 600; line-height: 1.4;   letter-spacing: -0.012em; }  /* Heading2/SemiBold */
+    .t-heading1 { font-size: 22px; font-weight: 600; line-height: 1.45;  letter-spacing: -0.0194em; } /* Heading1/SemiBold */
+    .t-headline { font-size: 18px; font-weight: 600; line-height: 1.445; letter-spacing: -0.0002em; } /* Headline1/SemiBold */
+    .t-body1    { font-size: 16px; font-weight: 600; line-height: 1.5;   letter-spacing: 0.0057em; }  /* Body1/Normal_SemiBold */
+    .t-body1m   { font-size: 16px; font-weight: 500; line-height: 1.5;   letter-spacing: 0.0057em; }  /* Body1/Normal_Medium */
+    .t-body1r   { font-size: 16px; font-weight: 400; line-height: 1.625; letter-spacing: 0.0057em; }  /* Body1/Reading_Regular */
+    .t-body2    { font-size: 15px; font-weight: 600; line-height: 1.625; letter-spacing: 0.0096em; }  /* Body2/Normal_SemiBold */
+    .t-body2m   { font-size: 15px; font-weight: 500; line-height: 1.625; letter-spacing: 0.0096em; }  /* Body2/Normal_Medium */
+    .t-label1   { font-size: 14px; font-weight: 400; line-height: 1.429; letter-spacing: 0.0145em; }  /* Label1/Normal_Regular */
+    .t-label1m  { font-size: 14px; font-weight: 500; line-height: 1.429; letter-spacing: 0.0145em; }  /* Label1/Normal_Medium */
+    .t-label1sb { font-size: 14px; font-weight: 600; line-height: 1.429; letter-spacing: 0.0145em; }  /* Label1/Normal_SemiBold */
+    .t-label2   { font-size: 13px; font-weight: 400; line-height: 1.385; letter-spacing: 0.0194em; }  /* Label2/Regular */
+    .t-label2m  { font-size: 13px; font-weight: 500; line-height: 1.385; letter-spacing: 0.0194em; }  /* Label2/Medium */
+    .t-label2sb { font-size: 13px; font-weight: 600; line-height: 1.385; letter-spacing: 0.0194em; }  /* Label2/SemiBold */
+
+    /* ===== 무대 (미리보기) ===== */
+    .stage {
+      min-height: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 32px;
+      padding: 32px 16px;
+    }
+    .phone {
+      position: relative;
+      width: 390px;
+      height: 844px;
+      flex: none;
+      overflow: hidden;
+      border-radius: 40px;
+      background: var(--bg);
+      box-shadow: 0 0 0 10px #111216, 0 24px 60px rgba(0, 0, 0, .45);
+    }
+    .phone__scroll {
+      position: absolute;
+      inset: 94px 0 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scrollbar-width: none;
+    }
+    .phone__scroll::-webkit-scrollbar { display: none; }
+
+    /* 브라우저 헤더 목업 */
+    .chrome {
+      position: absolute;
+      inset: 0 0 auto;
+      z-index: 20;
+      height: 94px;
+      background: #fff;
+      border-bottom: 1px solid #babdc4;
+    }
+    .chrome__status {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 44px;
+      padding: 0 24px 0 28px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #222;
+    }
+    .chrome__status svg { width: 66px; }
+    .chrome__url {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      height: 36px;
+      margin: 4px 10px 0;
+      border-radius: 18px;
+      background: #e8eaed;
+      font-size: 15px;
+      color: #000;
+    }
+
+    /* ===== 화면 전환 ===== */
+    .screen { display: none; min-height: 100%; }
+    .screen.is-active { display: flex; flex-direction: column; animation: fade .24s ease; }
+    @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+    /* ===== 공통: 제목 줄 · 카드 · 버튼 ===== */
+    .form { background: var(--fill-normal); }
+    .titlebar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 32px 20px 0;
+      color: var(--text-strong);
+    }
+    .titlebar__back { width: 32px; height: 32px; display: grid; place-items: center; }
+    .titlebar--dark { background: var(--fill-normal); padding-bottom: 32px; }
+
+    .wrap { display: flex; flex: 1; flex-direction: column; gap: 32px; padding: 32px 20px; }
+    .card {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      padding: 32px 20px;
+      border-radius: 16px;
+      background: var(--bg);
+    }
+    .card__title { display: flex; flex-direction: column; gap: 12px; }
+    .card__title h2 { color: var(--text-strong); }
+    .note-alt { color: var(--text-alt); }
+    .spacer { flex: 1; }
+
+    .btns { display: flex; flex-direction: column; gap: 12px; }
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 48px;
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 1.5;
+      transition: opacity .2s ease, background-color .2s ease;
+    }
+    .btn--primary { background: var(--text-strong); color: #fff; }
+    .btn--outline { background: #fff; border: 1px solid var(--line-normal); color: var(--text-neutral); }
+    .btn--on-dark.btn--primary { background: #fff; color: var(--text-strong); }
+    .btn--on-dark.btn--outline { background: transparent; border-color: #fff; color: #fff; }
+    .btn:disabled { opacity: .4; cursor: default; }
+    .btn--md { width: 260px; height: 40px; padding: 8px 16px; margin: 0 auto; }
+
+    /* ===== 사이트 GNB (dev) ===== */
+    .brand-band { display: grid; grid-template-columns: repeat(3, 1fr); padding: 12px 0; background: var(--text-strong); color: #fff; text-align: center; }
+    .brand-band__item { display: flex; flex-direction: column; justify-content: center; }
+    .brand-band__prog { font-size: 14px; font-weight: 800; line-height: 1.4; }
+    .gnb { display: flex; align-items: center; justify-content: space-between; padding: 12px 20px; background: #fff; }
+    .gnb__logo { display: flex; align-items: center; gap: 8px; color: var(--text-strong); }
+    .gnb__util { display: flex; align-items: center; gap: 16px; }
+    .gnb__promo { padding: 4px 12px; border: 1px solid var(--text-strong); border-radius: 4px; color: var(--text-strong); }
+
+    /* ===== 신청 접수 완료 (dev) ===== */
+    .site { background: #fff; }
+    .site__content { display: flex; flex-direction: column; gap: 32px; padding: 24px 20px 80px; }
+    .site__head { display: flex; flex-direction: column; gap: 8px; }
+    .site__head h1 { color: var(--text-strong); }
+    .done { display: flex; flex-direction: column; gap: 32px; }
+    .done__title { display: flex; flex-direction: column; gap: 8px; }
+    .info { display: flex; flex-direction: column; gap: 20px; }
+    .info__box { display: flex; flex-direction: column; gap: 16px; padding: 24px; border: 1px solid var(--fill-normal); border-radius: 24px; background: var(--fill-alt); }
+    .info__row { display: flex; flex-direction: column; gap: 8px; }
+    .info__vals { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+    .info__vals span + span::before { content: ""; display: inline-block; width: 1px; height: 14px; margin-right: 8px; background: var(--line-normal); vertical-align: -2px; }
+    .info__inline { display: flex; align-items: center; gap: 12px; }
+    .bullets { display: flex; flex-direction: column; gap: 20px; }
+    .bullets__group { display: flex; flex-direction: column; gap: 8px; }
+    .bullet { display: flex; gap: 8px; }
+    .bullet::before { content: ""; flex: none; width: 4px; height: 4px; margin-top: 12px; border-radius: 50%; background: currentColor; }
+    .bullet--point { color: var(--sparta); }
+    .cs { display: flex; flex-direction: column; gap: 8px; }
+    .cs__tel { display: flex; gap: 8px; }
+
+    /* ===== PASS ===== */
+    .pass { align-items: center; gap: 16px; padding: 40px 0; background: var(--fill-normal); }
+    .pass__img { width: 340px; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,.12); }
+    .pass__hint { color: var(--text-neutral); text-align: center; }
+
+    /* ===== 이벤트 (보라 → 벽돌) 영역 ===== */
+    .event { position: relative; flex: 1; background: var(--brick) url("assets/brick.png") center top / 100% auto repeat-y; }
+    .kv { position: relative; height: 510px; overflow: hidden; background: #0b0a12 url("assets/kv_bg.png") center top / 390px 510px no-repeat; }
+    .kv__text { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; padding-top: 40px; text-align: center; color: #fff; }
+    .kv__title { width: 300px; height: 139px; margin-top: 8px; object-fit: contain; transform: translateX(4px); } /* 그림 오른쪽 투명 여백 보정 → 좌우 간격 동일 */
+    .kv__badge { margin-top: 20px; padding: 6px 16px; border-radius: 999px; background: #fff; color: var(--badge-text); }
+    .kv__badge em { font-style: normal; color: var(--badge-point); }
+    .snow { position: relative; z-index: 2; width: 390px; height: 43px; margin-top: -28px; object-fit: cover; object-position: top; }
+    .event__body { position: relative; z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 24px; padding: 0 20px 40px; margin-top: -3px; }
+    /* 룰렛: 원판만 실제 원 중심으로 회전, 포인터는 고정 */
+    .roulette { position: relative; width: 310px; height: 310px; }
+    .roulette__wheel { position: absolute; inset: 0; width: 100%; height: 100%; transform-origin: 48.83% 48.52%; will-change: transform; filter: drop-shadow(0 6px 14px rgba(0,0,0,.35)); }
+    .roulette__pin { position: absolute; left: calc(48.83% - 13px); top: 4px; width: 26px; height: 30px; transform-origin: 50% 20%; filter: drop-shadow(0 2px 2px rgba(0,0,0,.35)); pointer-events: none; }
+    .roulette__glow { position: absolute; inset: 6%; border-radius: 50%; box-shadow: 0 0 0 0 rgba(255, 214, 120, 0); transition: box-shadow .35s ease; pointer-events: none; }
+    .roulette.is-spinning .roulette__glow { box-shadow: 0 0 28px 6px rgba(255, 214, 120, .45); }
+    .btn:not(:disabled):active { transform: scale(.97); }
+    .btn { transition: opacity .2s ease, background-color .2s ease, transform .12s ease; }
+
+    /* 화면 전환 · 결과 등장 */
+    .screen.is-leaving { display: flex; flex-direction: column; animation: leave .28s ease forwards; }
+    @keyframes leave { to { opacity: 0; transform: scale(.98); } }
+    .screen.is-active .result__card { animation: pop .5s cubic-bezier(.2,.9,.3,1.25) both; }
+    .screen.is-active .result__card > div > * { animation: bounce .6s .18s cubic-bezier(.2,.9,.3,1.4) both; }
+    .screen.is-active .result__desc { animation: rise .4s .22s ease both; }
+    .screen.is-active .result .btn { animation: rise .4s .32s ease both; }
+    @keyframes pop { from { opacity: 0; transform: translateY(16px) scale(.9); } to { opacity: 1; transform: none; } }
+    @keyframes bounce { from { opacity: 0; transform: scale(.6) rotate(-6deg); } to { opacity: 1; transform: none; } }
+    @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+    .glass { display: flex; flex-direction: column; gap: 8px; align-self: stretch; padding: 20px 16px; border-radius: 16px; background: rgba(0,0,0,.5); color: #fff; text-align: center; }
+    .agree { display: flex; flex-direction: column; gap: 12px; align-self: stretch; color: #fff; }
+    .agree__row { display: flex; align-items: flex-start; gap: 8px; }
+    .agree__row label { display: flex; flex: 1; align-items: flex-start; gap: 8px; cursor: pointer; }
+    .agree__row input { position: absolute; opacity: 0; pointer-events: none; }
+    .agree__check { flex: none; width: 24px; height: 24px; }
+    .agree__check circle { fill: none; stroke: rgba(255,255,255,.6); stroke-width: 1.5; }
+    .agree__check path { stroke: rgba(255,255,255,.6); }
+    .agree__row input:checked + .agree__check circle { fill: #fff; stroke: #fff; }
+    .agree__row input:checked + .agree__check path { stroke: #26163d; }
+    .agree__row input:focus-visible + .agree__check { outline: 2px solid #4c8dff; outline-offset: 2px; border-radius: 50%; }
+    .agree__view { text-decoration: underline; text-underline-offset: 2px; color: #fff; }
+    .event__body .btns { align-self: stretch; }
+
+    /* 결과 */
+    .result { display: flex; flex: 1; flex-direction: column; gap: 24px; padding: 40px 20px 32px; }
+    .result__card { display: flex; flex-direction: column; align-items: center; gap: 20px; padding: 24px; border-radius: 16px; background: #fff; text-align: center; color: var(--text-strong); white-space: pre-line; }
+    .result__img { width: 240px; height: 140px; object-fit: contain; }
+    .blank { display: grid; place-items: center; width: 127px; height: 127px; border-radius: 50%; background: linear-gradient(#d9d9d9, #fff); color: #58585a; font-size: 36px; font-weight: 800; }
+    .result__desc { padding: 20px 16px; border-radius: 16px; background: rgba(0,0,0,.5); color: #fff; text-align: center; white-space: pre-line; }
+
+    /* 참여 불가·공통 */
+    .foot { color: var(--text-alt); }
+
+    /* 예약 STEP 1 */
+    .stepper { position: relative; height: 60px; }
+    .stepper__line { position: absolute; top: 13px; left: 14px; right: 14px; height: 2px; background: var(--line-normal); }
+    .stepper__dot { position: absolute; top: 7px; width: 14px; height: 14px; border-radius: 50%; background: var(--line-normal); }
+    .stepper__dot--on { left: 7px; background: var(--sparta); box-shadow: 0 0 0 7px rgba(238,138,144,.4); }
+    .stepper__lb { position: absolute; top: 36px; }
+    .fieldset { display: flex; flex-direction: column; gap: 24px; border: 0; margin: 0; padding: 0; }
+    .fieldset legend { padding: 0; margin-bottom: 24px; color: var(--text-normal); }
+    .field { display: flex; flex-direction: column; gap: 8px; }
+    .field__label { display: flex; align-items: center; gap: 4px; color: var(--text-strong); }
+    .field__req { color: var(--sparta); }
+    .field__aside { display: flex; align-items: center; gap: 4px; margin-left: auto; color: var(--text-normal); }
+    .pill-input { display: flex; align-items: center; gap: 8px; width: 100%; height: 40px; padding: 0 16px; border: 1px solid var(--line-alt); border-radius: 42px; background: var(--fill-alt); }
+    .pill-input input, .pill-input select { flex: 1; min-width: 0; border: 0; background: none; font: inherit; color: var(--text-normal); outline: none; appearance: none; }
+    .pill-input input::placeholder { color: var(--text-alt); }
+    .pill-input:focus-within { border-color: var(--text-strong); }
+    .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .seg label { display: grid; place-items: center; height: 40px; border: 1px solid var(--line-alt); border-radius: 48px; background: var(--fill-alt); color: var(--text-alt); cursor: pointer; transition: background-color .2s ease, color .2s ease, border-color .2s ease; }
+    .seg input { position: absolute; opacity: 0; }
+    .seg input:checked + label { border-color: var(--text-strong); background: #fff; color: var(--text-strong); }
+    .terms { display: flex; flex-direction: column; gap: 16px; }
+    .terms__all { display: flex; align-items: center; gap: 8px; }
+    .terms hr { width: 100%; height: 1px; margin: 0; border: 0; background: var(--line-alt); }
+    .terms__list { display: flex; flex-direction: column; gap: 16px; }
+    .terms__item { display: flex; align-items: center; gap: 8px; color: var(--text-strong); }
+    .terms__item span { flex: 1; }
+    .terms__sms { display: flex; align-items: center; gap: 4px; padding-left: 28px; }
+    .ck { flex: none; border-radius: 50%; background: var(--line-normal); display: grid; place-items: center; }
+
+    /* 모달 */
+    .modal { position: absolute; inset: 94px 0 0; z-index: 30; display: none; align-items: center; justify-content: center; padding: 0 20px; background: rgba(0,0,0,.7); }
+    .modal.is-open { display: flex; animation: fade .2s ease; }
+    .modal__box { display: flex; flex-direction: column; gap: 24px; width: 350px; padding: 32px 20px; border-radius: 16px; background: #fff; }
+    .modal__title { color: var(--text-strong); }
+    .modal__scroll { position: relative; height: 300px; border: 1px solid var(--line-normal); border-radius: 16px; overflow: hidden; }
+    .modal__text { height: 100%; padding: 16px; overflow-y: auto; color: var(--text-alt); white-space: pre-line; }
+    .modal__fade { position: absolute; left: 1px; right: 1px; bottom: 1px; height: 48px; border-radius: 0 0 16px 16px; background: linear-gradient(rgba(255,255,255,0), #fff); pointer-events: none; transition: opacity .2s ease; }
+    .modal__scroll.is-end .modal__fade { opacity: 0; }
+
+    /* 토스트 */
+    .toast { position: absolute; left: 50%; bottom: 120px; z-index: 40; max-width: 320px; padding: 12px 16px; border-radius: 8px; background: rgba(13,15,20,.9); color: #fff; text-align: center; transform: translate(-50%, 12px); opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease; }
+    .toast.is-show { opacity: 1; transform: translate(-50%, 0); }
+
+    /* ===== 리모컨 ===== */
+    .remote { width: 300px; padding: 20px; border-radius: 16px; background: #fff; color: var(--text-normal); }
+    .remote h2 { margin-bottom: 4px; color: var(--text-strong); }
+    .remote__desc { margin-bottom: 16px; color: var(--text-neutral); }
+    .remote__group { display: flex; flex-direction: column; gap: 8px; padding: 16px 0; border-top: 1px solid var(--line-alt); }
+    .remote__group > p { color: var(--text-strong); }
+    .remote label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+    .remote select { height: 36px; padding: 0 12px; border: 1px solid var(--line-normal); border-radius: 8px; font: inherit; }
+    .remote__jump { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .remote__jump button { padding: 6px 8px; border: 1px solid var(--line-normal); border-radius: 6px; text-align: left; }
+    .remote__jump button:hover { background: var(--fill-alt); }
+
+    @media (max-width: 440px) {
+      .stage { padding: 0; gap: 0; }
+      .phone { width: 100vw; height: 100dvh; border-radius: 0; box-shadow: none; }
+      .remote { width: 100%; border-radius: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+<div class="stage">
+  <div class="phone" aria-label="모바일 미리보기 390×844">
+    <!-- 브라우저 헤더 목업 -->
+    <div class="chrome" aria-hidden="true">
+      <div class="chrome__status">
+        <span>9:41</span>
+        <svg viewBox="0 0 66 12" fill="#222"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/><path d="M30 3.5a9 9 0 0 1 12 0l-1.2 1.2a7.3 7.3 0 0 0-9.6 0zM32.4 6a5.6 5.6 0 0 1 7.2 0l-1.2 1.2a3.9 3.9 0 0 0-4.8 0zM36 11.5l-1.8-1.9a2.6 2.6 0 0 1 3.6 0z"/><rect x="45" y="1" width="18" height="10" rx="3" fill="none" stroke="#222"/><rect x="47" y="3" width="14" height="6" rx="1.5"/><rect x="64" y="4" width="1.5" height="4" rx=".7"/></svg>
+      </div>
+      <div class="chrome__url t-label1">ⓘ itall.com</div>
+    </div>
+
+    <main class="phone__scroll" id="scroller">
+
+      <!-- 1. 입학상담 신청 접수 완료 (dev) -->
+      <section class="screen site" data-screen="done" aria-labelledby="done-h">
+        <div class="brand-band" aria-label="잇올 브랜드">
+          <p class="brand-band__item t-label2sb">잇올 스파르타<br>잇올 몰입관<span class="brand-band__prog" style="color:#f93026">윈터스쿨</span></p>
+          <p class="brand-band__item t-label2sb">잇올 스파르타<br>잇올 몰입관<span class="brand-band__prog" style="color:#fcc800">재수우선선발반</span></p>
+          <p class="brand-band__item t-label2sb">잇올 기숙학원<span class="brand-band__prog" style="color:#00b450">재수우선선발반</span></p>
+        </div>
+        <div class="gnb">
+          <a class="gnb__logo t-headline" href="#" data-go="done">잇올 스파르타
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7.25" stroke="#262628" stroke-width="1.2" fill="none"/><path d="M5.2 7l2.8 2.8L10.8 7" stroke="#262628" stroke-width="1.2" fill="none" stroke-linecap="round"/></svg></a>
+          <div class="gnb__util">
+            <a class="gnb__promo t-label2sb" href="#">잇올 대나무숲</a>
+            <button type="button" aria-label="메뉴"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" stroke="#0d0f14" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+          </div>
+        </div>
+        <div class="site__content">
+          <div class="site__head">
+            <h1 class="t-title3" id="done-h">입학상담 예약</h1>
+            <p class="t-body1">성공적인 수험 생활의 시작</p>
+          </div>
+          <div class="done">
+            <div class="done__title">
+              <h2 class="t-headline">입학상담 신청 접수 완료</h2>
+              <p class="t-label1m">강남센터에서 확인 후 안내 전화 드릴게요.</p>
+            </div>
+            <div class="info">
+              <dl class="info__box">
+                <div class="info__row"><dt class="t-body1">학생 정보</dt><dd class="info__vals t-body2m" style="margin:0"><span>홍길동</span><span>010-1234-5678</span></dd><dd class="info__vals t-body2m" style="margin:-4px 0 0"><span>2008.01.01</span><span>남자</span></dd></div>
+                <div class="info__row"><dt class="t-body1">보호자 정보</dt><dd class="info__vals t-body2m" style="margin:0"><span>010-9876-5432</span><span>어머니</span></dd></div>
+                <div class="info__row"><dt class="t-body1">준비 시험 정보</dt><dd class="info__vals t-body2m" style="margin:0"><span>대입</span><span>고등학교 3학년</span><span>자연계열</span></dd></div>
+              </dl>
+              <dl class="info__box">
+                <div class="info__inline"><dt class="t-body2">입학상담 희망일</dt><dd class="t-body2m" style="margin:0">2026.02.14 (토)</dd></div>
+                <div class="info__inline"><dt class="t-body2">등원 희망일</dt><dd class="t-body2m" style="margin:0">2026.03.02 (월)</dd></div>
+              </dl>
+            </div>
+            <div class="bullets">
+              <ul class="bullets__group t-body1r">
+                <li class="bullet bullet--point"><span>입학상담 가능일은 예약 내역의 입학상담 희망일을 확인 후 강남센터에서 예약자에게 정확한 일시를 전화로 안내 드릴 예정입니다.<br><span class="note-alt">(강남센터 상황에 따라 입학상담 희망일은 변동 될 수 있습니다.)</span></span></li>
+                <li class="bullet"><span>홈페이지 입학상담 예약을 완료하셨더라도 강남센터별 좌석 선착순 마감 현황에 따라 입학이 불가할 수 있습니다.</span></li>
+              </ul>
+              <div class="cs">
+                <p class="cs__tel"><b class="t-body1">고객센터</b><span class="t-body1m">1599-6289</span></p>
+                <p class="t-body1m">월~금 09:00~21:00&nbsp; 토~일 09:00~18:00</p>
+              </div>
+            </div>
+            <div class="btns">
+              <button type="button" class="btn btn--primary" data-go="pass">룰렛 이벤트 참가하기</button>
+              <button type="button" class="btn btn--outline" data-go="reserve">처음으로 돌아가기</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. PASS 본인인증 (외부 화면) -->
+      <section class="screen pass" data-screen="pass" aria-labelledby="pass-h">
+        <h1 class="sr-only" id="pass-h">PASS 본인인증</h1>
+        <button type="button" id="passDone" aria-label="PASS 본인인증 완료 (예시)"><img class="pass__img" src="assets/pass.png" width="394" height="561" alt="PASS 본인인증 화면 — 이용 중인 통신사를 선택해 주세요"></button>
+        <p class="pass__hint t-label2">(예시) PASS 화면을 누르면 인증이 완료돼요.<br>결과 화면은 오른쪽 리모컨의 시나리오를 따라요.</p>
+      </section>
+
+      <!-- 3. 룰렛 -->
+      <section class="screen" data-screen="roulette" aria-labelledby="rl-h">
+        <div class="titlebar titlebar--dark">
+          <button type="button" class="titlebar__back" data-go="done" aria-label="뒤로"><svg width="32" height="32" viewBox="0 0 32 32"><path d="M20 9l-7 7 7 7" stroke="#0d0f14" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <h1 class="t-heading1" id="rl-h">만점기운! 돌려볼렛?</h1>
+        </div>
+        <div class="event">
+          <div class="kv">
+            <div class="kv__text">
+              <p class="t-body1">최대 80만 원 상당 1개월 무료 이용권 찬스</p>
+              <img class="kv__title" src="assets/kv_title.png" width="515" height="238" alt="만점기운! 돌려볼렛?">
+              <p class="kv__badge t-label1sb">잇올, 2027학년도 <em>수능 만점자</em> 총 4명 중 <em>2명 배출!</em></p>
+            </div>
+          </div>
+          <img class="snow" src="assets/snow.png" width="390" height="54" alt="" aria-hidden="true">
+          <div class="event__body">
+            <div class="roulette" id="roulette" role="img" aria-label="룰렛 — 1개월 무료 이용권, 50% 할인권, 20% 할인권, 배민 3만 원, 교촌 허니콤보, 던킨 도너츠, 배스킨라빈스 파인트, 메가MGC 아메리카노, 꽝">
+              <span class="roulette__glow" aria-hidden="true"></span>
+              <img class="roulette__wheel" id="wheel" src="assets/roulette.png" width="640" height="640" alt="">
+              <svg class="roulette__pin" id="pin" viewBox="0 0 26 30" aria-hidden="true"><path d="M3 2h20a2 2 0 0 1 1.6 3.2L14.6 27a2 2 0 0 1-3.2 0L1.4 5.2A2 2 0 0 1 3 2z" fill="#fff"/></svg>
+            </div>
+            <div class="glass">
+              <h2 class="t-headline">수능 만점자 4명 중 2명 배출 기념!</h2>
+              <p class="t-label1">만점 기운 담은 룰렛, 잇올이 쏩니다.<br>이벤트 기간 동안 입학 상담 신청 완료 시,<br>룰렛 1회 즉시 제공!</p>
+            </div>
+            <div class="agree">
+              <div class="agree__row">
+                <label><input type="checkbox" id="agPrivacy" aria-label="개인정보 수집·이용 동의 (필수)">
+                  <svg class="agree__check" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M7.5 12.3l3 3 6-6.3" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span class="t-label1m">개인정보 수집·이용 동의 (필수)</span></label>
+                <button type="button" class="agree__view t-label1" id="openTerms">보기</button>
+              </div>
+              <div class="agree__row" id="guardianRow">
+                <label><input type="checkbox" id="agGuardian" aria-label="보호자(법정대리인) 개인정보 수집 및 이용 동의">
+                  <svg class="agree__check" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M7.5 12.3l3 3 6-6.3" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span class="t-label1m">보호자(법정대리인)인 본인은 학생의 개인정보 수집 및 이용에 동의합니다.</span></label>
+              </div>
+            </div>
+            <div class="btns">
+              <button type="button" class="btn btn--primary btn--on-dark" id="spinBtn">룰렛 돌리기</button>
+              <button type="button" class="btn btn--outline btn--on-dark" data-go="done" id="closeBtn">닫기</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. 결과 (당첨 · 이미 참여) -->
+      <section class="screen" data-screen="result" aria-labelledby="rs-h">
+        <div class="titlebar titlebar--dark">
+          <button type="button" class="titlebar__back" data-go="done" aria-label="뒤로"><svg width="32" height="32" viewBox="0 0 32 32"><path d="M20 9l-7 7 7 7" stroke="#0d0f14" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <p class="t-heading1">만점기운! 돌려볼렛?</p>
+        </div>
+        <div class="event" style="display:flex;flex-direction:column">
+          <div class="result">
+            <div class="result__card">
+              <h1 class="t-headline" id="rs-h"></h1>
+              <div id="rsImg"></div>
+            </div>
+            <p class="result__desc t-label1" id="rsDesc"></p>
+            <div class="spacer"></div>
+            <button type="button" class="btn btn--primary btn--on-dark" data-go="done">확인</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. 안내 (참여 불가 · 기간 종료 · 오류) — 신청폼 스타일 -->
+      <section class="screen form" data-screen="notice" aria-labelledby="nt-h">
+        <div class="titlebar">
+          <button type="button" class="titlebar__back" data-go="done" aria-label="뒤로"><svg width="32" height="32" viewBox="0 0 32 32"><path d="M20 9l-7 7 7 7" stroke="#0d0f14" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <p class="t-heading1">만점기운! 돌려볼렛?</p>
+        </div>
+        <div class="wrap">
+          <div class="card">
+            <div class="card__title">
+              <h1 class="t-headline" id="nt-h"></h1>
+              <p class="t-label1" id="ntBody" style="white-space:pre-line"></p>
+            </div>
+            <p class="foot t-label2" id="ntFoot"></p>
+          </div>
+          <div class="spacer"></div>
+          <div class="btns">
+            <button type="button" class="btn btn--primary" id="ntPrimary"></button>
+            <button type="button" class="btn btn--outline" data-go="done">닫기</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. 입학상담 예약 STEP 1 (dev) -->
+      <section class="screen site" data-screen="reserve" aria-labelledby="rv-h">
+        <div class="brand-band" aria-label="잇올 브랜드">
+          <p class="brand-band__item t-label2sb">잇올 스파르타<br>잇올 몰입관<span class="brand-band__prog" style="color:#f93026">윈터스쿨</span></p>
+          <p class="brand-band__item t-label2sb">잇올 스파르타<br>잇올 몰입관<span class="brand-band__prog" style="color:#fcc800">재수우선선발반</span></p>
+          <p class="brand-band__item t-label2sb">잇올 기숙학원<span class="brand-band__prog" style="color:#00b450">재수우선선발반</span></p>
+        </div>
+        <div class="gnb">
+          <a class="gnb__logo t-headline" href="#">잇올 스파르타
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7.25" stroke="#262628" stroke-width="1.2" fill="none"/><path d="M5.2 7l2.8 2.8L10.8 7" stroke="#262628" stroke-width="1.2" fill="none" stroke-linecap="round"/></svg></a>
+          <div class="gnb__util">
+            <a class="gnb__promo t-label2sb" href="#">잇올 대나무숲</a>
+            <button type="button" aria-label="메뉴"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" stroke="#0d0f14" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+          </div>
+        </div>
+        <form class="site__content" id="reserveForm" novalidate style="gap:40px">
+          <div class="site__head">
+            <h1 class="t-title3" id="rv-h">입학상담 예약</h1>
+            <p class="t-body1">성공적인 수험 생활의 시작</p>
+          </div>
+          <div class="stepper" aria-label="3단계 중 1단계">
+            <span class="stepper__line"></span>
+            <span class="stepper__dot stepper__dot--on"></span>
+            <span class="stepper__dot" style="left:168px"></span>
+            <span class="stepper__dot" style="right:14px"></span>
+            <span class="stepper__lb t-body1" style="left:0;color:var(--sparta)">STEP 1</span>
+            <span class="stepper__lb t-body1m" style="left:175px;transform:translateX(-50%);color:var(--text-alt)">STEP 2</span>
+            <span class="stepper__lb t-body1m" style="right:0;color:var(--text-alt)">STEP 3</span>
+          </div>
+          <fieldset class="fieldset">
+            <legend class="t-heading2">학생 정보</legend>
+            <div class="field">
+              <label class="field__label t-body2" for="fName">학생 이름 <span class="field__req t-label2sb">필수</span></label>
+              <div class="pill-input t-body2m"><input id="fName" placeholder="이름을 입력해 주세요." autocomplete="off"></div>
+              <p class="note-alt t-label2">한글 또는 영문 40자 이내로 입력해 주세요.</p>
+            </div>
+            <div class="field">
+              <div class="field__label"><label class="t-body2" for="fTel">학생 연락처</label> <span class="field__req t-label2sb">필수</span>
+                <label class="field__aside t-label2m"><input type="checkbox" class="sr-only" aria-label="학생 명의의 연락처가 없습니다."><span class="ck" style="width:16px;height:16px"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M2 5.2l2 2 4-4.2" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg></span>학생 명의의 연락처가 없습니다.</label></div>
+              <div class="pill-input t-body2m"><input id="fTel" inputmode="numeric" placeholder="휴대전화번호" autocomplete="off"></div>
+              <p class="note-alt t-label2">'-'제외하고 번호만 입력해 주세요.</p>
+            </div>
+            <div class="field">
+              <label class="field__label t-body2" for="fBirth">학생 생년월일 <span class="field__req t-label2sb">필수</span></label>
+              <div class="pill-input t-body2m"><input id="fBirth" inputmode="numeric" placeholder="예시: 20010101" autocomplete="off">
+                <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3.5" width="12" height="10.5" rx="1.5" stroke="#262628" stroke-width="1.2" fill="none"/><path d="M2 6.5h12M5.5 2v3M10.5 2v3" stroke="#262628" stroke-width="1.2" stroke-linecap="round"/></svg></div>
+            </div>
+            <div class="field">
+              <p class="field__label t-body2">학생 성별 <span class="field__req t-label2sb">필수</span></p>
+              <div class="seg t-body2" role="radiogroup" aria-label="학생 성별">
+                <span><input type="radio" name="gender" id="gM"><label for="gM">남자</label></span>
+                <span><input type="radio" name="gender" id="gF"><label for="gF">여자</label></span>
+              </div>
+            </div>
+          </fieldset>
+          <fieldset class="fieldset">
+            <legend class="t-heading2">보호자 정보</legend>
+            <div class="field">
+              <label class="field__label t-body2" for="fPTel">보호자 연락처</label>
+              <div class="pill-input t-body2m"><input id="fPTel" inputmode="numeric" placeholder="휴대전화번호" autocomplete="off"></div>
+              <p class="note-alt t-label2">'-'제외하고 번호만 입력해 주세요.</p>
+            </div>
+            <div class="field">
+              <label class="field__label t-body2" for="fRel">학생과의 관계</label>
+              <div class="pill-input t-body2m"><select id="fRel"><option value="">학생과의 관계</option><option>어머니</option><option>아버지</option><option>기타</option></select>
+                <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="#262628" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg></div>
+            </div>
+          </fieldset>
+          <div class="terms">
+            <p class="terms__all"><span class="ck" style="width:24px;height:24px"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 7.2l2.6 2.6 5.2-5.4" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></span><b class="t-headline">약관 전체 동의</b><span class="note-alt t-label2">선택 동의 포함</span></p>
+            <hr>
+            <ul class="terms__list t-label1m">
+              <li class="terms__item"><span class="ck" style="width:20px;height:20px;flex:none"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2.5 6.2l2.2 2.2 4.4-4.6" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></span><span>이용약관 동의 (필수)</span>›</li>
+              <li class="terms__item"><span class="ck" style="width:20px;height:20px;flex:none"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2.5 6.2l2.2 2.2 4.4-4.6" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></span><span>개인정보 처리방침 동의 (필수)</span>›</li>
+              <li class="terms__item"><span class="ck" style="width:20px;height:20px;flex:none"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2.5 6.2l2.2 2.2 4.4-4.6" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></span><span>마케팅 활용 및 광고성 정보 수신 동의 (선택)</span>›</li>
+              <li class="terms__sms t-label2"><span class="ck" style="width:16px;height:16px"></span>문자</li>
+            </ul>
+          </div>
+          <button type="submit" class="btn btn--primary">다음</button>
+        </form>
+      </section>
+
+    </main>
+
+    <!-- 개인정보 수집·이용 동의 모달 -->
+    <div class="modal" id="termsModal" role="dialog" aria-modal="true" aria-labelledby="tm-h">
+      <div class="modal__box">
+        <h2 class="modal__title t-headline" id="tm-h">개인정보 수집 및 이용 동의</h2>
+        <div class="modal__scroll" id="termsScroll">
+          <div class="modal__text t-label2" id="termsText" tabindex="0">잇올은 룰렛 이벤트 참여 확인과 경품 발송을 위해, 입학 상담 예약 시 입력하신 아래 정보를 이용합니다.
+
+[수집·이용 항목]
+학생 이름, 학생 연락처(학생 명의의 연락처가 없는 경우 보호자 연락처), 입학 상담 신청 센터/캠프
+
+[수집·이용 목적]
+- 입학 상담 예약 여부 확인과 이벤트 참여 접수
+- 중복 참여 확인(학생 이름과 연락처를 기준으로 이벤트 기간 중 1회만 참여 가능)
+- 당첨 안내, 경품(기프티콘·이용권) 발송, 이용권 사용 시 당첨자 확인
+- 경품 관련 문의 응대
+
+[보유 및 이용 기간]
+- 경품 발송 완료일부터 3개월까지 보유하고, 그 뒤 지체 없이 파기합니다. 다만 이용권 당첨자의 정보는 이용권 사용 기한이 끝날 때까지 보유합니다.
+- 관련 법령에 따라 보존해야 하는 기록은 그 법령에서 정한 기간 동안 따로 보관합니다.
+
+※ 개인정보의 수집 및 이용에 대한 동의를 거부하실 수 있습니다. 다만 동의하지 않으시면 룰렛 이벤트에 참여하실 수 없습니다. 동의하지 않으셔도 입학 상담 예약에는 영향이 없습니다.</div>
+          <span class="modal__fade" aria-hidden="true"></span>
+        </div>
+        <button type="button" class="btn btn--primary btn--md" id="closeTerms">확인</button>
+      </div>
+    </div>
+
+    <p class="toast t-label1m" id="toast" role="status" aria-live="polite"></p>
+  </div>
+
+  <!-- 리모컨 -->
+  <aside class="remote" aria-labelledby="rm-h">
+    <h2 class="t-headline" id="rm-h">리모컨</h2>
+    <p class="remote__desc t-label2">PASS 인증 뒤 보여 줄 상황을 골라 보세요.</p>
+    <div class="remote__group t-label1">
+      <p class="t-label1sb">인증 결과 시나리오</p>
+      <label><input type="radio" name="sc" value="ok" checked aria-label="참여 가능"> 참여 가능 → 룰렛</label>
+      <label><input type="radio" name="sc" value="already" aria-label="이미 참여"> 이미 참여 (이력 있음)</label>
+      <label><input type="radio" name="sc" value="blocked" aria-label="참여 불가"> 참여 불가 (예약 없음 · 재원생)</label>
+      <label><input type="radio" name="sc" value="ended" aria-label="이벤트 기간 종료"> 이벤트 기간 종료</label>
+      <label><input type="radio" name="sc" value="error" aria-label="일시적 오류"> 일시적 오류</label>
+    </div>
+    <div class="remote__group t-label1">
+      <label><input type="checkbox" id="under14" checked aria-label="만 14세 미만"> 만 14세 미만 (보호자 동의 노출)</label>
+    </div>
+    <div class="remote__group t-label1">
+      <p class="t-label1sb">당첨 상품</p>
+      <select id="prizeSel" aria-label="당첨 상품"></select>
+    </div>
+    <div class="remote__group t-label1">
+      <p class="t-label1sb">화면 바로 가기</p>
+      <div class="remote__jump t-label2">
+        <button type="button" data-go="done">신청 접수 완료</button>
+        <button type="button" data-go="pass">PASS 인증</button>
+        <button type="button" data-go="roulette">룰렛</button>
+        <button type="button" data-jump="result">당첨 결과</button>
+        <button type="button" data-jump="already">이미 참여</button>
+        <button type="button" data-jump="blocked">참여 불가</button>
+        <button type="button" data-jump="ended">기간 종료</button>
+        <button type="button" data-jump="error">일시적 오류</button>
+        <button type="button" data-go="reserve">예약 STEP 1</button>
+        <button type="button" id="openTerms2">개인정보 모달</button>
+        <button type="button" id="spinTest" aria-pressed="false" style="grid-column:1 / -1;text-align:center">룰렛만 돌려 보기 (결과 이동 없음)</button>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var PRIZES = [
+    { id: 'free',    type: 'coupon', title: '1개월 무료 혜택 당첨!',          short: '1개월 무료 이용권 당첨', img: 'assets/coupon_free.png', alt: '잇올 스파르타·잇올 몰입관 1개월 무료 이용권',
+      desc: '지정한 1지망 센터/캠프에서 사용 가능해요.\n혜택 적용 안내는 익일내로 유선 안내드려요.\n영업일 기준 7일 이내 등원 시 사용 가능합니다.' },
+    { id: 'p50',     type: 'coupon', title: '50% 할인권 당첨!',               short: '50% 할인권 당첨',       img: 'assets/coupon_50.png',  alt: '잇올 스파르타·잇올 몰입관 1개월 50% 할인권',
+      desc: '지정한 1지망 센터/캠프에서 사용 가능해요.\n혜택 적용 안내는 익일내로 유선 안내드려요.\n영업일 기준 7일 이내 등원 시 사용 가능합니다.' },
+    { id: 'p20',     type: 'coupon', title: '20% 할인권 당첨!',               short: '20% 할인권 당첨',       img: 'assets/coupon_20.png',  alt: '잇올 스파르타·잇올 몰입관 1개월 20% 할인권',
+      desc: '지정한 1지망 센터/캠프에서 사용 가능해요.\n혜택 적용 안내는 익일내로 유선 안내드려요.\n영업일 기준 7일 이내 등원 시 사용 가능합니다.' },
+    { id: 'baemin',  type: 'gift', title: '배달의민족 3만 원권 당첨!',         short: '배달의민족 3만 원권 당첨', img: 'assets/gift_baemin.png',  alt: '배달의민족 3만 원 상품권' },
+    { id: 'kyochon', type: 'gift', title: '교촌 허니콤보 + 콜라 1.25L 당첨!',  short: '교촌 허니콤보 + 콜라 당첨', img: 'assets/gift_kyochon.png', alt: '교촌 허니콤보와 콜라 1.25L' },
+    { id: 'dunkin',  type: 'gift', title: '던킨 도너츠 6개입 당첨!',           short: '던킨 도너츠 6개입 당첨',  img: 'assets/gift_dunkin.png',  alt: '던킨 도너츠 6개입' },
+    { id: 'br',      type: 'gift', title: '배스킨라빈스 파인트 당첨!',         short: '배스킨라빈스 파인트 당첨', img: 'assets/gift_br.png',      alt: '배스킨라빈스 파인트' },
+    { id: 'mega',    type: 'gift', title: '메가MGC 아메리카노 당첨!',          short: '메가MGC 아메리카노 당첨', img: 'assets/gift_mega.png',    alt: '메가MGC 아메리카노' },
+    { id: 'none',    type: 'none', title: '아쉽게도 꽝이에요!',                short: '아쉽게도 꽝이었어요',    desc: '다음 이벤트에서 다시 만나요.' }
+  ];
+  var GIFT_DESC = '축하합니다!\n기프티콘은 3/13(금) 일괄 발송돼요.\n조금만 기다려 주세요!';
+
+  var NOTICE = {
+    blocked: { title: '입학상담 예약 후 참여할 수 있어요', body: '재수정규반 입학상담을 예약하면\n룰렛 1회를 바로 받을 수 있어요.\n예약할 때 입력한 번호인지도 확인해 주세요.', foot: '* 재원생은 이벤트에 참여할 수 없어요.', btn: '입학상담 예약하기', go: 'reserve' },
+    ended:   { title: '이벤트가 종료되었어요', body: '2월 11일(수) ~ 3월 6일(금)\n기간에만 참여할 수 있어요.', foot: '', btn: '내 당첨 확인하기', go: 'pass-already' },
+    error:   { title: '일시적인 오류가 발생했어요', body: '잠시 후 다시 시도해 주세요.\n룰렛을 이미 돌렸다면\n다시 참여 시 결과를 확인할 수 있어요.', foot: '', btn: '다시 시도', go: 'roulette' }
+  };
+
+  var $ = function (s) { return document.querySelector(s); };
+  var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  var scroller = $('#scroller');
+  var toastTimer;
+
+  function show(name) {
+    $$('.screen').forEach(function (s) { s.classList.toggle('is-active', s.dataset.screen === name); });
+    scroller.scrollTop = 0;
+    clearTimeout(toastTimer); $('#toast').classList.remove('is-show');
+    if (typeof testing !== 'undefined' && testing) { testing = false; var tb = $('#spinTest'); tb.textContent = '룰렛만 돌려 보기 (결과 이동 없음)'; tb.setAttribute('aria-pressed', 'false'); }
+    if (name === 'roulette') resetRoulette();
+  }
+
+  function toast(msg) {
+    var t = $('#toast');
+    t.textContent = msg;
+    t.classList.add('is-show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('is-show'); }, 2200);
+  }
+
+  function scenario() { return ($('input[name="sc"]:checked') || {}).value || 'ok'; }
+
+  function pickPrize() {
+    var v = $('#prizeSel').value;
+    if (v === 'random') return PRIZES[Math.floor(Math.random() * PRIZES.length)];
+    return PRIZES.filter(function (p) { return p.id === v; })[0];
+  }
+
+  function renderResult(prize, already) {
+    $('#rs-h').textContent = already ? '이미 참여하셨어요!\n' + (prize.type === 'none' ? '아쉽게도 꽝이었어요' : prize.short) : prize.title;
+    var box = $('#rsImg');
+    box.innerHTML = '';
+    if (prize.type === 'none') {
+      var b = document.createElement('span'); b.className = 'blank'; b.textContent = '꽝'; b.setAttribute('aria-hidden', 'true'); box.appendChild(b);
+    } else {
+      var img = new Image(); img.className = 'result__img'; img.src = prize.img; img.alt = prize.alt; img.width = 240; img.height = 140; box.appendChild(img);
+    }
+    var desc = prize.type === 'gift' ? GIFT_DESC : prize.desc;
+    if (already) {
+      desc = '룰렛은 1인 1회만 참여할 수 있어요.\n' + (prize.type === 'gift' ? '기프티콘은 3/13(금) 일괄 발송돼요.' : prize.type === 'none' ? '다음 이벤트에서 다시 만나요.' : '혜택 적용 안내는 익일 내로 유선 안내드려요.');
+    }
+    $('#rsDesc').textContent = desc;
+    show('result');
+  }
+
+  function renderNotice(key) {
+    var n = NOTICE[key];
+    $('#nt-h').textContent = n.title;
+    $('#ntBody').textContent = n.body;
+    $('#ntFoot').textContent = n.foot;
+    $('#ntFoot').hidden = !n.foot;
+    var b = $('#ntPrimary');
+    b.textContent = n.btn;
+    b.dataset.target = n.go;
+    show('notice');
+  }
+
+  function afterPass(sc) {
+    if (sc === 'ok') return show('roulette');
+    if (sc === 'already') return renderResult(pickPrize(), true);
+    renderNotice(sc);
+  }
+
+  /* 룰렛 원판 준비: 실제 원(중심 312.5, 310.5 · 반지름 288.5)으로 자르고 안쪽 포인터 삼각형을 옆 칸 색으로 메움 */
+  var CX = 312.5, CY = 310.5, RAD = 288.5;
+  (function prepWheel() {
+    var src = new Image();
+    src.onload = function () {
+      try {
+        var c = document.createElement('canvas'); c.width = 640; c.height = 640;
+        var x = c.getContext('2d');
+        x.save(); x.beginPath(); x.arc(CX, CY, RAD, 0, Math.PI * 2); x.clip(); x.drawImage(src, 0, 0); x.restore();
+        var img = x.getImageData(0, 0, 640, 640), d = img.data, o = new Uint8ClampedArray(d);
+        var a = 40 * Math.PI / 180, cs = Math.cos(a), sn = Math.sin(a);
+        for (var j = 42; j <= 72; j++) {
+          for (var i = 290; i <= 336; i++) {
+            var k = (j * 640 + i) * 4;
+            if (d[k] > 170 && d[k + 1] > 150 && d[k + 2] > 150) {
+              var dx = i - CX, dy = j - CY;
+              var si = Math.round(CX + dx * cs - dy * sn), sj = Math.round(CY + dx * sn + dy * cs);
+              var q = (sj * 640 + si) * 4;
+              d[k] = o[q]; d[k + 1] = o[q + 1]; d[k + 2] = o[q + 2]; d[k + 3] = o[q + 3];
+            }
+          }
+        }
+        x.putImageData(img, 0, 0);
+        $('#wheel').src = c.toDataURL('image/png');
+      } catch (e) { /* 실패 시 원본 그대로 */ }
+    };
+    src.src = 'assets/roulette.png';
+  })();
+
+  /* 룰렛 회전: 0.35초 가속 → 빠른 속도 유지, 칸(40°)마다 포인터 틱, 1초 뒤 결과로 (회전은 멈추지 않음) */
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var spinning = false, angle = 0, raf = 0, stopAt = 0;
+  function spinLoop(start) {
+    var last = start; stopAt = 0;
+    function frame(now) {
+      var t = (now - start) / 1000, dt = (now - last) / 1000; last = now;
+      var vmax = reduce ? 180 : 1260;                         // 초당 도
+      var v = vmax * Math.min(1, Math.pow(t / 0.35, 2));       // 가속(ease-in)
+      if (stopAt) {                                            // 감속(ease-out) 후 정지 — 회전 테스트용
+        var k = Math.max(0, 1 - (now - stopAt) / 1400);
+        v = v * k * k;
+        if (k === 0) { spinning = false; $('#pin').style.transform = ''; $('#roulette').classList.remove('is-spinning'); return; }
+      }
+      angle += v * dt;
+      $('#wheel').style.transform = 'rotate(' + angle + 'deg)';
+      var phase = (angle % 40) / 40;                            // 칸 안에서의 위치
+      var kick = reduce ? 0 : Math.max(0, 1 - phase / 0.3);     // 칸 경계에서 젖혔다 복귀
+      $('#pin').style.transform = 'rotate(' + (-22 * kick * Math.min(1, v / 400)) + 'deg)';
+      if (spinning) raf = requestAnimationFrame(frame);
+    }
+    raf = requestAnimationFrame(frame);
+  }
+  function resetRoulette() {
+    spinning = false; cancelAnimationFrame(raf);
+    $('#pin').style.transform = '';
+    $('#roulette').classList.remove('is-spinning');
+    $('#spinBtn').disabled = false; $('#spinBtn').textContent = '룰렛 돌리기';
+    $('#closeBtn').disabled = false;
+    $('#guardianRow').hidden = !$('#under14').checked;
+  }
+  $('#spinBtn').addEventListener('click', function () {
+    if (spinning) return;
+    if (!$('#agPrivacy').checked) { toast('개인정보 수집·이용에 동의해 주세요.'); return; }
+    if ($('#under14').checked && !$('#agGuardian').checked) { toast('보호자(법정대리인) 동의가 필요해요.'); return; }
+    if (scenario() === 'error') { renderNotice('error'); return; }
+    var prize = pickPrize();                 // 결과를 먼저 확정
+    spinning = true;
+    $('#roulette').classList.add('is-spinning');
+    this.disabled = true; this.textContent = '룰렛 돌리는 중…';
+    $('#closeBtn').disabled = true;
+    spinLoop(performance.now());
+    setTimeout(function () {                // 1초 뒤 이동 — 회전은 화면이 바뀔 때까지 계속
+      var cur = $('.screen.is-active');
+      cur.classList.add('is-leaving');
+      setTimeout(function () { cur.classList.remove('is-leaving'); renderResult(prize, false); }, reduce ? 0 : 260);
+    }, 1000);
+  });
+
+  /* PASS */
+  $('#passDone').addEventListener('click', function () { afterPass(scenario()); });
+
+  /* 안내 화면 주 버튼 */
+  $('#ntPrimary').addEventListener('click', function () {
+    var t = this.dataset.target;
+    if (t === 'pass-already') { var r = $('input[name="sc"][value="already"]'); r.checked = true; show('pass'); return; }
+    if (t === 'roulette') { $('input[name="sc"][value="ok"]').checked = true; show('roulette'); return; }
+    show(t);
+  });
+
+  /* 예약 STEP 1 → 신청 완료 (프로토타입) */
+  $('#reserveForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    toast('STEP 2·3은 생략하고 신청 완료 화면으로 이동해요.');
+    setTimeout(function () { show('done'); }, 900);
+  });
+
+  /* 이동 버튼 */
+  document.addEventListener('click', function (e) {
+    var g = e.target.closest('[data-go]');
+    if (g) { e.preventDefault(); show(g.dataset.go); return; }
+    var j = e.target.closest('[data-jump]');
+    if (j) {
+      var k = j.dataset.jump;
+      if (k === 'result') renderResult(pickPrize(), false);
+      else if (k === 'already') renderResult(pickPrize(), true);
+      else renderNotice(k);
+    }
+  });
+
+  /* 모달 */
+  var lastFocus;
+  function openTerms() { lastFocus = document.activeElement; if (!$('.screen.is-active[data-screen="roulette"]')) show('roulette'); $('#termsModal').classList.add('is-open'); $('#termsText').scrollTop = 0; updateFade(); $('#closeTerms').focus(); }
+  function closeTerms() { $('#termsModal').classList.remove('is-open'); if (lastFocus) lastFocus.focus(); }
+  function updateFade() { var el = $('#termsText'); $('#termsScroll').classList.toggle('is-end', el.scrollTop + el.clientHeight >= el.scrollHeight - 2); }
+  $('#openTerms').addEventListener('click', openTerms);
+  $('#openTerms2').addEventListener('click', openTerms);
+
+  /* 리모컨: 룰렛만 돌려 보기 — 결과로 넘어가지 않고 계속 회전, 다시 누르면 감속 정지 */
+  var testing = false;
+  $('#spinTest').addEventListener('click', function () {
+    var btn = this;
+    if (!testing) {
+      if (!$('.screen.is-active[data-screen="roulette"]')) show('roulette');
+      var r = $('#roulette');
+      var top = r.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
+      scroller.scrollTop = top - (scroller.clientHeight - r.offsetHeight) / 2;   // 원판이 화면 가운데 오도록
+      cancelAnimationFrame(raf); spinning = true; testing = true;
+      r.classList.add('is-spinning'); spinLoop(performance.now());
+      btn.textContent = '멈추기'; btn.setAttribute('aria-pressed', 'true');
+    } else {
+      testing = false; stopAt = performance.now();
+      btn.textContent = '룰렛만 돌려 보기 (결과 이동 없음)'; btn.setAttribute('aria-pressed', 'false');
+    }
+  });
+  $('#closeTerms').addEventListener('click', closeTerms);
+  $('#termsText').addEventListener('scroll', updateFade);
+  $('#termsModal').addEventListener('click', function (e) { if (e.target === this) closeTerms(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && $('#termsModal').classList.contains('is-open')) closeTerms(); });
+
+  /* 리모컨 */
+  var sel = $('#prizeSel');
+  sel.innerHTML = '<option value="random">랜덤</option>' + PRIZES.map(function (p) { return '<option value="' + p.id + '">' + p.short.replace(' 당첨', '') + '</option>'; }).join('');
+  $('#under14').addEventListener('change', function () { $('#guardianRow').hidden = !this.checked; });
+
+  show('done');
+})();
+</script>
+</body>
+</html>
