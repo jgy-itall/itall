@@ -1,0 +1,820 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>만점기운! 돌려볼렛? | 잇올 스파르타</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fonts-archive/GmarketSans/GmarketSans.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/eunchurn/NanumSquareNeo@0.0.6/nanumsquareneo.css">
+  <link rel="stylesheet" href="assets/gnb.css">
+  <style>
+    /* ===== 토큰 ===== */
+    :root {
+      --u: 1px;
+      --text-strong: #0d0f14;      /* semantic/text/strong */
+      --text-normal: #262628;      /* semantic/text/normal */
+      --text-neutral: #7a7a7c;     /* semantic/text/neutral */
+      --fill-strong: #e6e8ea;      /* semantic/fill/strong */
+      --white: #ffffff;            /* semantic/background/normal */
+      --wine: #710000;             /* 라벨 칩 (토큰 없음) */
+      --gold-text: #ffd768;        /* 강조 노랑 (토큰 없음) */
+      --badge-text: #3d384b;
+      --badge-point: #b80003;
+      --cream: #faebda;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body { background: #f1f2f4; font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: var(--text-normal); -webkit-font-smoothing: antialiased; word-break: keep-all; overflow-wrap: break-word; }
+    h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+    ul, ol { padding: 0; list-style: none; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    :focus-visible { outline: 2px solid #4c8dff; outline-offset: 2px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+    .pc { display: inline; } .mo { display: none; }
+    @media (max-width: 1023px) { .pc { display: none; } .mo { display: inline; } }
+
+    .event { --u: calc(100cqw / 1216); position: relative; width: 100%; margin: 0 auto; overflow: hidden; border-radius: 24px; }
+    @media (max-width: 1023px) { .event { --u: calc(min(100cqw, 480px) / 390); border-radius: 0; } }
+
+    /* 벽돌 배경 (시안: #504343 + 텍스처 + #53222299 덮개) */
+    .brick { position: relative; background: #504343 url("assets/brick.png") center top / 100% auto repeat-y; }
+    .brick::before { content: ""; position: absolute; inset: 0; background: #53222299; pointer-events: none; }
+    .brick > * { position: relative; }
+
+
+    /* ===== 잇올 홈페이지 공통: 상단 띠 · 페이지 타이틀 · 바깥 틀 (kimye4 roulette-2027과 동일) ===== */
+    .topbar { background: #0f0f14; }
+    .topbar__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); height: 60px; margin: 0 auto; }
+    .topbar__link { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; padding-top: 2px; }
+    .topbar__link img { width: auto; height: 15px; filter: brightness(0) invert(1); }
+    .topbar__label { font-family: nanumSquareNeo, Pretendard, sans-serif; font-size: 14px; font-weight: 800; line-height: 1.5; white-space: nowrap; }
+    .topbar__label--red { color: #f93026; }
+    .topbar__label--yellow { color: #fcc800; }
+    .topbar__label--green { color: #00b450; }
+    .topbar__link:focus-visible { outline-color: #fff; outline-offset: -2px; }
+    @media (min-width: 660px) { .topbar__list { max-width: 80%; } }
+    @media (min-width: 1024px) {
+      .topbar__list { max-width: 1280px; height: 54px; padding: 0 32px; }
+      .topbar__link { flex-direction: row; gap: 8px; padding-top: 0; }
+      .topbar__list li:first-child .topbar__link { justify-content: flex-start; }
+      .topbar__list li:last-child .topbar__link { justify-content: flex-end; }
+      .topbar__link img { height: 18px; }
+      .topbar__label { font-size: 16px; }
+    }
+    .page-head { max-width: 1280px; margin: 0 auto; padding: 40px 32px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .page-head__title { display: flex; align-items: flex-start; gap: 4px; font-family: nanumSquareNeo, Pretendard, sans-serif; font-size: 36px; font-weight: 800; line-height: 1.4; color: #3e3a39; white-space: nowrap; }
+    .page-head__back { display: none; flex-shrink: 0; margin-top: 5px; }
+    .crumb ol { display: flex; align-items: center; margin: 0; padding: 0; list-style: none; }
+    .crumb li { display: flex; align-items: center; font-family: nanumSquareNeo, Pretendard, sans-serif; font-size: 14px; font-weight: 700; line-height: 20px; color: #3e3a39; white-space: nowrap; }
+    .crumb li + li::before { content: ""; width: 24px; height: 24px; margin: 0 4px; background: url("assets/gnb/ico_breadcrumbs_arrow.svg") center / contain no-repeat; }
+    .crumb__home img { margin-right: 4px; }
+    .crumb li:nth-child(2) a { color: #97989a; }
+    .crumb a:hover { text-decoration: underline; }
+    .wrap { max-width: 1280px; margin: 0 auto; padding: 0 32px 80px; container-type: inline-size; }
+    @media (max-width: 1023px) {
+      .page-head { max-width: none; padding: 28px 20px 20px; }
+      .page-head__title { font-size: 22px; white-space: normal; }
+      .page-head__back { display: block; }
+      .crumb { display: none; }
+      .wrap { max-width: none; padding: 0; }
+    }
+
+
+    /* ===== 사이트 푸터 (itall.com 실사이트 기준 · 1024 미만 MO) ===== */
+    .site-foot { background: #000; padding: 60px 20px; color: #fff; font-family: Pretendard, -apple-system, "Malgun Gothic", sans-serif; }
+    .site-foot__in { max-width: 1240px; margin: 0 auto; }
+    .site-foot a { text-decoration: none; }
+    .site-foot__top { display: flex; flex-direction: column; gap: 20px; }
+    .site-foot__label { font-size: 16px; font-weight: 800; line-height: 24px; }
+    .site-foot__tel { display: inline-block; margin-top: 20px; font-size: 32px; font-weight: 800; line-height: 48px; color: #999; }
+    .site-foot__hours { margin-top: 16px; display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 700; line-height: 16px; color: #999; }
+    .site-foot__side { display: flex; flex-direction: column; gap: 30px; }
+    .site-foot__cta { display: flex; gap: 10px; }
+    .site-foot__btn { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; height: 54px; padding: 0 8px; border-radius: 6px; background: #333; font-size: 14px; font-weight: 700; line-height: 20px; color: #fff; white-space: nowrap; transition: background-color .2s ease; }
+    .site-foot__btn:hover { background: #444; }
+    .site-foot__sns { margin: 0; padding: 0; list-style: none; display: flex; justify-content: flex-end; gap: 16px; }
+    .site-foot__sns img { width: 36px; height: 36px; }
+    .site-foot__mid { margin-top: 60px; display: flex; align-items: center; justify-content: space-between; }
+    .site-foot__logo { width: 88px; height: 46px; }
+    .family { position: relative; }
+    .family__btn { display: flex; align-items: center; justify-content: space-between; width: 170px; height: 44px; padding: 0 16px; border: 1px solid #444; border-radius: 6px; background: #000; color: #fff; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; transition: background-color .2s ease; }
+    .family__btn:hover { background: #1f2937; }
+    .family__btn img { width: 16px; height: 16px; transition: transform .2s ease; }
+    .family__btn[aria-expanded="true"] img { transform: rotate(180deg); }
+    .family__list { position: absolute; right: 0; bottom: 100%; z-index: 100; width: 170px; margin: 0 0 8px; padding: 13px 0; border-radius: 6px; background: #fff; box-shadow: 0 4px 16px rgba(0,0,0,.15); list-style: none; }
+    .family__list[hidden] { display: none; }
+    .family__list a { display: block; padding: 8px 16px; font-size: 14px; line-height: 20px; color: #374151; }
+    .family__list a:hover { background: #f5f5f5; }
+    .site-foot__links { margin-top: 40px; display: flex; gap: 20px; padding: 0; list-style: none; }
+    .site-foot__links a { font-size: 14px; font-weight: 700; line-height: 20px; color: #fff; }
+    .site-foot__links a:hover { color: #9ca3af; }
+    .site-foot__info { margin-top: 40px; font-size: 13px; font-weight: 700; line-height: 24px; color: #a5a5a5; }
+    .site-foot__info p { margin: 0; }
+    .site-foot__info a { color: inherit; }
+    .site-foot__info i { margin: 0 8px; font-style: normal; }
+    @media (min-width: 1024px) { .site-foot__br + .site-foot__br { margin-left: 4px; } }
+    .site-foot__fee { display: inline-flex; align-items: center; height: 20px; margin-left: 4px; padding: 0 4px; border-radius: 2px; background: #6b7280; font-size: 13px; line-height: 1; color: #fff !important; vertical-align: 1px; white-space: nowrap; }
+    @media (max-width: 1023px) { .site-foot__br { display: block; } }
+    .site-foot__copy { margin-top: 40px; font-size: 12px; line-height: 16px; color: #a5a5a5; }
+    @media (min-width: 1024px) {
+      .site-foot__top { flex-direction: row; justify-content: space-between; }
+      .site-foot__tel { font-size: 40px; line-height: 60px; }
+      .site-foot__side { gap: 40px; }
+      .site-foot__cta { gap: 40px; }
+      .site-foot__btn { flex: none; width: 220px; height: 60px; font-weight: 800; }
+      .site-foot__mid { margin-top: 65px; }
+      .family__btn, .family__list { width: 220px; }
+      .family__btn { height: 56px; }
+      .site-foot__links { margin-top: 35px; gap: 40px; }
+      .site-foot__info { font-size: 14px; font-weight: 400; line-height: 32px; }
+      .site-foot__info .row { display: flex; flex-wrap: wrap; }
+      .site-foot__fee { height: 25px; padding: 0 8px; font-size: 14px; }
+    }
+
+    /* ===== 아주 좁은 화면(360 미만): GNB 바·띠배너가 넘쳐 페이지가 통째로 축소되는 현상 방지 ===== */
+    @media (max-width: 359px) {
+      .gnb-bar { padding: 0 12px; }
+      .gnb-bar__box { min-width: 0; padding: 4px 8px; }
+      .gnb-bar__menu { margin-left: 8px; }
+      .topbar__list { gap: 4px; padding: 0 4px; }
+      .topbar__link img { height: 13px; }
+      .topbar__label { font-size: 13px; }
+      .site-foot__btn { gap: 4px; }
+      .family__btn, .family__list { width: 144px; }
+    }
+
+    /* ===== KV ===== */
+    .kv { position: relative; height: calc(761 * var(--u)); background: #0b0000 url("assets/kv_pc_bg.png") center top / 100% auto no-repeat; color: var(--white); }
+    .kv__badge { position: absolute; left: 50%; top: calc(88 * var(--u)); width: calc(856 * var(--u)); transform: translateX(-50%); padding: calc(16 * var(--u)) calc(36 * var(--u)); border-radius: 9999px; background: var(--white); font-family: "GmarketSans", "Gmarket Sans", Pretendard, sans-serif; font-weight: 700; font-size: calc(32 * var(--u)); line-height: 1; letter-spacing: -0.02em; color: var(--badge-text); text-align: center; }
+    .kv__badge em { font-style: normal; color: var(--badge-point); }
+    .kv__eyebrow { position: absolute; left: calc(180 * var(--u)); top: calc(196 * var(--u)); font-family: "GmarketSans", "Gmarket Sans", Pretendard, sans-serif; font-weight: 500; font-size: calc(26 * var(--u)); line-height: 1; letter-spacing: -0.05em; white-space: nowrap; }
+    .kv__eyebrow em { font-style: normal; font-size: calc(30 * var(--u)); color: var(--gold-text); }
+    .kv__title { position: absolute; left: calc(176 * var(--u)); top: calc(241 * var(--u)); width: calc(515 * var(--u)); height: calc(238 * var(--u)); }
+    .kv__date { position: absolute; left: calc(178 * var(--u)); top: calc(497 * var(--u)); display: flex; align-items: center; gap: calc(13 * var(--u)); font-family: "NanumSquareNeo", "NanumSquare Neo", Pretendard, sans-serif; font-weight: 700; font-size: calc(26 * var(--u)); line-height: 1; letter-spacing: -0.02em; text-shadow: 0 0 11px #0e0f27; white-space: nowrap; }
+    .kv__date i { display: block; width: calc(52 * var(--u)); height: calc(2 * var(--u)); background: var(--white); box-shadow: 0 0 11px #0e0f27; }
+
+    /* ===== 룰렛 + 참여 버튼 + 안내 ===== */
+    .spin { padding: calc(40 * var(--u)) 0 calc(100 * var(--u)); }
+    .spin__lamp { position: absolute; top: calc(93 * var(--u)); width: calc(284 * var(--u)); height: calc(308 * var(--u)); pointer-events: none; }
+    .spin__lamp--l { left: calc(-20 * var(--u)); }
+    .spin__lamp--r { right: calc(-20 * var(--u)); }
+    .spin__inner { position: relative; z-index: 1; width: calc(856 * var(--u)); margin: 0 auto; display: flex; flex-direction: column; align-items: center; }
+    .spin__wheel { width: calc(749 * var(--u)); height: calc(749 * var(--u)); filter: drop-shadow(9px 12px 20px rgba(0,0,0,.55)); }
+    .cta { position: relative; z-index: 2; margin-top: calc(-30 * var(--u)); display: inline-flex; align-items: center; justify-content: center; padding: calc(24 * var(--u)) calc(48 * var(--u)); border-radius: 999px;
+      background: linear-gradient(72.7deg, #ffdb83 1.16%, #e8b859 8.97%, #ffd883 13.42%, #fff0cd 23.26%, #efbe52 46.97%, #eac46d 56.83%, #ffe6a9 71.32%, #edd28f 80.98%, #f2c66e 97.58%);
+      box-shadow: inset 3px 3px 2px rgba(255,255,255,.32), inset -3px -3px 3px rgba(47,22,22,.55); filter: drop-shadow(9px 12px 20px rgba(0,0,0,.55));
+      transition: transform .2s cubic-bezier(.33,1,.68,1), filter .2s ease; }
+    .cta span { font-weight: 800; font-size: calc(48 * var(--u)); line-height: 1.16; letter-spacing: -0.028em; white-space: nowrap; color: #6a3d06;
+      background: linear-gradient(180deg, #9a6418 0%, #6e4208 55%, #8a5a14 100%);   /* 시안 렌더 기준 진한 금갈색 (원본 그라데이션은 웹에서 흐리게 보임) */
+      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; text-shadow: -0.3px -0.3px 0.5px rgba(136,78,180,.4); }
+    @media (hover: hover) and (pointer: fine) { .cta:hover { transform: translateY(-2px); filter: drop-shadow(9px 16px 24px rgba(0,0,0,.6)); } }
+    .cta:active { transform: scale(.98); }
+    .notice { width: 100%; margin-top: calc(-20 * var(--u)); padding: calc(52 * var(--u)) calc(32 * var(--u)) calc(32 * var(--u)); border-radius: calc(30 * var(--u)); background: rgba(0,0,0,.5); color: var(--white); text-align: center; text-shadow: 0 1px 7px rgba(0,0,0,.85); display: flex; flex-direction: column; gap: calc(8 * var(--u)); }
+    .notice__title { font-weight: 600; font-size: calc(36 * var(--u)); line-height: 1.334; letter-spacing: -0.027em; }
+    .notice__title b { font-weight: 800; color: var(--gold-text); }
+    .notice__desc { font-weight: 500; font-size: calc(28 * var(--u)); line-height: 1.358; letter-spacing: -0.024em; }
+    .notice__desc b { font-weight: 600; color: var(--gold-text); }
+
+    /* ===== 경품 카드 ===== */
+    .prizes { padding: 0 0 calc(120 * var(--u)); display: flex; flex-direction: column; align-items: center; gap: calc(80 * var(--u)); }
+    .card { position: relative; width: calc(856 * var(--u)); padding: calc(40 * var(--u)) calc(32 * var(--u)); border-radius: calc(36 * var(--u)); background: var(--white); filter: drop-shadow(9px 23px 20px rgba(0,0,0,.65)); display: flex; flex-direction: column; align-items: center; gap: calc(32 * var(--u)); }
+    .chip { display: inline-flex; align-items: center; justify-content: center; padding: calc(5 * var(--u)) calc(20 * var(--u)); border-radius: 60px; background: var(--wine); color: var(--white); font-weight: 600; font-size: calc(24 * var(--u)); line-height: 1.45; letter-spacing: -0.023em; }
+    .prize { display: flex; flex-direction: column; align-items: center; gap: calc(12 * var(--u)); text-align: center; }
+    .prize__name { font-weight: 600; font-size: calc(22 * var(--u)); line-height: 1.45; letter-spacing: -0.019em; color: var(--text-strong); }
+    .prize__count { display: inline-flex; justify-content: center; min-width: calc(66 * var(--u)); padding: calc(2 * var(--u)) calc(12 * var(--u)); border-radius: 120px; background: var(--fill-strong); font-weight: 600; font-size: calc(16 * var(--u)); line-height: 1.5; letter-spacing: 0.0057em; color: var(--text-neutral); }
+    .coupons { width: 100%; display: flex; flex-direction: column; align-items: center; gap: calc(64 * var(--u)); }
+    .coupons__row { width: 100%; display: flex; }
+    .coupons__row > .coupon { flex: 1 1 0; }
+    .coupon { display: flex; flex-direction: column; align-items: center; gap: calc(8 * var(--u)); }
+    .coupon__art { position: relative; }
+    .coupon__art > img:first-child { width: 100%; height: 100%; }
+    .coupon__art--lg { width: calc(440 * var(--u)); height: calc(287 * var(--u)); }
+    .coupon__art--sm { width: calc(320 * var(--u)); height: calc(209 * var(--u)); }
+    .coupon__badge { position: absolute; }
+    .coupon__art--lg .coupon__badge { left: calc(-21 * var(--u)); top: calc(-25 * var(--u)); width: calc(124 * var(--u)); height: calc(124 * var(--u)); }
+    .coupon__art--sm .coupon__badge { left: calc(-26 * var(--u)); top: calc(-32 * var(--u)); width: calc(90 * var(--u)); height: calc(90 * var(--u)); }
+    .gifts { width: 100%; display: flex; flex-direction: column; gap: calc(48 * var(--u)); }
+    .gifts__row { display: flex; justify-content: center; }
+    .gifts__row--2 { gap: calc(40 * var(--u)); padding: 0 calc(120 * var(--u)); justify-content: flex-start; }
+    .gifts__row--3 { gap: calc(24 * var(--u)); }
+    .gifts__row--3 > .gift { flex: 1 1 0; }
+    .gift { display: flex; flex-direction: column; align-items: center; gap: calc(8 * var(--u)); }
+    .gifts__row--2 .gift { gap: 0; }
+    .gift__img--lg { width: calc(264 * var(--u)); height: calc(172 * var(--u)); }
+    .gift__img--sm { width: calc(248 * var(--u)); height: calc(162 * var(--u)); }
+
+    /* ===== 상세 정보 · 유의사항 ===== */
+    .info { width: calc(856 * var(--u)); filter: drop-shadow(9px 23px 20px rgba(0,0,0,.65)); }
+    .detail { padding: calc(20 * var(--u)) calc(32 * var(--u)) calc(40 * var(--u)); border-radius: calc(32 * var(--u)); background: var(--white); }
+    .detail__title { padding: calc(20 * var(--u)) 0 calc(20 * var(--u)); border-bottom: 1px solid #c8c9cc; font-weight: 600; font-size: calc(20 * var(--u)); line-height: 1.4; letter-spacing: -0.012em; color: var(--text-strong); }
+    .detail__list { margin-top: calc(32 * var(--u)); display: flex; flex-direction: column; gap: calc(40 * var(--u)); }
+    .detail__row { display: flex; align-items: flex-start; gap: calc(16 * var(--u)); }
+    .detail__row--mid { align-items: center; }
+    .label { flex: none; display: inline-flex; align-items: center; justify-content: center; width: calc(130 * var(--u)); padding: calc(4 * var(--u)) 0; border-radius: 50px; background: var(--wine); color: var(--white); font-weight: 600; font-size: calc(16 * var(--u)); line-height: 1.5; letter-spacing: 0.0057em; }
+    .detail__body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: calc(4 * var(--u)); font-weight: 500; font-size: calc(16 * var(--u)); line-height: 1.5; letter-spacing: 0.0057em; color: var(--text-strong); }
+    .detail__body small { font-weight: 400; font-size: calc(14 * var(--u)); line-height: 1.429; letter-spacing: 0.0145em; color: var(--text-neutral); margin-top: calc(2 * var(--u)); }
+    .steps { display: flex; flex-wrap: wrap; align-items: center; gap: calc(6 * var(--u)); }
+    .steps img { width: calc(16 * var(--u)); height: calc(20 * var(--u)); }
+    .caution { padding: calc(40 * var(--u)) calc(32 * var(--u)); border-radius: calc(32 * var(--u)); background: var(--cream); display: flex; flex-direction: column; align-items: flex-start; gap: calc(24 * var(--u)); }
+    .caution__list { display: flex; flex-direction: column; gap: calc(4 * var(--u)); font-size: calc(14 * var(--u)); line-height: 1.429; letter-spacing: 0.0145em; color: var(--text-normal); }
+    .caution__list li { display: flex; gap: calc(4 * var(--u)); }
+    .caution__list li::before { content: "*"; flex: none; }
+
+    /* ===== MO (390 기준, 1024 미만) ===== */
+    @media (max-width: 1023px) {
+      .kv { --u: calc(100cqw / 390); height: calc(664 * var(--u)); background-image: url("assets/kv_mo_bg.png"); }
+      .kv__badge { top: calc(52 * var(--u)); width: calc(324 * var(--u)); padding: calc(11 * var(--u)) calc(8 * var(--u)); font-size: calc(21 * var(--u)); line-height: 1.3; }
+      .kv__copy { position: absolute; left: 50%; top: calc(160 * var(--u)); width: calc(330 * var(--u)); transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: calc(11 * var(--u)); }
+      .kv__eyebrow, .kv__title, .kv__date { position: static; }
+      .kv__eyebrow { font-size: calc(16 * var(--u)); }
+      .kv__eyebrow em { font-size: calc(19.2 * var(--u)); }
+      .kv__title { width: calc(324 * var(--u)); height: calc(152 * var(--u)); }
+      .kv__date { gap: calc(6 * var(--u)); font-size: calc(18 * var(--u)); text-shadow: 0 0 7px #0e0f27; }
+      .kv__date i { width: calc(32 * var(--u)); height: 1px; }
+
+      .spin { padding: calc(32 * var(--u)) 0 calc(60 * var(--u)); }
+      .spin__lamp { display: none; }
+      .spin__inner { width: calc(350 * var(--u)); }
+      .spin__wheel { width: calc(350 * var(--u)); height: calc(350 * var(--u)); filter: drop-shadow(5px 5px 8px rgba(0,0,0,.55)); }
+      .cta { width: 100%; margin-top: calc(-20 * var(--u)); padding: calc(8 * var(--u)) calc(20 * var(--u)); box-shadow: inset 2px 2px 2px rgba(255,255,255,.32), inset -2px -2px 2px rgba(47,22,22,.55); filter: drop-shadow(5px 5px 8px rgba(0,0,0,.55)); }
+      .cta span { font-size: calc(24 * var(--u)); line-height: 1.45; letter-spacing: -0.023em; }
+      .notice { margin-top: calc(32 * var(--u)); padding: calc(16 * var(--u)) calc(20 * var(--u)) calc(15 * var(--u)); border-radius: calc(12 * var(--u)); }
+      .notice__title { font-size: calc(20 * var(--u)); line-height: 1.4; letter-spacing: -0.012em; }
+      .notice__desc { font-size: calc(18 * var(--u)); line-height: 1.445; letter-spacing: 0; }
+
+      .prizes { padding: 0 0 calc(60 * var(--u)); gap: calc(60 * var(--u)); }
+      .card { width: calc(350 * var(--u)); padding: calc(32 * var(--u)) calc(20 * var(--u)); border-radius: calc(16 * var(--u)); gap: calc(24 * var(--u)); filter: drop-shadow(5px 12px 12px rgba(0,0,0,.55)); }
+      .card--gift { gap: calc(40 * var(--u)); }
+      .chip { padding: calc(4 * var(--u)) calc(20 * var(--u)); font-size: calc(20 * var(--u)); line-height: 1.4; }
+      .prize__name { font-size: calc(18 * var(--u)); line-height: 1.445; }
+      .prize__count { min-width: calc(54 * var(--u)); font-size: calc(14 * var(--u)); line-height: 1.429; }
+      .coupons { gap: calc(24 * var(--u)); }
+      .coupons__row { flex-direction: column; align-items: center; gap: calc(24 * var(--u)); }
+      .coupon { gap: calc(4 * var(--u)); }
+      .coupon__art--lg, .coupon__art--sm { width: calc(231 * var(--u)); height: calc(151 * var(--u)); }
+      .coupon__art--lg .coupon__badge { left: calc(-26 * var(--u)); top: calc(-19 * var(--u)); width: calc(80 * var(--u)); height: calc(80 * var(--u)); }
+      .coupon__art--sm .coupon__badge { left: calc(-26 * var(--u)); top: calc(-15 * var(--u)); width: calc(80 * var(--u)); height: calc(80 * var(--u)); }
+      .gifts { gap: calc(32 * var(--u)); }
+      .gifts__row { flex-direction: column; align-items: center; gap: calc(32 * var(--u)); padding: 0; }
+      .gift, .gifts__row--2 .gift { gap: calc(4 * var(--u)); }
+      .gift__img--lg, .gift__img--sm { width: calc(282 * var(--u)); height: calc(184 * var(--u)); }
+
+      .info { width: calc(350 * var(--u)); filter: drop-shadow(5px 12px 12px rgba(0,0,0,.55)); }
+      .detail { padding: calc(20 * var(--u)) calc(20 * var(--u)) calc(32 * var(--u)); border-radius: calc(16 * var(--u)); }
+      .detail__title { padding: calc(4 * var(--u)) 0 calc(16 * var(--u)); font-size: calc(18 * var(--u)); line-height: 1.445; }
+      .detail__list { margin-top: calc(28 * var(--u)); gap: calc(28 * var(--u)); }
+      .detail__row, .detail__row--mid { flex-direction: column; align-items: flex-start; gap: calc(12 * var(--u)); }
+      .label { width: calc(110 * var(--u)); font-size: calc(14 * var(--u)); line-height: 1.429; }
+      .detail__body { font-size: calc(16 * var(--u)); }
+      .detail__body small { font-size: calc(13 * var(--u)); }
+      .caution { padding: calc(32 * var(--u)) calc(20 * var(--u)); border-radius: calc(16 * var(--u)); gap: calc(16 * var(--u)); }
+      .caution__list { font-size: calc(13 * var(--u)); line-height: 1.385; letter-spacing: 0.0194em; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+
+
+<!-- ============ 상단 띠 (잇올 홈페이지 공통 · itall.com 기준) ============ -->
+<div class="topbar">
+  <ul class="topbar__list">
+    <li>
+      <a class="topbar__link" href="https://www.itall.com/recruit/2027_winter">
+        <img src="assets/gnb/family-sparta.svg" width="89" height="16" alt="잇올 스파르타">
+        <img src="assets/gnb/family-study-cafe.svg" width="75" height="16" alt="잇올 몰입관">
+        <span class="topbar__label topbar__label--red">윈터스쿨</span>
+      </a>
+    </li>
+    <li>
+      <a class="topbar__link" href="https://www.itall.com/recruit/2028-jaesu-priority">
+        <img src="assets/gnb/family-sparta.svg" width="89" height="16" alt="잇올 스파르타">
+        <img src="assets/gnb/family-study-cafe.svg" width="75" height="16" alt="잇올 몰입관">
+        <span class="topbar__label topbar__label--yellow">재수우선선발반</span>
+      </a>
+    </li>
+    <li>
+      <a class="topbar__link" href="https://dormitory.itall.com/recruit/2028-jaesu-priority">
+        <img src="assets/gnb/family-dormitory.svg" width="87" height="16" alt="잇올 기숙학원">
+        <span class="topbar__label topbar__label--green">재수우선선발반</span>
+      </a>
+    </li>
+  </ul>
+</div>
+
+<!-- ============ 잇올 사이트 GNB (gen_gnb.py 생성 · PC 1024~ / MO ~1023) ============ -->
+<div class="site-head">
+  <header class="gnb" aria-label="사이트 메뉴">
+    <div class="gnb__brand">
+      <a href="https://www.itall.com/"><img src="assets/gnb/itall_logo.svg" width="134" height="24" alt="잇올 스파르타"></a>
+      <div class="gnb__family">
+        <button class="gnb__family-btn" type="button" aria-label="패밀리 사이트" aria-haspopup="true"><img src="assets/gnb/ico_dropdown.svg" width="20" height="20" alt=""></button>
+        <div class="gnb__family-panel">
+          <div class="gnb-family">
+          <ul class="gnb-family__list">
+            <li><a class="gnb-family__link" href="https://www.itall.com/"><span class="gnb-family__brand"><img src="assets/gnb/family-sparta.svg" width="89" height="16" alt="잇올 스파르타"><span>몰입의 기준을 세우다</span></span><svg width="6" height="12" viewBox="0 0 8 14" fill="none" stroke="#222" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m.75 12.75 6-6-6-6"/></svg></a></li>
+            <li><a class="gnb-family__link" href="https://www.itall.com/immersion-camp"><span class="gnb-family__brand"><img src="assets/gnb/family-study-cafe.svg" width="75" height="16" alt="잇올 몰입관"><span>몰입의 경험을 최적화하다</span></span><svg width="6" height="12" viewBox="0 0 8 14" fill="none" stroke="#222" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m.75 12.75 6-6-6-6"/></svg></a></li>
+            <li><a class="gnb-family__link" href="https://dormitory.itall.com"><span class="gnb-family__brand"><img src="assets/gnb/family-dormitory.svg" width="87" height="16" alt="잇올 기숙학원"><span>몰입의 일상을 완성하다</span></span><svg width="6" height="12" viewBox="0 0 8 14" fill="none" stroke="#222" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m.75 12.75 6-6-6-6"/></svg></a></li>
+          </ul>
+          <a class="gnb-family__promo" href="https://www.itall.com/contents/mentorings">
+            <span>명문대 타이틀을 수익과 커리어로 전환하는 선택</span>
+            <b>명문대 멘토(CA) 모집중</b>
+          </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <nav aria-label="주 메뉴">
+      <ul class="gnb__menu">
+        <li>
+          <a class="gnb__link" href="https://www.itall.com/immersion/system">몰입공부 시스템</a>
+          <div class="gnb__sub">
+            <ul>
+            <li><a href="https://www.itall.com/immersion/system">몰입공부 시스템</a></li>
+            <li><a href="https://www.itall.com/immersion/space">공간/생활</a></li>
+            <li><a href="https://www.itall.com/immersion/study">학습/입시/콘텐츠</a></li>
+            <li><a href="https://www.itall.com/immersion/billboard">빌보드/부트캠프</a></li>
+            <li><a href="https://www.itall.com/immersion/ai">티처스/잇생부</a></li>
+            <li><a href="https://www.itall.com/immersion/admission-2028">2028 입시정보</a></li>
+            </ul>
+          </div>
+        </li>
+        <li>
+          <a class="gnb__link" href="https://www.itall.com/direct-center"><span class="gnb__shine">직영 센터/캠프</span></a>
+        </li>
+        <li>
+          <a class="gnb__link" href="https://www.itall.com/recruit">모집안내</a>
+          <div class="gnb__sub">
+            <ul>
+            <li><a href="https://www.itall.com/recruit/2027_winter">스파르타/몰입관 윈터스쿨<span class="gnb__badge">모집중</span></a></li>
+            <li><a href="https://www.itall.com/recruit/2027_Bansu">스파르타/몰입관 반수반<span class="gnb__badge">마감임박</span></a></li>
+            <li><a href="https://www.itall.com/recruit/highschool-final-exam-pass">스파르타/몰입관 고등 기말고사패스<span class="gnb__badge">모집중</span></a></li>
+            <li><a href="https://www.itall.com/recruit/high_immersion">스파르타/몰입관 고등 몰입 관리반<span class="gnb__badge">상시모집</span></a></li>
+            <li><a href="https://dormitory.itall.com/recruit/2027_winter">기숙 윈터스쿨<span class="gnb__badge gnb__badge--dorm">모집중</span></a></li>
+            <li><a href="https://dormitory.itall.com/recruit/2027-jaesu">기숙 재수정규반<span class="gnb__badge gnb__badge--dorm">대기접수</span></a></li>
+            </ul>
+          </div>
+        </li>
+        <li>
+          <a class="gnb__link" href="https://www.itall.com/glory_honor">입시 결과</a>
+          <div class="gnb__sub">
+            <ul>
+            <li><a href="https://www.itall.com/glory_honor">입시 결과</a></li>
+            <li><a href="https://www.itall.com/glory_honor/perfect-story">수능 만점자 스토리<span class="gnb__badge">NEW</span></a></li>
+            <li><a href="https://www.itall.com/glory_honor/passing-story">합격 수기</a></li>
+            </ul>
+          </div>
+        </li>
+        <li>
+          <a class="gnb__link" href="https://www.itall.com/scholarship">장학</a>
+          <div class="gnb__sub">
+            <ul>
+            <li><a href="https://www.itall.com/scholarship?tab=allkey">올키 장학</a></li>
+            <li><a href="https://www.itall.com/scholarship?tab=foundation">백태규백다애 장학회</a></li>
+            <li><a href="https://www.itall.com/scholarship?tab=principal-recommendation">원장추천 특별장학</a></li>
+            </ul>
+          </div>
+        </li>
+        <li>
+          <a class="gnb__link" href="https://www.itall.com/customer-service">고객센터</a>
+          <div class="gnb__sub">
+            <ul>
+            <li><a href="https://www.itall.com/customer-service?tab=faq">자주 하는 질문</a></li>
+            <li><a href="https://www.itall.com/customer-service?tab=online-consultant">온라인 상담</a></li>
+            <li><a href="https://www.itall.com/customer-service?tab=story">잇올 스토리</a></li>
+            <li><a href="https://www.itall.com/customer-service?tab=bamboo">잇올 대나무숲</a></li>
+            <li><a href="https://www.itall.com/customer-service?tab=notice">공지사항</a></li>
+            </ul>
+          </div>
+        </li>
+        <li>
+          <a class="gnb__link" href="https://www.itall.com/contents">콘텐츠</a>
+        </li>
+        <li>
+          <a class="gnb__link" href="https://www.itall.com/events">이벤트</a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="gnb__util">
+      <span class="gnb__dday">수능 <span class="js-dday">D-43</span></span>
+      <span class="gnb__util-box">의장 직통메일</span>
+    </div>
+  </header>
+
+  <div class="gnb-bar">
+    <div class="gnb-bar__brand">
+      <a href="https://www.itall.com/"><img src="assets/gnb/itall_logo.svg" width="100" height="18" alt="잇올 스파르타"></a>
+      <button class="gnb-bar__family js-sheet-open" type="button" aria-label="패밀리 사이트" aria-haspopup="dialog" aria-controls="gnb-sheet"><img src="assets/gnb/ico_dropdown.svg" width="16" height="16" alt=""></button>
+    </div>
+    <div class="gnb-bar__util">
+      <span class="gnb-bar__box">의장 직통메일</span>
+      <button class="gnb-bar__menu js-menu-open" type="button" aria-label="전체 메뉴 열기" aria-expanded="false" aria-controls="gnb-m"><img src="assets/gnb/ico_menu.svg" width="24" height="24" alt=""></button>
+    </div>
+  </div>
+</div>
+
+<div class="gnb-m gnb-m--sparta" id="gnb-m" role="dialog" aria-modal="true" aria-label="전체 메뉴" hidden>
+  <div class="gnb-m__top">
+    <a class="gnb-m__home" href="https://www.itall.com/"><img src="assets/gnb/ico_home.svg" width="28" height="28" alt="홈"></a>
+    <div class="gnb-m__util">
+      <span class="gnb__dday">수능 <span class="js-dday">D-43</span></span>
+      <span class="gnb-bar__box">의장 직통메일</span>
+      <button class="gnb-m__close js-menu-close" type="button" aria-label="전체 메뉴 닫기"><img src="assets/gnb/ico_close_new.svg" width="24" height="24" alt=""></button>
+    </div>
+  </div>
+  <div class="gnb-m__body">
+      <p class="gnb-m__title">꿈이 모두 이루어지는 공간<span>잇올 스파르타</span></p>
+      <div class="gnb-m__pair">
+        <a class="gnb-m__btn gnb-m__btn--dark" href="https://www.itall.com/contents">콘텐츠</a>
+        <a class="gnb-m__btn gnb-m__btn--dark" href="https://www.itall.com/events">이벤트/혜택</a>
+      </div>
+      <div class="gnb-m__stack">
+        <a class="gnb-m__btn gnb-m__btn--line" href="https://onlinebooks.co.kr/books/itall_sparta/#p=1">잇올 한눈에 보기 <em>잇올 매뉴얼 e-Book</em></a>
+        <a class="gnb-m__btn gnb-m__btn--line" href="https://onlinebooks.co.kr/books/csjg/#p=1">잇올 <em>합격수기 공모전 당선작</em> 확인하기</a>
+      </div>
+    <ul class="gnb-m__list">
+      <li class="gnb-m__item">
+        <div class="gnb-m__row">
+          <a class="gnb-m__label" href="https://www.itall.com/immersion/system">몰입공부 시스템</a>
+          <button class="gnb-m__toggle" type="button" aria-expanded="false" aria-controls="gnb-m-sub-0" aria-label="몰입공부 시스템 하위 메뉴"><img src="assets/gnb/ico_arrow_down_new.svg" width="24" height="24" alt=""></button>
+        </div>
+        <ul class="gnb-m__sub" id="gnb-m-sub-0" hidden>
+            <li><a href="https://www.itall.com/immersion/system"><span>몰입공부 시스템</span></a></li>
+            <li><a href="https://www.itall.com/immersion/space"><span>공간/생활</span></a></li>
+            <li><a href="https://www.itall.com/immersion/study"><span>학습/입시/콘텐츠</span></a></li>
+            <li><a href="https://www.itall.com/immersion/billboard"><span>빌보드/부트캠프</span></a></li>
+            <li><a href="https://www.itall.com/immersion/ai"><span>티처스/잇생부</span></a></li>
+            <li><a href="https://www.itall.com/immersion/admission-2028"><span>2028 입시정보</span></a></li>
+        </ul>
+      </li>
+      <li class="gnb-m__item">
+        <div class="gnb-m__row"><a class="gnb-m__label" href="https://www.itall.com/direct-center">직영 센터/캠프</a></div>
+      </li>
+      <li class="gnb-m__item">
+        <div class="gnb-m__row">
+          <a class="gnb-m__label" href="https://www.itall.com/recruit">모집안내</a>
+          <button class="gnb-m__toggle" type="button" aria-expanded="false" aria-controls="gnb-m-sub-2" aria-label="모집안내 하위 메뉴"><img src="assets/gnb/ico_arrow_down_new.svg" width="24" height="24" alt=""></button>
+        </div>
+        <ul class="gnb-m__sub" id="gnb-m-sub-2" hidden>
+            <li><a href="https://www.itall.com/recruit/2027_winter"><span>스파르타/몰입관 윈터스쿨</span><span class="gnb-m__badge">모집중</span></a></li>
+            <li><a href="https://www.itall.com/recruit/2027_Bansu"><span>스파르타/몰입관 반수반</span><span class="gnb-m__badge">마감임박</span></a></li>
+            <li><a href="https://www.itall.com/recruit/highschool-final-exam-pass"><span>스파르타/몰입관 고등 기말고사패스</span><span class="gnb-m__badge">모집중</span></a></li>
+            <li><a href="https://www.itall.com/recruit/high_immersion"><span>스파르타/몰입관 고등 몰입 관리반</span><span class="gnb-m__badge">상시모집</span></a></li>
+            <li><a href="https://dormitory.itall.com/recruit/2027_winter"><span>기숙 윈터스쿨</span><span class="gnb-m__badge gnb-m__badge--dorm">모집중</span></a></li>
+            <li><a href="https://dormitory.itall.com/recruit/2027-jaesu"><span>기숙 재수정규반</span><span class="gnb-m__badge gnb-m__badge--dorm">대기접수</span></a></li>
+        </ul>
+      </li>
+      <li class="gnb-m__item">
+        <div class="gnb-m__row">
+          <a class="gnb-m__label" href="https://www.itall.com/glory_honor">입시 결과</a>
+          <button class="gnb-m__toggle" type="button" aria-expanded="false" aria-controls="gnb-m-sub-3" aria-label="입시 결과 하위 메뉴"><img src="assets/gnb/ico_arrow_down_new.svg" width="24" height="24" alt=""></button>
+        </div>
+        <ul class="gnb-m__sub" id="gnb-m-sub-3" hidden>
+            <li><a href="https://www.itall.com/glory_honor"><span>입시 결과</span></a></li>
+            <li><a href="https://www.itall.com/glory_honor/perfect-story"><span>수능 만점자 스토리</span><span class="gnb-m__badge">NEW</span></a></li>
+            <li><a href="https://www.itall.com/glory_honor/passing-story"><span>합격 수기</span></a></li>
+        </ul>
+      </li>
+      <li class="gnb-m__item">
+        <div class="gnb-m__row">
+          <a class="gnb-m__label" href="https://www.itall.com/scholarship">장학</a>
+          <button class="gnb-m__toggle" type="button" aria-expanded="false" aria-controls="gnb-m-sub-4" aria-label="장학 하위 메뉴"><img src="assets/gnb/ico_arrow_down_new.svg" width="24" height="24" alt=""></button>
+        </div>
+        <ul class="gnb-m__sub" id="gnb-m-sub-4" hidden>
+            <li><a href="https://www.itall.com/scholarship?tab=allkey"><span>올키 장학</span></a></li>
+            <li><a href="https://www.itall.com/scholarship?tab=foundation"><span>백태규백다애 장학회</span></a></li>
+            <li><a href="https://www.itall.com/scholarship?tab=principal-recommendation"><span>원장추천 특별장학</span></a></li>
+        </ul>
+      </li>
+      <li class="gnb-m__item">
+        <div class="gnb-m__row">
+          <a class="gnb-m__label" href="https://www.itall.com/customer-service">고객센터</a>
+          <button class="gnb-m__toggle" type="button" aria-expanded="false" aria-controls="gnb-m-sub-5" aria-label="고객센터 하위 메뉴"><img src="assets/gnb/ico_arrow_down_new.svg" width="24" height="24" alt=""></button>
+        </div>
+        <ul class="gnb-m__sub" id="gnb-m-sub-5" hidden>
+            <li><a href="https://www.itall.com/customer-service?tab=faq"><span>자주 하는 질문</span></a></li>
+            <li><a href="https://www.itall.com/customer-service?tab=online-consultant"><span>온라인 상담</span></a></li>
+            <li><a href="https://www.itall.com/customer-service?tab=story"><span>잇올 스토리</span></a></li>
+            <li><a href="https://www.itall.com/customer-service?tab=bamboo"><span>잇올 대나무숲</span></a></li>
+            <li><a href="https://www.itall.com/customer-service?tab=notice"><span>공지사항</span></a></li>
+        </ul>
+      </li>
+      <li class="gnb-m__item">
+        <div class="gnb-m__row"><a class="gnb-m__label" href="https://www.itall.com/contents">콘텐츠</a></div>
+      </li>
+      <li class="gnb-m__item">
+        <div class="gnb-m__row"><a class="gnb-m__label" href="https://www.itall.com/events">이벤트</a></div>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<div class="gnb-sheet" id="gnb-sheet" role="dialog" aria-modal="true" aria-labelledby="gnb-sheet-title" hidden>
+  <div class="gnb-sheet__dim js-sheet-close"></div>
+  <div class="gnb-sheet__panel">
+    <p class="gnb-sheet__title" id="gnb-sheet-title">어떤 사이트로 이동할까요?</p>
+    <div class="gnb-family gnb-family--sheet">
+          <ul class="gnb-family__list">
+            <li><a class="gnb-family__link" href="https://www.itall.com/"><span class="gnb-family__brand"><img src="assets/gnb/family-sparta.svg" width="89" height="16" alt="잇올 스파르타"><span>몰입의 기준을 세우다</span></span><svg width="6" height="12" viewBox="0 0 8 14" fill="none" stroke="#222" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m.75 12.75 6-6-6-6"/></svg></a></li>
+            <li><a class="gnb-family__link" href="https://www.itall.com/immersion-camp"><span class="gnb-family__brand"><img src="assets/gnb/family-study-cafe.svg" width="75" height="16" alt="잇올 몰입관"><span>몰입의 경험을 최적화하다</span></span><svg width="6" height="12" viewBox="0 0 8 14" fill="none" stroke="#222" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m.75 12.75 6-6-6-6"/></svg></a></li>
+            <li><a class="gnb-family__link" href="https://dormitory.itall.com"><span class="gnb-family__brand"><img src="assets/gnb/family-dormitory.svg" width="87" height="16" alt="잇올 기숙학원"><span>몰입의 일상을 완성하다</span></span><svg width="6" height="12" viewBox="0 0 8 14" fill="none" stroke="#222" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m.75 12.75 6-6-6-6"/></svg></a></li>
+          </ul>
+          <a class="gnb-family__promo" href="https://www.itall.com/contents/mentorings">
+            <span>명문대 타이틀을 수익과 커리어로 전환하는 선택</span>
+            <b>명문대 멘토(CA) 모집중</b>
+          </a>
+    </div>
+  </div>
+</div>
+
+<!-- 맨 위로 — GNB와 함께 공용 (스크롤 300px 이후 노출) -->
+<button class="gnb-top" type="button" aria-label="맨 위로 이동"><img src="assets/gnb/ic_scroll_up.svg" width="40" height="40" alt=""></button>
+
+<script>
+  /* GNB — 수능 D-day · 모바일 메뉴 · 아코디언 · 패밀리 사이트 바텀시트 */
+  (function () {
+    'use strict';
+    var d = Math.round((new Date(2027, 10, 18) - new Date(new Date().toDateString())) / 864e5);
+    document.querySelectorAll('.js-dday').forEach(function (el) { el.textContent = d > 0 ? 'D-' + d : 'D-DAY'; });
+
+    var root = document.documentElement;
+    var menu = document.getElementById('gnb-m');
+    var sheet = document.getElementById('gnb-sheet');
+    var opener = null;
+    var openedAt = 0;
+
+    /* 레이어 열림/닫힘 알림 — 랜딩 KV 영상은 이 이벤트로 일시정지(모바일에서 영상 위 고정 레이어 깜빡임 방지) */
+    function notify(isOpen) { document.dispatchEvent(new CustomEvent('gnb:toggle', { detail: { open: isOpen } })); }
+
+    function open(layer, trigger) {
+      clearTimeout(layer._closeTimer);   /* 직전 닫기 타이머가 남아 있으면 다시 연 레이어를 숨기므로 취소 */
+      opener = trigger;
+      openedAt = Date.now();
+      layer.hidden = false;
+      root.classList.add('gnb-lock');
+      void layer.offsetWidth;
+      layer.classList.add('is-open');
+      if (trigger.hasAttribute('aria-expanded')) trigger.setAttribute('aria-expanded', 'true');
+      notify(true);
+      var first = layer.querySelector('a, button');
+      if (first) first.focus({ preventScroll: true });
+    }
+    function close(layer) {
+      layer.classList.remove('is-open');
+      root.classList.remove('gnb-lock');
+      var done = function () { layer.hidden = true; };
+      clearTimeout(layer._closeTimer);
+      if (layer === menu || window.matchMedia('(prefers-reduced-motion: reduce)').matches) done();   /* 전체 메뉴는 즉시 (실사이트 동일) */
+      else layer._closeTimer = setTimeout(done, 300);
+      notify(false);
+      if (opener) {
+        if (opener.hasAttribute('aria-expanded')) opener.setAttribute('aria-expanded', 'false');
+        opener.focus({ preventScroll: true });
+      }
+    }
+    /* ☰ 자리에 ✕가 겹쳐 있어 터치 직후 따라오는 탭(더블탭·고스트 클릭)이 바로 닫지 않게 */
+    function guarded(fn) { return function () { if (Date.now() - openedAt < 400) return; fn(); }; }
+
+    document.querySelector('.js-menu-open').addEventListener('click', function (e) { open(menu, e.currentTarget); });
+    menu.querySelector('.js-menu-close').addEventListener('click', guarded(function () { close(menu); }));
+    document.querySelector('.js-sheet-open').addEventListener('click', function (e) { open(sheet, e.currentTarget); });
+    sheet.querySelector('.js-sheet-close').addEventListener('click', guarded(function () { close(sheet); }));
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      if (!sheet.hidden) close(sheet); else if (!menu.hidden) close(menu);
+    });
+
+    menu.querySelectorAll('.gnb-m__toggle').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var sub = document.getElementById(btn.getAttribute('aria-controls'));
+        var expand = btn.getAttribute('aria-expanded') !== 'true';
+        btn.setAttribute('aria-expanded', String(expand));
+        sub.hidden = !expand;
+      });
+    });
+
+    /* 맨 위로 버튼 — 스크롤 300px 이후 노출 · 클릭 시 맨 위로 */
+    var topBtn = document.querySelector('.gnb-top');
+    if (topBtn) {
+      var onTop = function () { topBtn.classList.toggle('is-show', window.scrollY > 300); };
+      window.addEventListener('scroll', onTop, { passive: true });
+      onTop();
+      topBtn.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      });
+    }
+
+    /* PC로 넓어지면 모바일 레이어 정리 */
+    window.matchMedia('(min-width: 1024px)').addEventListener('change', function (mq) {
+      if (!mq.matches) return;
+      [menu, sheet].forEach(function (layer) { clearTimeout(layer._closeTimer); layer.classList.remove('is-open'); layer.hidden = true; });
+      root.classList.remove('gnb-lock');
+      notify(false);
+    });
+  })();
+</script>
+<!-- ============ /잇올 사이트 GNB ============ -->
+
+<header class="page-head" id="top">
+  <h1 class="page-head__title"><a class="page-head__back" href="https://www.itall.com/event" aria-label="이벤트로 돌아가기"><img src="assets/gnb/ico_arrow_back_red.svg" width="20" height="20" alt=""></a>만점기운! 돌려볼렛?</h1>
+  <nav class="crumb" aria-label="현재 위치">
+    <ol>
+      <li><a class="crumb__home" href="https://www.itall.com/main"><img src="assets/gnb/ico_breadcrumbs_home.svg" width="20" height="20" alt="메인"></a></li>
+      <li><a href="https://www.itall.com/event">이벤트</a></li>
+      <li aria-current="page">만점기운! 돌려볼렛?</li>
+    </ol>
+  </nav>
+</header>
+
+
+<div class="wrap">
+<main class="event">
+  <!-- KV -->
+  <section class="kv" aria-labelledby="kv-title">
+    <p class="kv__badge">잇올, 2027학년도 <em>수능 만점자</em><br class="mo"> 총 4명 중 <em>2명 배출!</em></p>
+    <div class="kv__copy">
+      <p class="kv__eyebrow"><em>최대 80만 원</em> 상당 <em>1개월 무료 이용권</em> 찬스</p>
+      <h2 id="kv-title"><img class="kv__title" src="assets/kv_title.png" width="1030" height="476" alt="만점기운! 돌려볼렛?"></h2>
+      <p class="kv__date"><span>12월 24일(목)</span><i aria-hidden="true"></i><span>1월 15일(금) 기간 한정</span></p>
+    </div>
+  </section>
+
+  <!-- 룰렛 · 참여 -->
+  <section class="spin brick" aria-labelledby="spin-title">
+    <img class="spin__lamp spin__lamp--l" src="assets/lantern_l.png" width="568" height="616" alt="" aria-hidden="true">
+    <img class="spin__lamp spin__lamp--r" src="assets/lantern_r.png" width="568" height="616" alt="" aria-hidden="true">
+    <div class="spin__inner">
+      <img class="spin__wheel" src="assets/roulette.png" width="1498" height="1498" alt="룰렛 경품: 1개월 무료 이용권, 교촌 허니콤보+콜라, 던킨 도너츠 6개입, 50% 할인권, 배스킨라빈스 파인트, 꽝, 20% 할인권, 메가MGC 아메리카노, 배민 3만 원">
+      <a class="cta" href="https://jgy-itall.github.io/itall/roulette-event-form/" target="_blank" rel="noopener"><span>입학 상담 신청하고 룰렛 돌리기</span></a>
+      <div class="notice">
+        <h2 class="notice__title" id="spin-title"><b>수능 만점자</b> 4명 중 <b>2명 배출 기념!</b><br>만점 기운 담은 룰렛, 잇올이 쏩니다.</h2>
+        <p class="notice__desc">이벤트 기간 동안 <b>입학 상담 신청 완료 시,<br class="mo"> 룰렛 1회</b> 즉시 제공!</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 경품 · 상세 -->
+  <section class="prizes brick" aria-label="경품 안내">
+    <div class="card">
+      <h2 class="chip">할인권</h2>
+      <div class="coupons">
+        <div class="coupon">
+          <div class="coupon__art coupon__art--lg">
+            <img src="assets/coupon_free.png" width="880" height="574" alt="잇올 스파르타·잇올 몰입관 1개월 무료 이용권">
+            <img class="coupon__badge" src="assets/badge_80.png" width="248" height="248" alt="최대 80만 원 상당">
+          </div>
+          <div class="prize"><p class="prize__name">잇올 스파르타/몰입관<br>1개월 무료 이용권</p><span class="prize__count">10명</span></div>
+        </div>
+        <div class="coupons__row">
+          <div class="coupon">
+            <div class="coupon__art coupon__art--sm">
+              <img src="assets/coupon_50.png" width="640" height="418" alt="잇올 스파르타·잇올 몰입관 1개월 50% 할인권" loading="lazy">
+              <img class="coupon__badge" src="assets/badge_50.png" width="180" height="180" alt="50% 할인" loading="lazy">
+            </div>
+            <div class="prize"><p class="prize__name">잇올 스파르타/몰입관<br>1개월 50% 할인권</p><span class="prize__count">20명</span></div>
+          </div>
+          <div class="coupon">
+            <div class="coupon__art coupon__art--sm">
+              <img src="assets/coupon_20.png" width="640" height="418" alt="잇올 스파르타·잇올 몰입관 1개월 20% 할인권" loading="lazy">
+              <img class="coupon__badge" src="assets/badge_20.png" width="180" height="180" alt="20% 할인" loading="lazy">
+            </div>
+            <div class="prize"><p class="prize__name">잇올 스파르타/몰입관<br>1개월 20% 할인권</p><span class="prize__count">30명</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card card--gift">
+      <h2 class="chip">기프티콘</h2>
+      <div class="gifts">
+        <div class="gifts__row gifts__row--2">
+          <div class="gift"><img class="gift__img--lg" src="assets/gift_baemin.png" width="528" height="344" alt="배달의민족 3만 원권" loading="lazy"><div class="prize"><p class="prize__name">배달의민족<br>3만 원권</p><span class="prize__count">3명</span></div></div>
+          <div class="gift"><img class="gift__img--lg" src="assets/gift_kyochon.png" width="528" height="344" alt="교촌 허니콤보와 콜라 1.25L" loading="lazy"><div class="prize"><p class="prize__name">교촌 허니콤보<br>+ 콜라1.25L</p><span class="prize__count">2명</span></div></div>
+        </div>
+        <div class="gifts__row gifts__row--3">
+          <div class="gift"><img class="gift__img--sm" src="assets/gift_dunkin.png" width="496" height="324" alt="던킨 도너츠 6개입" loading="lazy"><div class="prize"><p class="prize__name">던킨 도너츠<br>6개입</p><span class="prize__count">7명</span></div></div>
+          <div class="gift"><img class="gift__img--sm" src="assets/gift_br.png" width="496" height="324" alt="배스킨라빈스 파인트" loading="lazy"><div class="prize"><p class="prize__name">배스킨라빈스<br>파인트</p><span class="prize__count">10명</span></div></div>
+          <div class="gift"><img class="gift__img--sm" src="assets/gift_mega.png" width="496" height="324" alt="메가MGC 아메리카노" loading="lazy"><div class="prize"><p class="prize__name">메가MGC<br>아메리카노</p><span class="prize__count">106명</span></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="info">
+      <div class="detail">
+        <h2 class="detail__title">이벤트 상세 정보</h2>
+        <dl class="detail__list">
+          <div class="detail__row"><dt class="label">대상</dt><dd class="detail__body"><span>이벤트 기간 동안 입학 상담을 홈페이지에서 신청한 학생/학부모</span><small>(최초 신청 1회 기준)</small></dd></div>
+          <div class="detail__row detail__row--mid"><dt class="label">기간</dt><dd class="detail__body">2026. 12. 24(목) ~ 2027. 01. 15(금)</dd></div>
+          <div class="detail__row"><dt class="label">경품</dt><dd class="detail__body">
+            <span>잇올 스파르타/몰입관 1개월 무료 이용권 (10명)</span>
+            <span>잇올 스파르타/몰입관 1개월 50% 할인권 (20명)</span>
+            <span>잇올 스파르타/몰입관 1개월 20% 할인권 (30명)</span>
+            <span>배달의 민족 3만 원권 (3명)</span>
+            <span>교촌 허니콤보+콜라1.25L (2명)</span>
+            <span>던킨 도너츠 6개입 (7명)</span>
+            <span>배스킨라빈스 파인트 (10명)</span>
+            <span>메가MGC 아메리카노 (106명)</span>
+          </dd></div>
+          <div class="detail__row"><dt class="label">참여 방법</dt><dd class="detail__body">
+            <span>잇올 스파르타/몰입관 재수정규반 입학 상담 신청 완료</span>
+            <span class="steps"><img src="assets/arrow.svg" width="16" height="20" alt=""><span>룰렛 1회 참여</span><img src="assets/arrow.svg" width="16" height="20" alt=""><span>당첨 혜택 즉시 확인</span></span>
+          </dd></div>
+        </dl>
+      </div>
+      <div class="caution">
+        <h2 class="label">이벤트 유의사항</h2>
+        <ul class="caution__list">
+          <li>본 이벤트는 홈페이지에서 이벤트 기간 동안 입학 상담을 신청한 학생/학부모를 대상으로 합니다.</li>
+          <li>룰렛 참여는 이름+전화번호 기준 1회로 제한됩니다. (센터/캠프 변경 및 중복 신청 포함)</li>
+          <li>경품은 확률 추첨(랜덤)으로 제공되며, 일자별 한정 수량으로 운영됩니다.</li>
+          <li>혜택은 장학/타 프로모션/기타 혜택과 중복 적용 불가합니다. (단, 혜택 중 더 유리한 것으로 적용 가능)</li>
+          <li>기존 재원생은 이벤트 대상에서 제외됩니다.</li>
+          <li>무료 이용권/할인권 당첨자는 당첨 후 영업일 기준 7일 이내 등원 및 <br class="pc">잇올 스파르타/몰입관 2027 윈터스쿨, 2028 재수우선선발반, 2028 재수정규반 등록 시 사용 가능합니다.</li>
+          <li>기프티콘은 2027. 01. 22(금) 당첨자 상담 신청 시 기입한 전화번호로 일괄 발송됩니다.</li>
+          <li>휴대폰 번호 오기입, 수신 불가 등 고객 부주의로 인한 불이익은 당사에서 책임지지 않으며, <br class="pc">기프티콘이 정상적으로 발송된 이후에는 재발송이 불가합니다.</li>
+          <li>기프티콘 발신번호(1588-6474)가 스팸으로 등록되어 있는 경우 경품을 수신하지 못할 수 있으니, <br class="pc">반드시 스팸 등록을 해제해 주시기 바랍니다.</li>
+          <li>기프티콘은 유효기간 내 사용해야 하며, 유효기간 만료 시 재발송 및 기간 연장은 불가합니다.</li>
+          <li>본 이벤트의 운영 기간, 경품 발송 일정 및 운영 방식은 당사 사정에 따라 변경될 수 있습니다.</li>
+          <li>경품은 타인에게 양도하거나 현금으로 교환할 수 없으며, 재고 상황에 따라 별도의 고지 없이 동등한 가치의 다른 상품으로 대체될 수 있습니다.</li>
+          <li>기타 문의는 홈페이지 하단 고객센터로 연락 바랍니다.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+</div>
+
+<footer class="site-foot">
+  <div class="site-foot__in">
+    <div class="site-foot__top">
+      <div>
+        <p class="site-foot__label">고객센터</p>
+        <a class="site-foot__tel" href="tel:1599-6289">1599-6289</a>
+        <div class="site-foot__hours">
+          <p>전화상담: 월~금 09:00~21:00 / 토~일 09:00~18:00</p>
+          <p>카톡상담: 월~금 09:00~21:00 / 토~일 09:00~18:00</p>
+        </div>
+      </div>
+      <div class="site-foot__side">
+        <div class="site-foot__cta">
+          <a class="site-foot__btn" href="https://www.itall.com/customer-service/online-consultation" target="_blank" rel="noopener"><img src="assets/footer/ico_online_w.svg" width="20" height="20" alt="">온라인 상담</a>
+          <a class="site-foot__btn" href="https://pf.kakao.com/_xjxgnvd/chat" target="_blank" rel="noopener"><img src="assets/footer/ico_kakao_w.svg" width="20" height="20" alt="">카카오톡 상담</a>
+        </div>
+        <ul class="site-foot__sns" aria-label="잇올 SNS">
+          <li><a href="https://pf.kakao.com/_xjxgnvd" target="_blank" rel="noopener"><img src="assets/footer/ico_kakao_filled_w.svg" width="36" height="36" alt="카카오톡 채널" loading="lazy"></a></li>
+          <li><a href="https://www.youtube.com/channel/UCvI9xPW4lcEtcsgxkRe16Uw/featured" target="_blank" rel="noopener"><img src="assets/footer/ico_youtube_filled_w.svg" width="36" height="36" alt="유튜브" loading="lazy"></a></li>
+          <li><a href="https://blog.naver.com/yachtroths" target="_blank" rel="noopener"><img src="assets/footer/ico_blog_filled_w.svg" width="36" height="36" alt="네이버 블로그" loading="lazy"></a></li>
+          <li><a href="https://www.instagram.com/itall_sparta/" target="_blank" rel="noopener"><img src="assets/footer/ico_instagram_filled_w.svg" width="36" height="36" alt="인스타그램" loading="lazy"></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="site-foot__mid">
+      <img class="site-foot__logo" src="assets/footer/itall_logo_primary_reverse.svg" width="88" height="46" alt="잇올 스파르타" loading="lazy">
+      <div class="family">
+        <button class="family__btn" type="button" aria-expanded="false" aria-controls="family-list">Family Site<img src="assets/footer/ico_arrow_down_w.svg" width="16" height="16" alt=""></button>
+        <ul class="family__list" id="family-list" hidden>
+          <li><a href="https://www.itallcorp.com" target="_blank" rel="noopener">(주) 잇올</a></li>
+          <li><a href="https://www.itall.com/immersion-camp" target="_blank" rel="noopener">잇올 몰입관</a></li>
+          <li><a href="https://dormitory.itall.com" target="_blank" rel="noopener">잇올 기숙학원</a></li>
+          <li><a href="https://lab.itall.com" target="_blank" rel="noopener">잇올 랩</a></li>
+          <li><a href="https://smartstore.naver.com/palett" target="_blank" rel="noopener">잇올 팔레트</a></li>
+        </ul>
+      </div>
+    </div>
+    <ul class="site-foot__links">
+      <li><a href="https://www.itallcorp.com" target="_blank" rel="noopener">회사소개</a></li>
+      <li><a href="https://www.itall.com/service-policy?tab=terms" target="_blank" rel="noopener">이용약관</a></li>
+      <li><a href="https://www.itall.com/service-policy?tab=privacy" target="_blank" rel="noopener">개인정보 처리방침</a></li>
+    </ul>
+    <div class="site-foot__info">
+      <p class="row"><span>(주)잇올</span><i>|</i><span>대표이사 의장 백태규</span><i>|</i><span>e-mail: <a href="mailto:itall@itall.com">itall@itall.com</a></span></p>
+      <p class="row"><span>개인정보보호책임자: 최보서</span><i>|</i><span>대표번호 <a href="tel:1599-6289">1599-6289</a></span><i class="pc">|</i><span class="site-foot__br">주소: 서울시 서초구 사임당로 143 크로스타워 5층(서초동)</span></p>
+      <p class="row"><span>사업자등록 번호 740-86-00102</span><i class="pc">|</i><span class="site-foot__br">학원설립·운영등록번호:</span>
+        <span class="site-foot__br">제13269호 잇올스파르타원격학원<a class="site-foot__fee" href="https://dc0abxddhy2pa.cloudfront.net/SPARTA/COMMON/Anonymous/2025_952e2ef607c04307b2835f38d07eae99" target="_blank" rel="noopener">교습비 안내</a>,</span>
+        <span class="site-foot__br">제13259호 잇올랩(LAB)입시전략연구소학원<a class="site-foot__fee" href="https://dc0abxddhy2pa.cloudfront.net/SPARTA/COMMON/Anonymous/2025_09f4c89d841d44e4a9781bb1d4186489" target="_blank" rel="noopener">교습비 안내</a></span></p>
+    </div>
+    <p class="site-foot__copy">Copyright @ itall corp. All Rights Reserved.</p>
+  </div>
+</footer>
+<script>
+  /* 푸터 Family Site 드롭다운 */
+  (function () {
+    'use strict';
+    var btn = document.querySelector('.family__btn');
+    var list = document.getElementById('family-list');
+    if (!btn || !list) return;
+    function set(open) { btn.setAttribute('aria-expanded', String(open)); list.hidden = !open; }
+    btn.addEventListener('click', function (e) { e.stopPropagation(); set(list.hidden); });
+    document.addEventListener('click', function (e) { if (!list.hidden && !list.contains(e.target)) set(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !list.hidden) { set(false); btn.focus(); } });
+  })();
+</script>
+</body>
+</html>
