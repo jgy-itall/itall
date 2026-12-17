@@ -205,6 +205,7 @@
       transition: opacity .2s ease, background-color .2s ease;
     }
     .btn--primary { background: var(--text-strong); color: #fff; }
+    .btn--red { background: #ca0b14; }   /* semantic/primary/strong — 신청 접수 완료(dev) 화면 */
     .btn--outline { background: #fff; border: 1px solid var(--text-assist); color: var(--text-normal); }   /* Figma 6191:727 기준: 테두리 #bebfc1 · 글자 본문색 */
     .btn--on-dark.btn--primary { background: #fff; color: var(--text-strong); }
     .btn--on-dark.btn--outline { background: transparent; border-color: #fff; color: #fff; }
@@ -249,7 +250,7 @@
 
     /* ===== 이벤트 (보라 → 벽돌) 영역 ===== */
     .event { position: relative; flex: 1; background: var(--brick) url("assets/brick.png") center top / 100% auto repeat-y; }
-    .kv { position: relative; height: 343px; overflow: hidden; background: #0b0a12 url("assets/kv_sky.png") center top / 390px 343px no-repeat; } /* 복주머니 제외 · Figma 6121:2544 */
+    .kv { position: relative; height: 363px; overflow: hidden; background: #0b0a12 url("assets/kv_sky_v2.png") center top / 390px 363px no-repeat; } /* 불꽃놀이·눈 띠 포함 · Figma 6428:5723 */
     .kv__text { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; padding-top: 40px; text-align: center; color: #fff; }
     .kv__title { width: 309.5px; height: 138.6px; margin-top: 8px; object-fit: fill; transform: translateX(3px); } /* 그림 오른쪽 투명 여백(515 중 9px)만큼 보정 → 글자 덩어리 가운데 정렬 */
     .kv__badge { margin-top: 20px; padding: 6px 16px; border-radius: 999px; background: #fff; color: var(--badge-text); }
@@ -285,7 +286,7 @@
     @keyframes pop { from { opacity: 0; transform: translateY(16px) scale(.9); } to { opacity: 1; transform: none; } }
     @keyframes bounce { from { opacity: 0; transform: scale(.6) rotate(-6deg); } to { opacity: 1; transform: none; } }
     @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
-    .glass { display: flex; flex-direction: column; gap: 8px; align-self: stretch; padding: 20px 16px; border-radius: 16px; background: rgba(0,0,0,.5); color: #fff; text-align: center; }
+    .glass { display: flex; flex-direction: column; gap: 8px; align-self: stretch; padding: 20px 16px; border: 2px solid #ffd768; border-radius: 16px; background: rgba(0,0,0,.8); color: #fff; text-align: center; }   /* Figma 6428:5749 */
     .agree { display: flex; flex-direction: column; gap: 12px; align-self: stretch; color: #fff; }
     .agree__row { display: flex; align-items: flex-start; gap: 8px; }
     .agree__row label { display: flex; flex: 1; align-items: flex-start; gap: 8px; cursor: pointer; }
@@ -462,7 +463,19 @@
       .rc-panels { position: static; width: 100%; gap: 0; }
       .rc-panel { width: 100%; height: auto; border-radius: 0; }
     }
+
+    /* 룰렛 버튼 위 Click! 말풍선 — 위아래로 통통 */
+    .btns--hint, .btns--spin { position: relative; }
+    .btns--spin .click-hint--spin { top: -16px; left: auto; right: -8px; margin-left: 0; }   /* 룰렛 돌리기 버튼 오른쪽 위 · Figma 6511:711 */
+    .roulette.is-spinning ~ .consent-card .click-hint, .btns--spin:has(.btn:disabled) .click-hint { opacity: 0; transition: opacity .2s ease; }
+    .btns--hint .btn { height: 40px; padding: 8px 16px; border-radius: 9999px; font-weight: 600; gap: 8px; }   /* 시안 6428:5896: 높이 40 알약 · SemiBold 16 */
+    .btns--hint .btn img { width: 24px; height: 24px; flex: none; }
+    .click-hint { position: absolute; z-index: 2; top: -28px; left: 50%; width: 80px; margin-left: -40px; display: inline-flex; align-items: center; justify-content: center; height: 32px; padding: 4px 20px; border-radius: 100px; background: var(--text-strong, #0d0f14); color: #fff; font-size: 15px; font-weight: 600; line-height: 1.625; letter-spacing: .0096em; white-space: nowrap; pointer-events: none;
+      animation: clickBounce 1.2s cubic-bezier(.45, 0, .55, 1) infinite; }
+    .click-hint::after { content: ""; position: absolute; left: 50%; top: calc(100% - 1px); transform: translateX(-50%); border: 7px solid transparent; border-top: 7px solid var(--text-strong, #0d0f14); border-bottom: 0; }
+    @keyframes clickBounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
     @media (prefers-reduced-motion: reduce) {
+      .click-hint { animation: none; }
       *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
     }
   </style>
@@ -533,8 +546,9 @@
                 <p class="t-body1m">월~금 09:00~21:00&nbsp; 토~일 09:00~18:00</p>
               </div>
             </div>
-            <div class="btns">
-              <button type="button" class="btn btn--primary" id="joinBtn">룰렛 이벤트 참가하기</button>
+            <div class="btns btns--hint">
+              <span class="click-hint" aria-hidden="true">Click!</span>
+              <button type="button" class="btn btn--primary btn--red" id="joinBtn">수능 만점 룰렛 이벤트 참여하기<img src="assets/ic_arrow_up_right.svg" width="24" height="24" alt=""></button>
               <button type="button" class="btn btn--outline" data-go="reserve">처음으로 돌아가기</button>
             </div>
           </div>
@@ -562,8 +576,7 @@
               <p class="kv__badge t-label1sb">잇올, 2027학년도 <em>수능 만점자</em> 총 4명 중 <em>2명 배출!</em></p>
             </div>
           </div>
-          <img class="snow" src="assets/snow_v2.png" width="390" height="43" alt="" aria-hidden="true">
-          <div class="event__body">
+                    <div class="event__body">
             <div class="roulette" id="roulette" role="img" aria-label="룰렛 — 1개월 무료 이용권, 50% 할인권, 20% 할인권, 배민 3만 원, 교촌 허니콤보, 던킨 도너츠, 배스킨라빈스 파인트, 메가MGC 아메리카노, 꽝">
               <span class="roulette__stage">
                 <span class="roulette__shadow" aria-hidden="true"></span>
@@ -592,8 +605,9 @@
                   <span class="t-label1m">보호자(법정대리인)인 본인은 학생의 개인정보<br>수집 및 이용에 동의합니다.</span></label>
               </div>
             </div>
-            <div class="btns">
-              <button type="button" class="btn btn--primary" id="spinBtn">룰렛 돌리기</button>
+            <div class="btns btns--spin">
+              <span class="click-hint click-hint--spin" aria-hidden="true">Click!</span>
+              <button type="button" class="btn btn--primary btn--red" id="spinBtn">룰렛 돌리기</button>
               <button type="button" class="btn btn--outline" data-go="done" id="closeBtn">닫기</button>
             </div>
             </div><!-- /consent-card -->
@@ -761,7 +775,7 @@
   <!-- 리모컨 -->
   <aside class="rc-panel remote" aria-labelledby="rm-h">
     <div class="rc-head"><span class="rc-dot" aria-hidden="true"></span><h2 class="t-headline" id="rm-h">리모컨</h2></div>
-    <p class="rc-desc t-label2">[룰렛 이벤트 참가하기] 뒤 보여 줄 상황을 골라 보세요.</p>
+    <p class="rc-desc t-label2">[수능 만점 룰렛 이벤트 참여하기] 뒤 보여 줄 상황을 골라 보세요.</p>
     <div class="rc-group t-label1m">
       <p class="rc-label t-label2m">상황 (시나리오)</p>
       <div class="rc-choice" role="radiogroup" aria-label="상황">
@@ -965,7 +979,7 @@
     else setTimeout(go, 1000);                                                             // 기획안: 1초 뒤 이동 (회전 유지)
   });
 
-  /* [룰렛 이벤트 참가하기] — 이벤트 기간이 끝났으면 PASS 인증 없이 바로 종료 안내 */
+  /* [수능 만점 룰렛 이벤트 참여하기] — 이벤트 기간이 끝났으면 PASS 인증 없이 바로 종료 안내 */
   $('#joinBtn').addEventListener('click', function () {
     if (scenario() === 'ended') return renderNotice('ended');
     if (scenario() === 'landing') return show('roulette');   /* 랜딩 진입은 이미 PASS 인증 → 예약 완료 후 바로 룰렛 */
@@ -992,10 +1006,10 @@
 
   /* 상황별 화면 플로우 — 리모컨 상황과 연동 */
   var FLOWS = {
-    ok:      { steps: [['done','신청 접수 완료 및 랜딩페이지로 진입','go','[룰렛 이벤트 참가하기]'], ['pass','PASS 본인인증','go','인증 완료 · 참여 가능'], ['roulette','룰렛','go','[룰렛 돌리기] · 1초 뒤 이동'], ['result','당첨 결과','jump']] },
-    already: { steps: [['done','신청 접수 완료 및 랜딩페이지로 진입','go','[룰렛 이벤트 참가하기]'], ['pass','PASS 본인인증','go','인증 완료 · 참여 이력 있음'], ['already','이미 참여 안내','jump']] },
-    landing: { steps: [['pass','PASS 본인인증','go','인증 완료 · 입학상담 예약 없음'], ['blocked','참여 불가 안내','jump','[입학상담 예약하기]'], ['reserve','입학상담 예약','go','STEP 1~3 작성 · 제출'], ['done','신청 접수 완료','go','[룰렛 이벤트 참가하기] · 인증 완료 상태라 PASS 생략'], ['roulette','룰렛','go','[룰렛 돌리기] · 1초 뒤 이동'], ['result','당첨 결과','jump']], lead: '랜딩 페이지 [룰렛 이벤트 참여하기]' },
-    blocked: { steps: [['done','신청 접수 완료 및 랜딩페이지로 진입','go','[룰렛 이벤트 참가하기]'], ['pass','PASS 본인인증','go','인증 완료 · 예약 없음 또는 재원생'], ['blocked','참여 불가 안내','jump','[입학상담 예약하기]'], ['reserve','입학상담 예약','go']] },
+    ok:      { steps: [['done','신청 접수 완료 및 랜딩페이지로 진입','go','[수능 만점 룰렛 이벤트 참여하기]'], ['pass','PASS 본인인증','go','인증 완료 · 참여 가능'], ['roulette','룰렛','go','[룰렛 돌리기] · 1초 뒤 이동'], ['result','당첨 결과','jump']] },
+    already: { steps: [['done','신청 접수 완료 및 랜딩페이지로 진입','go','[수능 만점 룰렛 이벤트 참여하기]'], ['pass','PASS 본인인증','go','인증 완료 · 참여 이력 있음'], ['already','이미 참여 안내','jump']] },
+    landing: { steps: [['pass','PASS 본인인증','go','인증 완료 · 입학상담 예약 없음'], ['blocked','참여 불가 안내','jump','[입학상담 예약하기]'], ['reserve','입학상담 예약','go','STEP 1~3 작성 · 제출'], ['done','신청 접수 완료','go','[수능 만점 룰렛 이벤트 참여하기] · 인증 완료 상태라 PASS 생략'], ['roulette','룰렛','go','[룰렛 돌리기] · 1초 뒤 이동'], ['result','당첨 결과','jump']], lead: '랜딩 페이지 [룰렛 이벤트 참여하기]' },
+    blocked: { steps: [['done','신청 접수 완료 및 랜딩페이지로 진입','go','[수능 만점 룰렛 이벤트 참여하기]'], ['pass','PASS 본인인증','go','인증 완료 · 예약 없음 또는 재원생'], ['blocked','참여 불가 안내','jump','[입학상담 예약하기]'], ['reserve','입학상담 예약','go']] },
   };
   var curFlowKey = 'done';
   function renderFlow(sc) {
