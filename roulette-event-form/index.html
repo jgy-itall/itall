@@ -942,7 +942,7 @@
         if (stopAt) {                                          // 감속(ease-out) 후 정지 — 회전 테스트용
           var k = Math.max(0, 1 - (now - stopAt) / 1400);
           v = v * k * k;
-          if (k === 0 && Math.abs(pinAng) < 0.3 && Math.abs(pinVel) < 3) { spinning = false; $('#pin').style.transform = ''; $('#roulette').classList.remove('is-spinning'); return; }
+          if (k === 0 && Math.abs(pinAng) < 0.3 && Math.abs(pinVel) < 3) { spinning = false; $('#pin').style.transform = ''; $('#roulette').classList.remove('is-spinning'); spinUI(false); return; }
         }
         angle += v * dt;
       }
@@ -1113,6 +1113,15 @@
 
   /* 리모컨: 룰렛만 돌려 보기 — 결과로 넘어가지 않고 계속 회전, 다시 누르면 감속 정지 */
   var testing = false;
+  /* 회전 중 하단 화면 상태: 동의 체크 + [룰렛 돌리는 중…]·[닫기] 비활성 (실제 참여와 같은 모습) */
+  function spinUI(on) {
+    if (on) {
+      $('#agPrivacy').checked = true;
+      if (!$('#guardianRow').hidden) $('#agGuardian').checked = true;
+    }
+    $('#spinBtn').disabled = on; $('#spinBtn').textContent = on ? '룰렛 돌리는 중…' : '룰렛 돌리기';
+    $('#closeBtn').disabled = on;
+  }
   $('#spinTest').addEventListener('click', function () {
     var btn = this;
     if (!testing) {
@@ -1121,7 +1130,7 @@
       var top = r.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
       scroller.scrollTop = top - (scroller.clientHeight - r.offsetHeight) / 2;   // 원판이 화면 가운데 오도록
       cancelAnimationFrame(raf); spinning = true; testing = true;
-      r.classList.add('is-spinning'); spinLoop(performance.now());
+      r.classList.add('is-spinning'); spinLoop(performance.now()); spinUI(true);
       btn.textContent = '멈추기'; btn.setAttribute('aria-pressed', 'true');
     } else {
       testing = false; stopAt = performance.now();
