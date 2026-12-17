@@ -818,11 +818,11 @@
   'use strict';
 
   var PRIZES = [
-    { id: 'free',    type: 'coupon', title: '1개월 무료 혜택 당첨!',          short: '1개월 무료 이용권 당첨', img: 'assets/prize_free.png', alt: '잇올 스파르타·잇올 몰입관 1개월 무료 이용권',
+    { id: 'free',    type: 'coupon', title: '잇올 스파르타/몰입관\n1개월 무료 이용권 당첨!', short: '잇올 스파르타/몰입관 1개월\n무료 이용권 당첨', label: '1개월 무료 이용권', img: 'assets/prize_free.png', alt: '잇올 스파르타·잇올 몰입관 1개월 무료 이용권',
       desc: '입학상담 예약 시\n선택하신 센터/캠프에 한해 사용 가능해요.\n혜택 적용 방법은 익일 내로 유선 안내드려요.\n영업일 기준 7일 이내 등원 시 사용 가능해요.' },
-    { id: 'p50',     type: 'coupon', title: '50% 할인권 당첨!',               short: '50% 할인권 당첨',       img: 'assets/prize_p50.png',  alt: '잇올 스파르타·잇올 몰입관 1개월 50% 할인권',
+    { id: 'p50',     type: 'coupon', title: '잇올 스파르타/몰입관\n1개월 50% 할인권 당첨!', short: '잇올 스파르타/몰입관 1개월\n50% 할인권 당첨', label: '1개월 50% 할인권',       img: 'assets/prize_p50.png',  alt: '잇올 스파르타·잇올 몰입관 1개월 50% 할인권',
       desc: '입학상담 예약 시\n선택하신 센터/캠프에 한해 사용 가능해요.\n혜택 적용 방법은 익일 내로 유선 안내드려요.\n영업일 기준 7일 이내 등원 시 사용 가능해요.' },
-    { id: 'p20',     type: 'coupon', title: '20% 할인권 당첨!',               short: '20% 할인권 당첨',       img: 'assets/prize_p20.png',  alt: '잇올 스파르타·잇올 몰입관 1개월 20% 할인권',
+    { id: 'p20',     type: 'coupon', title: '잇올 스파르타/몰입관\n1개월 20% 할인권 당첨!', short: '잇올 스파르타/몰입관 1개월\n20% 할인권 당첨', label: '1개월 20% 할인권',       img: 'assets/prize_p20.png',  alt: '잇올 스파르타·잇올 몰입관 1개월 20% 할인권',
       desc: '입학상담 예약 시\n선택하신 센터/캠프에 한해 사용 가능해요.\n혜택 적용 방법은 익일 내로 유선 안내드려요.\n영업일 기준 7일 이내 등원 시 사용 가능해요.' },
     { id: 'baemin',  type: 'gift', title: '배달의민족 3만 원권 당첨!',         short: '배달의민족 3만 원권 당첨', img: 'assets/prize_baemin.png',  alt: '배달의민족 3만 원 상품권' },
     { id: 'bbq',     type: 'gift', title: 'BBQ 황금올리브치킨 + 콜라 1.25L', short: 'BBQ 황금올리브치킨 + 콜라 1.25L 당첨', img: 'assets/prize_bbq.png', alt: 'BBQ 황금올리브치킨과 콜라 1.25L' },
@@ -1152,7 +1152,7 @@
 
   /* 리모컨 */
   var sel = $('#prizeSel');
-  sel.innerHTML = '<option value="random">랜덤</option>' + PRIZES.map(function (p) { return '<option value="' + p.id + '">' + p.short.replace(' 당첨', '') + '</option>'; }).join('');
+  sel.innerHTML = '<option value="random">랜덤</option>' + PRIZES.map(function (p) { return '<option value="' + p.id + '">' + (p.label || p.short.replace(' 당첨', '')) + '</option>'; }).join('');
   $('#under14').addEventListener('change', function () { $('#guardianRow').hidden = !this.checked; goRoulette(); });
 
   show('done');   /* 처음 화면: 신청 접수 완료 */
