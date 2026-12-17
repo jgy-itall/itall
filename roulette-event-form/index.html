@@ -251,15 +251,15 @@
     .pass__hint { color: var(--text-neutral); text-align: center; }
 
     /* ===== 이벤트 (보라 → 벽돌) 영역 ===== */
-    .event { position: relative; flex: 1; background: var(--brick) url("assets/brick.png") center top / 100% auto repeat-y; }
+    .event { position: relative; flex: 1; background: url("assets/event_brick.jpg") left top / 390px 1236px no-repeat, var(--brick) url("assets/brick.png") center top / 100% auto repeat-y; }   /* Figma 6428:5967 벽돌 그대로(390×1236) · 더 길어지면 반복 벽돌 */
     .kv { position: relative; height: 363px; overflow: hidden; background: #0b0a12 url("assets/kv_sky_v2.png") center top / 390px 363px no-repeat; } /* 불꽃놀이·눈 띠 포함 · Figma 6428:5723 */
     .kv__text { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; padding-top: 40px; text-align: center; color: #fff; }
-    .kv__title { width: 309.5px; height: 138.6px; margin-top: 8px; object-fit: fill; transform: translateX(3px); } /* 그림 오른쪽 투명 여백(515 중 9px)만큼 보정 → 글자 덩어리 가운데 정렬 */
+    .kv__title { width: 310px; height: 139px; margin-top: 8px; object-fit: fill; transform: translateX(3px); } /* 그림 오른쪽 투명 여백(515 중 9px)만큼 보정 → 글자 덩어리 가운데 정렬 */
     .kv__badge { margin-top: 20px; padding: 6px 16px; border-radius: 999px; background: #fff; color: var(--badge-text); }
     .hl { font-style: normal; color: #ffd768; } /* 강조 문구 — 랜딩 시안(6249:2863)과 같은 색 */
     .kv__badge em { font-style: normal; color: var(--badge-point); }
     .snow { position: relative; z-index: 2; display: block; width: 390px; height: 43px; margin-top: -23px; } /* Figma 6197:507 그대로 내보낸 이미지 */
-    .event__body { position: relative; z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 24px; padding: 24px 20px 40px; margin-top: -3px; } /* 눈 띠 아래 → 룰렛 21 (Figma 6121:2544 기준) */
+    .event__body { position: relative; z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 24px; padding: 24px 20px 80px; margin-top: -3px; } /* 눈 띠 아래 → 룰렛 21 (Figma 6121:2544 기준) */
     /* 룰렛: 원판만 실제 원 중심으로 회전, 포인터는 고정 */
     .roulette { position: relative; width: 350px; height: 350px; }
     /* 룰렛 3층 (Figma 에셋): 판 302 · 테두리 310 · 중심 50 → 350 틀 기준으로 비례 배치 */
