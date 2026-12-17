@@ -179,7 +179,6 @@
     document.addEventListener('click', function (e) { if (tipOpen() && !tip.contains(e.target) && !tipBtn.contains(e.target)) setTip(false); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && tipOpen()) { setTip(false); tipBtn.focus(); } });
     window.addEventListener('resize', function () { if (tipOpen()) placeTip(); });
-    document.addEventListener('pv:change', function () { if (tipOpen()) placeTip(); });
   }
 
   /* ── 학년도 드롭다운: 버튼 아래로 겹쳐 열림, 바깥 클릭 / Esc 로 닫힘 ── */
@@ -204,8 +203,8 @@
     });
     yearMenu.querySelector('[aria-current="page"]').addEventListener('click', function (e) { e.preventDefault(); setYear(false); });
   }
-  /* ── 학생 탭 (v1.2): 탭을 누르면 같은 화면에서 내용이 바뀜 ──
-     최민서 = 영상 → 재원 기간 → 인터뷰 / 두 번째 만점자 = 공지 카드 (html.is-park). 탭을 바꾸면 아코디언은 첫 문항만 펼친 상태로 초기화 */
+  /* ── 학생 탭: 탭을 누르면 같은 화면에서 내용이 바뀜 ──
+     최민서 = 영상 → 재원 기간 → 인터뷰 / 박준혁 = 공지 카드 (html.is-park). 탭을 바꾸면 아코디언은 첫 문항만 펼친 상태로 초기화 */
   var root = document.documentElement;
 
   /* ── 아코디언 열 때 위치 보정 (운영 페이지 itall.com/glory_honor/perfect-story/2027 과 같은 방식) ──
@@ -296,42 +295,7 @@
     };
     window.addEventListener('scroll', updateFixed, { passive: true });
     window.addEventListener('resize', updateFixed);
-    document.addEventListener('pv:change', updateFixed);
     document.addEventListener('student:change', updateFixed);
-  }
-
-  /* ── 시안 확인용 전환 탭 (왼쪽 아래): 두 번째 만점자 이름 「박준혁」(둘 다 노출) ↔ 「박○○」(최민서 단일 노출). 기본 = 단일 노출, 주소 ?name=full ── */
-  var pv = document.querySelector('[data-pv]');
-  if (pv) {
-    var pvInd = pv.querySelector('.pv__ind');
-    var pvBtns = [].slice.call(pv.querySelectorAll('.pv__btn'));
-    var placePv = function () {
-      var on = pv.querySelector('.pv__btn.is-on');
-      if (on) { pvInd.style.width = on.offsetWidth + 'px'; pvInd.style.transform = 'translateX(' + on.offsetLeft + 'px)'; }
-    };
-    var setName = function (mode, keepUrl) {
-      root.classList.add('is-two');
-      root.classList.toggle('is-anon', mode === 'anon');
-      pvBtns.forEach(function (btn) {
-        var on = btn.getAttribute('data-name') === mode;
-        btn.classList.toggle('is-on', on);
-        btn.setAttribute('aria-pressed', String(on));
-      });
-      placePv();
-      if (!keepUrl && window.history && history.replaceState) {
-        var url = new URL(window.location.href);
-        if (mode === 'full') url.searchParams.set('name', 'full'); else url.searchParams.delete('name');
-        history.replaceState(null, '', url);
-      }
-      document.dispatchEvent(new CustomEvent('pv:change'));
-    };
-    pv.addEventListener('click', function (e) {
-      var btn = e.target.closest('.pv__btn');
-      if (btn) setName(btn.getAttribute('data-name'));
-    });
-    setName(new URLSearchParams(window.location.search).get('name') === 'full' ? 'full' : 'anon', true);
-    window.addEventListener('resize', placePv);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(placePv);
   }
 
   /* ── 인터뷰 영상: 썸네일 클릭 시 유튜브 iframe 으로 교체해 재생 (페이지 열 때는 유튜브를 불러오지 않음) ── */

@@ -1,5 +1,5 @@
 <!doctype html>
-<html class="is-two is-anon" lang="ko">
+<html class="is-two" lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -404,22 +404,25 @@
         <p class="kv__sub">만점을 만드는 잇올의 시스템</p>
         <h2 class="kv__title" id="kv-title"><span class="kv__l1">2027학년도 수능</span><span class="kv__l2">만점자 총 4명 중</span><em class="kv__l3">2명 배출</em></h2>
       </div>
-      <!-- 학생 정보: 센터 | 이름(학교) — 두 번째 학생 이름은 리모컨에서 실명/익명 전환 -->
+      <!-- 학생 정보: 센터 | 이름(학교) -->
       <ul class="kv__students">
         <li><span class="kv__center">잇올 스파르타 대치/잠실센터</span><i aria-hidden="true"></i><span class="kv__name">최민서<small>(영동일고)</small></span></li>
-        <li><span class="kv__center">잇올 스파르타 광주 봉선센터</span><i aria-hidden="true"></i><span class="kv__name"><span class="nm-full">박준혁</span><span class="nm-anon">박○○</span><small>(광주 문성고)</small></span></li>
+        <li><span class="kv__center">잇올 스파르타 광주 봉선센터</span><i aria-hidden="true"></i><span class="kv__name">박준혁<small>(광주 문성고)</small></span></li>
       </ul>
-      <p class="kv__foot">※ 국/수/탐2(화Ⅱ/생Ⅱ) 만점 및 영/한 1등급 기준</p>
+      <div class="kv__foots">
+        <p class="kv__foot">※ 국/수/탐2(화Ⅱ/생Ⅱ) 만점 및 영/한 1등급 기준</p>
+        <p class="kv__foot kv__foot--point">※ 표준점수 421점</p>
+      </div>
     </div>
   </section>
 
   <div class="body">
-    <!-- ───────── 학생 탭 + 탭별 첫 영역 (Figma v1.2) ─────────
+    <!-- ───────── 학생 탭 + 탭별 첫 영역 (Figma v1.3) ─────────
          탭을 누르면 같은 화면에서 내용이 바뀜 — 최민서: 영상 → 재원 기간 → 인터뷰 / 두 번째 만점자: 공지 카드 -->
     <section class="video-sec" aria-label="만점자별 내용">
       <div class="stabs" role="tablist" aria-label="만점자 선택" data-stabs>
         <button class="stabs__tab is-on" type="button" role="tab" aria-selected="true" data-student="0"><b>최민서 학생</b></button>
-        <button class="stabs__tab" type="button" role="tab" aria-selected="false" data-student="1"><b><span class="nm-full">박준혁</span><span class="nm-anon">박○○</span> 학생</b></button>
+        <button class="stabs__tab" type="button" role="tab" aria-selected="false" data-student="1"><b>박준혁 학생</b></button>
       </div>
 
       <!-- [최민서] 인터뷰 영상: 썸네일(Figma 「최민서 썸네일」) → 재생 버튼 클릭 시 유튜브 영상으로 바꿔 재생 (자동 재생 안 함) -->
@@ -430,10 +433,10 @@
         </button>
       </div>
 
-      <!-- [두 번째 만점자] 공지 카드: 인사 → 재원 이력 → 만점자 세부 현황 → 맺음말. 이름은 리모컨에서 실명/익명 전환 -->
+      <!-- [박준혁] 공지 카드: 인사 → 재원 이력 → 만점자 세부 현황 → 맺음말 -->
       <article class="notice" data-panel="1" aria-labelledby="notice-title">
         <div class="notice__intro">
-          <h2 class="notice__h" id="notice-title">잇올 스파르타 광주 봉선센터 <br class="mo-br"><span class="nm-full">박준혁</span><span class="nm-anon">박○○</span> 학생</h2>
+          <h2 class="notice__h" id="notice-title">잇올 스파르타 광주 봉선센터 <br class="mo-br">박준혁 학생</h2>
           <p class="notice__lead">2025년 1월, 고등학교 1학년 겨울방학에 잇올 윈터스쿨을 통해 학습을 시작했습니다.<br>이후 방학과 학기 중은 물론 수능을 앞둔 마지막 준비 기간까지 <br class="pc-only">약 2년에 걸쳐 잇올에서 차근차근 실력을 쌓아왔습니다.<br>학교생활과 수능 준비를 병행하는 가운데 주어진 시간을 충실히 활용하며, <br class="pc-only">현역 수능 만점이라는 뛰어난 성과를 거두었습니다.</p>
         </div>
 
@@ -455,10 +458,13 @@
 
         <section class="notice__sec" aria-labelledby="notice-detail">
           <h3 class="notice__h" id="notice-detail">만점자 세부 현황</h3>
-          <dl class="notice__list">
-            <div><dt>응시 과목</dt><dd>국어(언어와 매체), 수학(미적분), 화학Ⅱ, 생명과학Ⅱ</dd></div>
-            <div><dt>만점 기준</dt><dd>국어·수학·탐구 2과목 만점, 영어·한국사 1등급</dd></div>
-          </dl>
+          <div class="notice__detail">
+            <dl class="notice__list">
+              <div><dt>응시 과목</dt><dd>국어(언어와 매체), 수학(미적분), 화학Ⅱ, 생명과학Ⅱ</dd></div>
+              <div><dt>만점 기준</dt><dd>국어·수학·탐구 2과목 만점, 영어·한국사 1등급</dd></div>
+            </dl>
+            <p class="notice__point">※ 표준점수 421점</p>
+          </div>
         </section>
 
         <div class="notice__closing">
@@ -509,6 +515,7 @@
             <ul class="interview__note">
               <li><span class="pc-txt">잇올 스파르타 대치센터(2025년 재원), 잇올 스파르타 잠실센터(2026년 재원)</span><span class="mo-txt">잇올 스파르타 대치센터(2025년 재원),<br>잇올 스파르타 잠실센터(2026년 재원)</span></li>
               <li>수능 국/수/탐2(화Ⅱ/생Ⅱ) 만점 및 영/한 1등급 기준</li>
+              <li class="is-point">표준점수 421점</li>
             </ul>
           </div>
         </div>
@@ -524,14 +531,7 @@
 <!-- 상단 고정 학생 탭 — 원래 탭이 화면 위로 지나간 뒤에는 스크롤 방향과 관계없이 GNB 아래에 계속 노출 (만점자 2명 예시에서만) -->
 <div class="stabs stabs--fixed" role="tablist" aria-label="만점자 선택 (상단 고정)" data-stabs-fixed>
   <button class="stabs__tab is-on" type="button" role="tab" aria-selected="true" data-student="0"><b>최민서 학생</b></button>
-  <button class="stabs__tab" type="button" role="tab" aria-selected="false" data-student="1"><b><span class="nm-full">박준혁</span><span class="nm-anon">박○○</span> 학생</b></button>
-</div>
-
-<!-- 시안 확인용 전환 탭 (왼쪽 아래) — 두 번째 만점자 이름 노출 버전 전환. 기본 = 최민서 단일 노출, 주소 ?name=full 이면 이름 둘 다 노출로 열림. 실제 배포 시에는 제거 -->
-<div class="pv" role="group" aria-label="이름 노출 버전 전환 (시안 확인용)" data-pv>
-  <span class="pv__ind" aria-hidden="true"></span>
-  <button class="pv__btn is-on" type="button" aria-pressed="true" data-name="anon">최민서 단일 노출</button>
-  <button class="pv__btn" type="button" aria-pressed="false" data-name="full">이름 둘 다 노출</button>
+  <button class="stabs__tab" type="button" role="tab" aria-selected="false" data-student="1"><b>박준혁 학생</b></button>
 </div>
 
 <script src="app.js"></script>
