@@ -362,7 +362,7 @@
     .modal__scroll.is-end .modal__fade { opacity: 0; }
 
     /* 토스트 */
-    .toast { position: absolute; left: 50%; bottom: 120px; z-index: 40; max-width: 320px; padding: 12px 16px; border-radius: 8px; background: rgba(13,15,20,.9); color: #fff; text-align: center; transform: translate(-50%, 12px); opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease; }
+    .toast { position: absolute; left: 50%; bottom: 120px; z-index: 40; max-width: 320px; white-space: nowrap; padding: 12px 16px; border-radius: 8px; background: rgba(13,15,20,.9); color: #fff; text-align: center; transform: translate(-50%, 12px); opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease; }
     .toast.is-show { opacity: 1; transform: translate(-50%, 0); }
 
     /* ===== 조작 패널 공통 — 밝은 글래스 ===== */
@@ -573,13 +573,13 @@
         <div class="event">
           <div class="kv">
             <div class="kv__text">
-              <p class="t-body1">최대 80만 원 상당 1개월 무료 이용권 찬스</p>
+              <p class="t-body1">잇올 스파르타/몰입관 1개월 무료 이용권 찬스</p>
               <img class="kv__title" src="assets/kv_title.png" width="515" height="238" alt="만점기운! 돌려볼렛?">
               <p class="kv__badge t-label1sb">잇올, 2027학년도 <em>수능 만점자</em> 총 4명 중 <em>2명 배출!</em></p>
             </div>
           </div>
                     <div class="event__body">
-            <div class="roulette" id="roulette" role="img" aria-label="룰렛 — 1개월 무료 이용권, 50% 할인권, 20% 할인권, 배민 3만 원, 교촌 허니콤보, 던킨 도너츠, 배스킨라빈스 파인트, 메가MGC 아메리카노, 꽝">
+            <div class="roulette" id="roulette" role="img" aria-label="룰렛 — 1개월 무료 이용권, 50% 할인권, 20% 할인권, 배민 3만 원, BBQ 황금올리브치킨+콜라, 다이소 1만 원권, 배스킨라빈스 파인트, 메가MGC커피 아이스 아메리카노, 꽝">
               <span class="roulette__stage">
                 <span class="roulette__shadow" aria-hidden="true"></span>
                 <span class="roulette__glow" aria-hidden="true"></span>
@@ -818,20 +818,20 @@
   'use strict';
 
   var PRIZES = [
-    { id: 'free',    type: 'coupon', title: '1개월 무료 혜택 당첨!',          short: '1개월 무료 이용권 당첨', img: 'assets/coupon_free_v2.png', alt: '잇올 스파르타·잇올 몰입관 1개월 무료 이용권',
-      desc: '지정한 1지망 센터/캠프에서 사용 가능해요.\n혜택 적용 안내는 익일내로 유선 안내드려요.\n영업일 기준 7일 이내 등원 시 사용 가능합니다.' },
-    { id: 'p50',     type: 'coupon', title: '50% 할인권 당첨!',               short: '50% 할인권 당첨',       img: 'assets/coupon_50_v2.png',  alt: '잇올 스파르타·잇올 몰입관 1개월 50% 할인권',
-      desc: '지정한 1지망 센터/캠프에서 사용 가능해요.\n혜택 적용 안내는 익일내로 유선 안내드려요.\n영업일 기준 7일 이내 등원 시 사용 가능합니다.' },
-    { id: 'p20',     type: 'coupon', title: '20% 할인권 당첨!',               short: '20% 할인권 당첨',       img: 'assets/coupon_20_v2.png',  alt: '잇올 스파르타·잇올 몰입관 1개월 20% 할인권',
-      desc: '지정한 1지망 센터/캠프에서 사용 가능해요.\n혜택 적용 안내는 익일내로 유선 안내드려요.\n영업일 기준 7일 이내 등원 시 사용 가능합니다.' },
-    { id: 'baemin',  type: 'gift', title: '배달의민족 3만 원권 당첨!',         short: '배달의민족 3만 원권 당첨', img: 'assets/gift_baemin.png',  alt: '배달의민족 3만 원 상품권' },
-    { id: 'kyochon', type: 'gift', title: '교촌 허니콤보 + 콜라 1.25L 당첨!',  short: '교촌 허니콤보 + 콜라 당첨', img: 'assets/gift_kyochon.png', alt: '교촌 허니콤보와 콜라 1.25L' },
-    { id: 'dunkin',  type: 'gift', title: '던킨 도너츠 6개입 당첨!',           short: '던킨 도너츠 6개입 당첨',  img: 'assets/gift_dunkin.png',  alt: '던킨 도너츠 6개입' },
-    { id: 'br',      type: 'gift', title: '배스킨라빈스 파인트 당첨!',         short: '배스킨라빈스 파인트 당첨', img: 'assets/gift_br.png',      alt: '배스킨라빈스 파인트' },
-    { id: 'mega',    type: 'gift', title: '메가MGC 아메리카노 당첨!',          short: '메가MGC 아메리카노 당첨', img: 'assets/gift_mega.png',    alt: '메가MGC 아메리카노' },
-    { id: 'none',    type: 'none', title: '아쉽게도 꽝이에요!',                short: '아쉽게도 꽝이었어요',    desc: '다음 이벤트에서 다시 만나요.' }
+    { id: 'free',    type: 'coupon', title: '1개월 무료 혜택 당첨!',          short: '1개월 무료 이용권 당첨', img: 'assets/prize_free.png', alt: '잇올 스파르타·잇올 몰입관 1개월 무료 이용권',
+      desc: '입학상담 예약 시\n선택하신 센터/캠프에 한해 사용 가능해요.\n혜택 적용 방법은 익일 내로 유선 안내드려요.\n영업일 기준 7일 이내 등원 시 사용 가능해요.' },
+    { id: 'p50',     type: 'coupon', title: '50% 할인권 당첨!',               short: '50% 할인권 당첨',       img: 'assets/prize_p50.png',  alt: '잇올 스파르타·잇올 몰입관 1개월 50% 할인권',
+      desc: '입학상담 예약 시\n선택하신 센터/캠프에 한해 사용 가능해요.\n혜택 적용 방법은 익일 내로 유선 안내드려요.\n영업일 기준 7일 이내 등원 시 사용 가능해요.' },
+    { id: 'p20',     type: 'coupon', title: '20% 할인권 당첨!',               short: '20% 할인권 당첨',       img: 'assets/prize_p20.png',  alt: '잇올 스파르타·잇올 몰입관 1개월 20% 할인권',
+      desc: '입학상담 예약 시\n선택하신 센터/캠프에 한해 사용 가능해요.\n혜택 적용 방법은 익일 내로 유선 안내드려요.\n영업일 기준 7일 이내 등원 시 사용 가능해요.' },
+    { id: 'baemin',  type: 'gift', title: '배달의민족 3만 원권 당첨!',         short: '배달의민족 3만 원권 당첨', img: 'assets/prize_baemin.png',  alt: '배달의민족 3만 원 상품권' },
+    { id: 'bbq',     type: 'gift', title: 'BBQ 황금올리브치킨 + 콜라 1.25L', short: 'BBQ 황금올리브치킨 + 콜라 1.25L 당첨', img: 'assets/prize_bbq.png', alt: 'BBQ 황금올리브치킨과 콜라 1.25L' },
+    { id: 'daiso',   type: 'gift', title: '다이소 1만 원권',                  short: '다이소 1만 원권 당첨',   img: 'assets/prize_daiso.png',   alt: '다이소 1만 원 상품권' },
+    { id: 'br',      type: 'gift', title: '배스킨라빈스 파인트 당첨!',         short: '배스킨라빈스 파인트 당첨', img: 'assets/prize_br.png',      alt: '배스킨라빈스 파인트' },
+    { id: 'mega',    type: 'gift', title: '메가MGC커피 아이스 아메리카노',     short: '메가MGC커피 아이스 아메리카노 당첨', img: 'assets/prize_mega.png', alt: '메가MGC커피 아이스 아메리카노' },
+    { id: 'none',    type: 'none', title: '아쉽지만, 다음 기회에 만나요!',     short: '아쉽게도 꽝이었어요',    img: 'assets/prize_none.png', alt: '꽝', desc: '이벤트에 참여해 주셔서 감사해요!\n경품은 아쉽지만, 만점 기운은 꼭 받아 가세요.\n여러분의 새로운 도전을 잇올이 응원할게요' }
   ];
-  var GIFT_DESC = '축하합니다!\n기프티콘은 1/22(금) 일괄 발송돼요.\n조금만 기다려 주세요!';
+  var GIFT_DESC = '축하해요! 만점 기운과 함께 행운도 찾아왔어요.\n기프티콘은 1/22(금)에 일괄 발송돼요.\n여러분의 새로운 도전을 잇올이 응원할게요!';
 
   var NOTICE = {
     blocked: { title: '입학상담 예약 후 참여할 수 있어요', body: '재수정규반 입학상담을 예약하면\n룰렛 1회를 바로 받을 수 있어요.\n예약할 때 입력한 번호인지도 확인해 주세요.', foot: '* 재원생은 이벤트에 참여할 수 없어요.', btn: '입학상담 예약하기', go: 'reserve' },
@@ -857,6 +857,14 @@
   function toast(msg) {
     var t = $('#toast');
     t.textContent = msg;
+    /* 위치: [룰렛 돌리기] 버튼 위 28px · 가로 가운데 (Figma 6428:6375). 버튼이 안 보이면 기본 위치 */
+    var btn = $('.screen.is-active #spinBtn'), host = t.offsetParent;
+    t.style.bottom = '';
+    if (btn && host) {
+      var z = parseFloat(getComputedStyle($('.stage')).zoom) || 1;
+      var hb = host.getBoundingClientRect(), bb = btn.getBoundingClientRect();
+      if (bb.top > hb.top && bb.top < hb.bottom) t.style.bottom = Math.round(host.clientHeight - ((bb.top - hb.top) / z - host.clientTop) + 28) + 'px';   /* 테두리 제외한 안쪽 기준 */
+    }
     t.classList.add('is-show');
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { t.classList.remove('is-show'); }, 2200);
@@ -874,7 +882,7 @@
     $('#rs-h').textContent = already ? '이미 참여하셨어요!\n' + (prize.type === 'none' ? '아쉽게도 꽝이었어요' : prize.short) : prize.title;
     var box = $('#rsImg');
     box.innerHTML = '';
-    if (prize.type === 'none') {
+    if (prize.type === 'none' && !prize.img) {
       var b = document.createElement('span'); b.className = 'blank'; b.textContent = '꽝'; b.setAttribute('aria-hidden', 'true'); box.appendChild(b);
     } else {
       var img = new Image(); img.className = 'result__img'; img.src = prize.img; img.alt = prize.alt; img.width = 230; img.height = 150; box.appendChild(img);
@@ -914,7 +922,7 @@
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var spinning = false, angle = 0, raf = 0, stopAt = 0, pinAng = 0, pinVel = 0, lastSeg = 0, land = null;
   // 룰렛판 칸 순서 — 위쪽 포인터부터 시계 방향 (시안 룰렛판 기준, 칸당 40°)
-  var WHEEL = ['free', 'kyochon', 'dunkin', 'p50', 'br', 'none', 'p20', 'mega', 'baemin'];
+  var WHEEL = ['free', 'bbq', 'daiso', 'p50', 'br', 'none', 'p20', 'mega', 'baemin'];
   // 당첨 칸에 멈추도록 감속 시작: 현재 속도에서 ease-out(cubic)으로 이어지게 목표 각도·시간 계산
   function startLanding(prizeId, onDone) {
     var v0 = reduce ? 180 : 1260, idx = Math.max(0, WHEEL.indexOf(prizeId));

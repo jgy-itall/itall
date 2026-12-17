@@ -1,0 +1,24 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="52" height="52" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="Arrows/arrow-up-right">
+<g id="Icon (Stroke)">
+<use xlink:href="#stroke0_0_219" fill="white"/>
+<use xlink:href="#stroke0_0_219" fill="url(#paint0_linear_0_219)"/>
+<use xlink:href="#stroke0_0_219" fill="#3A0700" fill-opacity="0.8" style="mix-blend-mode:multiply"/>
+<path d="M16.7004 15.3419C16.7004 14.4446 17.428 13.7173 18.3252 13.7171L36.7893 13.7156C37.2199 13.7156 37.6337 13.8871 37.9383 14.1913C38.2431 14.4961 38.4156 14.9109 38.4156 15.3419L38.4141 33.5426C38.4141 34.4401 37.6868 35.1675 36.7893 35.1675C35.8922 35.1671 35.1645 34.4399 35.1645 33.5426L35.1645 19.2633L16.4894 37.9383C15.8548 38.5729 14.8259 38.5729 14.1913 37.9383C13.5575 37.3037 13.557 36.2746 14.1913 35.6402L32.8649 16.9667L18.3252 16.9667C17.4282 16.9665 16.7007 16.239 16.7004 15.3419Z" stroke-linecap="round" stroke="#51250E"/>
+</g>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_219" x1="35.65" y1="36.9798" x2="14.4869" y2="6.67733" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FDDE95"/>
+<stop offset="0.0637886" stop-color="#C4973D"/>
+<stop offset="0.127134" stop-color="#DFBE75"/>
+<stop offset="0.229127" stop-color="#FFEDC3"/>
+<stop offset="0.475104" stop-color="#D1A33D"/>
+<stop offset="0.577297" stop-color="#DCB353"/>
+<stop offset="0.727594" stop-color="#FFE6A9"/>
+<stop offset="0.827809" stop-color="#EDD28F"/>
+<stop offset="1" stop-color="#CA9F47"/>
+</linearGradient>
+<path id="stroke0_0_219" d="M16.7004 15.3419C16.7004 14.4446 17.428 13.7173 18.3252 13.7171L36.7893 13.7156C37.2199 13.7156 37.6337 13.8871 37.9383 14.1913C38.2431 14.4961 38.4156 14.9109 38.4156 15.3419L38.4141 33.5426C38.4141 34.4401 37.6868 35.1675 36.7893 35.1675C35.8922 35.1671 35.1645 34.4399 35.1645 33.5426V19.2633L16.4894 37.9383C15.8548 38.5729 14.8259 38.5729 14.1913 37.9383C13.5575 37.3037 13.557 36.2746 14.1913 35.6402L32.8649 16.9667L18.3252 16.9667C17.4282 16.9665 16.7007 16.239 16.7004 15.3419Z"/>
+</defs>
+</svg>

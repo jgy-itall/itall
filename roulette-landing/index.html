@@ -23,7 +23,7 @@
       --gold-text: #ffd768;        /* 강조 노랑 (토큰 없음) */
       --badge-text: #3d384b;
       --badge-point: #b80003;
-      --cream: #faebda;
+      --cream: #f4ede6;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -149,14 +149,21 @@
     }
 
     /* ===== KV ===== */
-    .kv { position: relative; height: calc(761 * var(--u)); background: #0b0000 url("assets/kv_pc_bg.png") center top / 100% auto no-repeat; color: var(--white); }
-    .kv__badge { position: absolute; left: 50%; top: calc(88 * var(--u)); width: calc(856 * var(--u)); transform: translateX(-50%); padding: calc(16 * var(--u)) calc(36 * var(--u)); border-radius: 9999px; background: var(--white); font-family: "GmarketSans", "Gmarket Sans", Pretendard, sans-serif; font-weight: 700; font-size: calc(28 * var(--u)); line-height: 1; letter-spacing: -0.02em; color: var(--badge-text); text-align: center; }
+    .kv { position: relative; height: calc(705 * var(--u)); background: #0b0000 url("assets/kv_pc_bg.png") center top / 100% auto no-repeat; color: var(--white); }
+    .kv__event { position: absolute; left: 50%; top: calc(50 * var(--u)); transform: translateX(-50%); display: flex; align-items: center; gap: calc(18 * var(--u)); font-family: "GmarketSans", "Gmarket Sans", Pretendard, sans-serif; font-weight: 300; font-size: calc(34 * var(--u)); line-height: 1; letter-spacing: 0.01em; color: var(--gold-text); text-shadow: 0 0 10px rgba(255,215,104,.7); white-space: nowrap; }
+    .kv__event i { display: block; width: calc(38 * var(--u)); height: calc(2 * var(--u)); background: var(--gold-text); clip-path: polygon(0 50%, 100% 0, 100% 100%); filter: drop-shadow(0 0 4px rgba(255,215,104,.9)); }
+    .kv__event i:last-child { transform: scaleX(-1); }
+    .kv__badge { position: absolute; left: 50%; top: calc(106 * var(--u)); width: calc(752 * var(--u)); transform: translateX(-50%); display: flex; align-items: center; justify-content: space-between; gap: calc(18 * var(--u)); padding: calc(14 * var(--u)) calc(32 * var(--u)); border-radius: 9999px; background: var(--white); color: var(--badge-text); transition: box-shadow .2s ease; }
+    .kv__badge-text { font-family: "GmarketSans", "Gmarket Sans", Pretendard, sans-serif; font-weight: 700; font-size: calc(21 * var(--u)); line-height: 1; letter-spacing: -0.02em; white-space: nowrap; position: relative; top: .08em; }   /* Gmarket 글자가 위로 치우쳐 보여 세로 가운데 보정 */
+    .kv__more { display: inline-flex; align-items: center; font-weight: 700; font-size: calc(15.8 * var(--u)); line-height: 1; letter-spacing: -0.02em; white-space: nowrap; }
+    .kv__more img { width: calc(21 * var(--u)); height: calc(21 * var(--u)); }
+    @media (hover: hover) and (pointer: fine) { .kv__badge:hover { box-shadow: 0 4px 16px rgba(0,0,0,.25); } }
     .kv__badge em { font-style: normal; color: var(--badge-point); }
-    .kv__eyebrow { position: absolute; left: calc(180 * var(--u)); top: calc(196 * var(--u)); font-family: "GmarketSans", "Gmarket Sans", Pretendard, sans-serif; font-weight: 500; font-size: calc(24 * var(--u)); line-height: 1; letter-spacing: -0.05em; white-space: nowrap; }
-    .kv__eyebrow em { font-style: normal; font-size: calc(28 * var(--u)); color: var(--gold-text); }
-    .kv__title { position: absolute; left: calc(176 * var(--u)); top: calc(240 * var(--u)); width: calc(477 * var(--u)); height: calc(221 * var(--u)); }
-    .kv__date { position: absolute; left: calc(180 * var(--u)); top: calc(476 * var(--u)); display: flex; align-items: center; gap: calc(13 * var(--u)); font-family: "NanumSquareNeo", "NanumSquare Neo", Pretendard, sans-serif; font-weight: 700; font-size: calc(23 * var(--u)); line-height: 1; letter-spacing: -0.02em; text-shadow: 0 0 11px #0e0f27; white-space: nowrap; }
-    .kv__date i { display: block; width: calc(69 * var(--u)); height: calc(2 * var(--u)); background: var(--white); box-shadow: 0 0 11px #0e0f27; }
+    .kv__eyebrow { position: absolute; left: calc(179 * var(--u)); top: calc(202 * var(--u)); font-family: "GmarketSans", "Gmarket Sans", Pretendard, sans-serif; font-weight: 500; font-size: calc(22 * var(--u)); line-height: 1; letter-spacing: -0.05em; white-space: nowrap; }
+    .kv__eyebrow em { font-style: normal; font-size: calc(24 * var(--u)); color: var(--gold-text); }
+    .kv__title { position: absolute; left: calc(179 * var(--u)); top: calc(246 * var(--u)); width: calc(439 * var(--u)); height: calc(203 * var(--u)); }
+    .kv__date { position: absolute; left: calc(179 * var(--u)); top: calc(473 * var(--u)); display: flex; align-items: center; gap: calc(12 * var(--u)); font-family: "NanumSquareNeo", "NanumSquare Neo", Pretendard, sans-serif; font-weight: 700; font-size: calc(21.3 * var(--u)); line-height: 1; letter-spacing: -0.02em; text-shadow: 0 0 11px #0e0f27; white-space: nowrap; }
+    .kv__date i { display: block; width: calc(64 * var(--u)); height: calc(2 * var(--u)); background: var(--white); box-shadow: 0 0 11px #0e0f27; }
 
     /* ===== 룰렛 + 참여 버튼 + 안내 ===== */
     .spin { padding: calc(40 * var(--u)) 0 calc(100 * var(--u)); }
@@ -165,7 +172,7 @@
     .spin__lamp--r { right: 0; }
     .spin__inner { position: relative; z-index: 1; width: calc(856 * var(--u)); margin: 0 auto; display: flex; flex-direction: column; align-items: center; }
     .spin__wheel { width: calc(660 * var(--u)); height: calc(660 * var(--u)); filter: drop-shadow(9px 12px 20px rgba(0,0,0,.55)); }
-    .cta { position: relative; z-index: 2; margin-top: calc(-27 * var(--u)); display: inline-flex; align-items: center; justify-content: center; padding: calc(24 * var(--u)) calc(48 * var(--u)); border-radius: 999px;
+    .cta { position: relative; z-index: 2; margin-top: calc(-27 * var(--u)); display: inline-flex; align-items: center; justify-content: center; gap: 0; padding: calc(24 * var(--u)) calc(48 * var(--u)); border-radius: 999px;
       background: linear-gradient(72.7deg, #ffdb83 1.16%, #e8b859 8.97%, #ffd883 13.42%, #fff0cd 23.26%, #efbe52 46.97%, #eac46d 56.83%, #ffe6a9 71.32%, #edd28f 80.98%, #f2c66e 97.58%);
       box-shadow: inset 3px 3px 2px rgba(255,255,255,.32), inset -3px -3px 3px rgba(47,22,22,.55); filter: drop-shadow(9px 12px 20px rgba(0,0,0,.55));
       transition: transform .2s cubic-bezier(.33,1,.68,1), filter .2s ease; }
@@ -174,7 +181,8 @@
       -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; text-shadow: -0.3px -0.3px 0.5px rgba(136,78,180,.4); }
     @media (hover: hover) and (pointer: fine) { .cta:hover { transform: translateY(-2px); filter: drop-shadow(9px 16px 24px rgba(0,0,0,.6)); } }
     .cta:active { transform: scale(.98); }
-    .notice { width: 100%; margin-top: calc(-20 * var(--u)); padding: calc(48 * var(--u)) calc(32 * var(--u)) calc(32 * var(--u)); border-radius: calc(30 * var(--u)); background: rgba(0,0,0,.5); color: var(--white); text-align: center; text-shadow: 0 1px 7px rgba(0,0,0,.85); display: flex; flex-direction: column; gap: calc(16 * var(--u)); }
+    .cta img { flex: none; width: calc(52 * var(--u)); height: calc(52 * var(--u)); }
+    .notice { width: 100%; margin-top: calc(-20 * var(--u)); padding: calc(48 * var(--u)) calc(32 * var(--u)) calc(32 * var(--u)); border: 2px solid var(--gold-text); border-radius: calc(30 * var(--u)); background: rgba(0,0,0,.8); color: var(--white); text-align: center; text-shadow: 0 1px 7px rgba(0,0,0,.85); display: flex; flex-direction: column; gap: calc(16 * var(--u)); }
     .notice__title { font-weight: 600; font-size: calc(28 * var(--u)); line-height: 1.36; letter-spacing: -0.027em; }
     .notice__title b { font-weight: 800; color: var(--gold-text); }
     .notice__desc { font-weight: 600; font-size: calc(24 * var(--u)); line-height: 1.45; letter-spacing: -0.024em; }
@@ -222,20 +230,26 @@
     .steps { display: flex; flex-wrap: wrap; align-items: center; gap: calc(6 * var(--u)); }
     .steps img { width: calc(16 * var(--u)); height: calc(20 * var(--u)); }
     .caution { padding: calc(40 * var(--u)) calc(32 * var(--u)); border-radius: calc(32 * var(--u)); background: var(--cream); display: flex; flex-direction: column; align-items: flex-start; gap: calc(24 * var(--u)); }
+    .caution .label { background: #6e6161; }
     .caution__list { display: flex; flex-direction: column; gap: calc(4 * var(--u)); font-size: calc(14 * var(--u)); line-height: 1.429; letter-spacing: 0.0145em; color: var(--text-normal); }
     .caution__list li { display: flex; gap: calc(4 * var(--u)); }
     .caution__list li::before { content: "*"; flex: none; }
 
     /* ===== MO (390 기준, 1024 미만) ===== */
     @media (max-width: 1023px) {
-      .kv { --u: calc(100cqw / 390); height: calc(634 * var(--u)); background-image: url("assets/kv_mo_bg.png"); background-size: calc(392 * var(--u)) calc(634 * var(--u)); background-position: left top; }
-      .kv__badge { top: calc(52 * var(--u)); width: calc(324 * var(--u)); padding: calc(6 * var(--u)) calc(8 * var(--u)); font-size: calc(18 * var(--u)); line-height: 1.3; }
-      .kv__copy { position: absolute; left: 50%; top: calc(130 * var(--u)); width: calc(330 * var(--u)); transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: calc(11 * var(--u)); }
+      .kv { --u: calc(100cqw / 390); height: calc(624 * var(--u)); background-image: url("assets/kv_mo_bg.png"); background-size: calc(390 * var(--u)) calc(624 * var(--u)); background-position: left top; }
+      .kv__event { top: calc(55 * var(--u)); gap: calc(4 * var(--u)); font-size: calc(20 * var(--u)); letter-spacing: -0.02em; }
+      .kv__event i { width: calc(20 * var(--u)); }
+      .kv__more span { display: none; }
+      .kv__more img { width: calc(20 * var(--u)); height: calc(20 * var(--u)); }
+      .kv__badge-text { font-size: calc(14 * var(--u)); line-height: 1.3; letter-spacing: -0.04em; }
+      .kv__badge { top: calc(91 * var(--u)); width: calc(340 * var(--u)); height: calc(40 * var(--u)); justify-content: center; gap: calc(2 * var(--u)); padding: calc(6 * var(--u)) calc(8 * var(--u)); }
+      .kv__copy { position: absolute; left: 50%; top: calc(158 * var(--u)); width: calc(330 * var(--u)); transform: translateX(calc(-50% - 1 * var(--u))); display: flex; flex-direction: column; align-items: center; gap: calc(10 * var(--u)); }
       .kv__eyebrow, .kv__title, .kv__date { position: static; }
-      .kv__eyebrow { font-size: calc(16 * var(--u)); }
-      .kv__eyebrow em { font-size: calc(19.2 * var(--u)); }
-      .kv__title { width: calc(324 * var(--u)); height: calc(152 * var(--u)); }
-      .kv__date { gap: calc(6 * var(--u)); font-size: calc(18 * var(--u)); text-shadow: 0 0 7px #0e0f27; }
+      .kv__eyebrow { font-size: calc(15 * var(--u)); }
+      .kv__eyebrow em { font-size: calc(18 * var(--u)); }
+      .kv__title { width: calc(304 * var(--u)); height: calc(143 * var(--u)); }
+      .kv__date { gap: calc(6 * var(--u)); font-size: calc(16 * var(--u)); text-shadow: 0 0 7px #0e0f27; }
       .kv__date i { width: calc(32 * var(--u)); height: 1px; }
 
       .spin { padding: calc(32 * var(--u)) 0 calc(60 * var(--u)); }
@@ -243,8 +257,9 @@
       .spin__inner { width: calc(350 * var(--u)); }
       .spin__wheel { width: calc(326 * var(--u)); height: calc(326 * var(--u)); filter: drop-shadow(5px 5px 8px rgba(0,0,0,.55)); }
       .cta { width: calc(320 * var(--u)); margin-top: calc(-19 * var(--u)); padding: calc(8 * var(--u)) calc(20 * var(--u)); box-shadow: inset 2px 2px 2px rgba(255,255,255,.32), inset -2px -2px 2px rgba(47,22,22,.55); filter: drop-shadow(5px 5px 8px rgba(0,0,0,.55)); }
-      .cta span { font-size: calc(20 * var(--u)); line-height: 1.4; letter-spacing: -0.023em; }
-      .notice { margin-top: calc(32 * var(--u)); padding: calc(16 * var(--u)) calc(20 * var(--u)) calc(15 * var(--u)); border-radius: calc(12 * var(--u)); }
+      .cta span { font-size: calc(20 * var(--u)); line-height: 1.4; letter-spacing: -0.012em; }
+      .cta img { width: calc(28 * var(--u)); height: calc(28 * var(--u)); }
+      .notice { margin-top: calc(-16 * var(--u)); padding: calc(32 * var(--u)) calc(20 * var(--u)) calc(16 * var(--u)); border-radius: calc(12 * var(--u)); }
       .notice__title { font-weight: 500; font-size: calc(18 * var(--u)); line-height: 1.45; letter-spacing: -0.012em; }
       .notice__title b { font-weight: 600; }
       .notice__desc { font-weight: 500; font-size: calc(15 * var(--u)); line-height: 1.63; letter-spacing: 0; }
@@ -643,9 +658,10 @@
 <main class="event">
   <!-- KV -->
   <section class="kv" aria-labelledby="kv-title">
-    <p class="kv__badge">잇올, 2027학년도 <em>수능 만점자</em><br class="mo"> 총 4명 중 <em>2명 배출!</em></p>
+    <p class="kv__event"><i aria-hidden="true"></i>2027 수능 만점 배출 기념 이벤트<i aria-hidden="true"></i></p>
+    <a class="kv__badge" href="https://jgy-itall.github.io/itall/perfect-score-2027/" target="_blank" rel="noopener"><span class="kv__badge-text">잇올, 2027학년도 <em>수능 만점자</em> 총 4명 중 <em>2명 배출</em></span><span class="kv__more"><span>자세히 보러가기</span><img src="assets/ic_arrow_badge.svg" width="21" height="21" alt="" aria-hidden="true"></span></a>
     <div class="kv__copy">
-      <p class="kv__eyebrow"><em>최대 80만 원</em> 상당 <em>1개월 무료 이용권</em> 찬스</p>
+      <p class="kv__eyebrow">잇올 스파르타/몰입관 <em>1개월 무료 이용권</em> 찬스</p>
       <h2 id="kv-title"><img class="kv__title" src="assets/kv_title.png" width="1030" height="476" alt="만점기운! 돌려볼렛?"></h2>
       <p class="kv__date"><span>12월 24일(목)</span><i aria-hidden="true"></i><span>1월 15일(금) 기간 한정</span></p>
     </div>
@@ -656,8 +672,8 @@
     <img class="spin__lamp spin__lamp--l" src="assets/lantern_l.png" width="568" height="616" alt="" aria-hidden="true">
     <img class="spin__lamp spin__lamp--r" src="assets/lantern_r.png" width="568" height="616" alt="" aria-hidden="true">
     <div class="spin__inner">
-      <img class="spin__wheel" src="assets/roulette.png" width="1498" height="1498" alt="룰렛 경품: 1개월 무료 이용권, 교촌 허니콤보+콜라, 던킨 도너츠 6개입, 50% 할인권, 배스킨라빈스 파인트, 꽝, 20% 할인권, 메가MGC 아메리카노, 배민 3만 원">
-      <a class="cta" href="https://jgy-itall.github.io/itall/roulette-event-form/" target="_blank" rel="noopener"><span>입학 상담 신청하고 룰렛 돌리기</span></a>
+      <img class="spin__wheel" src="assets/roulette.png" width="1320" height="1320" alt="룰렛 경품: 1개월 무료 이용권, BBQ 황금올리브치킨+콜라, 다이소 1만 원권, 50% 할인권, 배스킨라빈스 파인트, 꽝, 20% 할인권, 메가MGC커피 아이스 아메리카노, 배민 3만 원">
+      <a class="cta" href="https://jgy-itall.github.io/itall/roulette-event-form/" target="_blank" rel="noopener"><span>입학 상담 신청하고 룰렛 돌리기</span><img src="assets/ic_arrow_cta.svg" width="52" height="52" alt="" aria-hidden="true"></a>
       <div class="notice">
         <h2 class="notice__title" id="spin-title"><b>수능 만점자</b> 4명 중 <b>2명 배출 기념!</b><br>만점 기운 담은 룰렛, 잇올이 쏩니다.</h2>
         <p class="notice__desc">이벤트 기간 동안 <b>입학 상담 신청 완료 시,<br class="mo"> 룰렛 1회</b> 즉시 제공!</p>
@@ -700,13 +716,13 @@
       <h2 class="chip">기프티콘</h2>
       <div class="gifts">
         <div class="gifts__row gifts__row--2">
-          <div class="gift"><img class="gift__img--lg" src="assets/gift_baemin.png" width="528" height="344" alt="배달의민족 3만 원권" loading="lazy"><div class="prize"><p class="prize__name">배달의민족 3만 원권</p><span class="prize__count">3명</span></div></div>
-          <div class="gift"><img class="gift__img--lg" src="assets/gift_kyochon.png" width="528" height="344" alt="교촌 허니콤보와 콜라 1.25L" loading="lazy"><div class="prize"><p class="prize__name">교촌 허니콤보 + 콜라1.25L</p><span class="prize__count">2명</span></div></div>
+          <div class="gift"><img class="gift__img--lg" src="assets/gift_baemin.png" width="528" height="344" alt="배달의민족 3만 원권" loading="lazy"><div class="prize"><p class="prize__name">배달의민족<br class="pc"> 3만 원권</p><span class="prize__count">3명</span></div></div>
+          <div class="gift"><img class="gift__img--lg" src="assets/gift_bbq.png" width="528" height="344" alt="BBQ 황금올리브치킨과 콜라 1.25L" loading="lazy"><div class="prize"><p class="prize__name">BBQ 황금올리브치킨<br class="pc"> + 콜라1.25L</p><span class="prize__count">3명</span></div></div>
         </div>
         <div class="gifts__row gifts__row--3">
-          <div class="gift"><img class="gift__img--sm" src="assets/gift_dunkin.png" width="496" height="324" alt="던킨 도너츠 6개입" loading="lazy"><div class="prize"><p class="prize__name">던킨 도너츠 6개입</p><span class="prize__count">7명</span></div></div>
-          <div class="gift"><img class="gift__img--sm" src="assets/gift_br.png" width="496" height="324" alt="배스킨라빈스 파인트" loading="lazy"><div class="prize"><p class="prize__name">배스킨라빈스 파인트</p><span class="prize__count">10명</span></div></div>
-          <div class="gift"><img class="gift__img--sm" src="assets/gift_mega.png" width="496" height="324" alt="메가MGC 아메리카노" loading="lazy"><div class="prize"><p class="prize__name">메가MGC 아메리카노</p><span class="prize__count">106명</span></div></div>
+          <div class="gift"><img class="gift__img--sm" src="assets/gift_daiso.png" width="496" height="324" alt="다이소 1만 원 상품권" loading="lazy"><div class="prize"><p class="prize__name">다이소<br class="pc"> 1만 원권</p><span class="prize__count">10명</span></div></div>
+          <div class="gift"><img class="gift__img--sm" src="assets/gift_br.png" width="496" height="324" alt="배스킨라빈스 파인트" loading="lazy"><div class="prize"><p class="prize__name">배스킨라빈스<br class="pc"> 파인트</p><span class="prize__count">10명</span></div></div>
+          <div class="gift"><img class="gift__img--sm" src="assets/gift_mega.png" width="496" height="324" alt="메가MGC커피 아이스 아메리카노" loading="lazy"><div class="prize"><p class="prize__name">메가MGC커피<br class="pc"> 아이스 아메리카노</p><span class="prize__count">100명</span></div></div>
         </div>
       </div>
     </div>
@@ -721,11 +737,11 @@
             <span>잇올 스파르타/몰입관 1개월 무료 이용권 (10명)</span>
             <span>잇올 스파르타/몰입관 1개월 50% 할인권 (20명)</span>
             <span>잇올 스파르타/몰입관 1개월 20% 할인권 (30명)</span>
-            <span>배달의 민족 3만 원권 (3명)</span>
-            <span>교촌 허니콤보+콜라1.25L (2명)</span>
-            <span>던킨 도너츠 6개입 (7명)</span>
+            <span>배달의민족 3만 원권 (3명)</span>
+            <span>BBQ 황금올리브치킨 + 콜라 1.25L (3명)</span>
+            <span>다이소 1만 원권 (10명)</span>
             <span>배스킨라빈스 파인트 (10명)</span>
-            <span>메가MGC 아메리카노 (106명)</span>
+            <span>메가MGC커피 아이스 아메리카노 (100명)</span>
           </dd></div>
           <div class="detail__row"><dt class="label">참여 방법</dt><dd class="detail__body">
             <span>잇올 스파르타/몰입관 재수정규반 입학 상담 신청 완료</span>
