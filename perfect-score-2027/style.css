@@ -543,13 +543,17 @@ html:not(.is-park) [data-panel="1"] { display: none; }
 .ptable th, .ptable td { padding: calc(12 * var(--u)); font-size: calc(16 * var(--u)); line-height: 1.5; letter-spacing: .0057em; vertical-align: middle; }
 .ptable thead th { background: var(--fill-alt); font-weight: 600; color: var(--text-strong); }
 .ptable tbody tr { border-top: 1px solid var(--line-normal); }
+.ptable th:not(:last-child), .ptable td:not(:last-child) { border-right: 1px solid var(--line-normal); } /* 열 사이 세로선 */
 .ptable tbody th, .ptable tbody td { font-weight: 400; color: var(--text-normal); }
 .ptable .is-point { font-weight: 600; color: var(--primary-strong); }
 @media (max-width: 1023px) {
   .ptable th, .ptable td { padding: calc(10 * var(--u)) calc(4 * var(--u)); font-size: calc(14 * var(--u)); line-height: 1.429; letter-spacing: .0145em; }
 }
 /* 박준혁 타이틀 묶음 높이 290 (시안: 문구 위쪽 · 사진 아래쪽 맞춤) */
-@media (min-width: 1024px) { .interview[data-panel="1"] .interview__head { min-height: calc(290 * var(--u)); } }
+@media (min-width: 1024px) {
+  .interview[data-panel="1"] .interview__head { min-height: calc(298 * var(--u)); }
+  .interview[data-panel="1"] .interview__photo { width: calc(281 * var(--u)); height: calc(250 * var(--u)); } /* 최민서보다 작아 보여 키움 (12-21 마케팅운영팀 댓글) */
+}
 /* 박준혁 재원 기간 제목 + 「서울대 의대 합격」 배지 (흰 바탕 · primary/strong 테두리 · 모서리 8) — PC 제목 오른쪽(간격 16) / MO 제목 위(간격 8) */
 .stay__head { display: flex; align-items: center; gap: calc(16 * var(--u)); }
 .stay__badge { flex: none; padding: calc(2 * var(--u)) calc(8 * var(--u)); border: 1px solid var(--primary-strong); border-radius: calc(8 * var(--u)); background: #fff; font-size: calc(16 * var(--u)); font-weight: 600; line-height: 1.5; letter-spacing: .0057em; color: var(--primary-strong); white-space: nowrap; }
