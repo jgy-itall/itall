@@ -188,7 +188,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .video { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(24 * var(--u)); width: 100%; aspect-ratio: 16 / 9; /* 유튜브 16:9 — 856×480 이면 좌우 검정 줄 생김 */ border-radius: calc(24 * var(--u)); overflow: hidden;
   background: linear-gradient(90deg, #15161a, #4a0f13); }
 .video__trophy { position: absolute; left: calc(370 * var(--u)); top: calc(16 * var(--u)); width: calc(526 * var(--u)); height: calc(481 * var(--u)); max-width: none; object-fit: contain; opacity: .3; filter: blur(calc(5 * var(--u))); }
-.video__play { position: relative; width: calc(72 * var(--u)); height: calc(72 * var(--u)); transition: transform .25s cubic-bezier(.2, .7, .2, 1); }
+.video__play { position: relative; width: calc(70 * var(--u)); height: calc(70 * var(--u)); /* v1.6 Video Button (white · medium) */ transition: transform .25s cubic-bezier(.2, .7, .2, 1); }
 .video__title { position: relative; font-family: "GmarketSans", sans-serif; font-size: calc(48 * var(--u)); font-weight: 700; line-height: 1.24; letter-spacing: .04em; color: #fff; white-space: nowrap; }
 .video { background: #0d0f14; }
 .video__poster { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; cursor: pointer; }
@@ -449,7 +449,7 @@ html:not(.is-park) [data-panel="1"] { display: none; }
 
   .video { gap: calc(12 * var(--u)); border-radius: calc(16 * var(--u)); }
   .video__trophy { left: calc(151 * var(--u)); top: calc(7 * var(--u)); width: calc(215 * var(--u)); height: calc(197 * var(--u)); }
-  .video__play { width: calc(40 * var(--u)); height: calc(40 * var(--u)); }
+  .video__play { width: calc(32 * var(--u)); height: calc(32 * var(--u)); }
   .video__title { font-size: calc(24 * var(--u)); }
 
   .modal { width: 350px; padding: 32px 20px 20px; }
@@ -550,3 +550,10 @@ html:not(.is-park) [data-panel="1"] { display: none; }
 }
 /* 박준혁 타이틀 묶음 높이 290 (시안: 문구 위쪽 · 사진 아래쪽 맞춤) */
 @media (min-width: 1024px) { .interview[data-panel="1"] .interview__head { min-height: calc(290 * var(--u)); } }
+/* 박준혁 재원 기간 제목 + 「서울대 의대 합격」 배지 (흰 바탕 · primary/strong 테두리 · 모서리 8) — PC 제목 오른쪽(간격 16) / MO 제목 위(간격 8) */
+.stay__head { display: flex; align-items: center; gap: calc(16 * var(--u)); }
+.stay__badge { flex: none; padding: calc(2 * var(--u)) calc(8 * var(--u)); border: 1px solid var(--primary-strong); border-radius: calc(8 * var(--u)); background: #fff; font-size: calc(16 * var(--u)); font-weight: 600; line-height: 1.5; letter-spacing: .0057em; color: var(--primary-strong); white-space: nowrap; }
+@media (max-width: 1023px) {
+  .stay__head { flex-direction: column-reverse; align-items: flex-start; gap: calc(8 * var(--u)); }
+  .stay__badge { font-size: calc(15 * var(--u)); line-height: 1.6; letter-spacing: .0096em; }
+}
