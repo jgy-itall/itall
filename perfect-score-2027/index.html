@@ -404,21 +404,21 @@
         <p class="kv__sub">만점을 만드는 잇올의 시스템</p>
         <h2 class="kv__title" id="kv-title"><span class="kv__l1">2027학년도 수능</span><span class="kv__l2">만점자 총 4명 중</span><em class="kv__l3">2명 배출</em></h2>
       </div>
-      <!-- 학생 정보: 센터 | 이름(학교) -->
+      <!-- 학생 정보 (v1.6): 흰 박스 · 박준혁 먼저 + 「서울대 의대 합격」 배지 — PC 한 줄 알약형 / MO 카드형(배지 위) -->
       <ul class="kv__students">
-        <li><span class="kv__center">잇올 스파르타 대치/잠실센터</span><i aria-hidden="true"></i><span class="kv__name">최민서<small>(영동일고)</small></span></li>
-        <li><span class="kv__center">잇올 스파르타 광주 봉선센터</span><i aria-hidden="true"></i><span class="kv__name">박준혁<small>(광주 문성고)</small></span></li>
+        <li><b class="kv__badge">서울대 의대 합격</b><span class="kv__who"><span class="kv__name">잇올 스파르타 광주 봉선센터 박준혁</span><small>(광주 문성고)</small></span></li>
+        <li><span class="kv__who"><span class="kv__name">잇올 스파르타 대치·잠실센터 최민서</span><small>(영동일고)</small></span></li>
       </ul>
       <div class="kv__foots">
-        <p class="kv__foot">※ 국/수/탐2(화Ⅱ/생Ⅱ) 만점 및 영/한 1등급 기준</p>
-        <p class="kv__foot kv__foot--point">※ 표준점수 421점</p>
+        <p class="kv__foot">※ 국·수·탐2(화Ⅱ/생Ⅱ) 만점 및 영·한 1등급 기준</p>
+        <p class="kv__foot kv__foot--point">※ 표준점수 421점(전국 1등)</p>
       </div>
     </div>
   </section>
 
   <div class="body">
-    <!-- ───────── 학생 탭 + 탭별 첫 영역 (Figma v1.3) ─────────
-         탭을 누르면 같은 화면에서 내용이 바뀜 — 최민서: 영상 → 재원 기간 → 인터뷰 / 두 번째 만점자: 공지 카드 -->
+    <!-- ───────── 학생 탭 + 탭별 내용 (Figma v1.6) ─────────
+         탭을 누르면 같은 화면에서 내용이 바뀜 — 두 학생 모두 영상 → 재원 기간 → 인터뷰 -->
     <section class="video-sec" aria-label="만점자별 내용">
       <div class="stabs" role="tablist" aria-label="만점자 선택" data-stabs>
         <button class="stabs__tab is-on" type="button" role="tab" aria-selected="true" data-student="0"><b>최민서 학생</b></button>
@@ -433,48 +433,13 @@
         </button>
       </div>
 
-      <!-- [박준혁] 공지 카드: 인사 → 재원 이력 → 만점자 세부 현황 → 맺음말 -->
-      <article class="notice" data-panel="1" aria-labelledby="notice-title">
-        <div class="notice__intro">
-          <h2 class="notice__h" id="notice-title">잇올 스파르타 광주 봉선센터 <br class="mo-br">박준혁 학생</h2>
-          <p class="notice__lead">2025년 1월, 고등학교 1학년 겨울방학에 잇올 윈터스쿨을 통해 학습을 시작했습니다.<br>이후 방학과 학기 중은 물론 수능을 앞둔 마지막 준비 기간까지 <br class="pc-only">약 2년에 걸쳐 잇올에서 차근차근 실력을 쌓아왔습니다.<br>학교생활과 수능 준비를 병행하는 가운데 주어진 시간을 충실히 활용하며, <br class="pc-only">현역 수능 만점이라는 뛰어난 성과를 거두었습니다.</p>
-        </div>
-
-        <section class="notice__sec" aria-labelledby="notice-stay">
-          <h3 class="notice__h" id="notice-stay">재원 이력</h3>
-          <table class="stay__table stay__table--park">
-            <caption class="sr-only">두 번째 만점자 재원 이력</caption>
-            <colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"></colgroup>
-            <thead><tr><th scope="col">재원 센터</th><th scope="col">재원 기간</th><th scope="col">재원 일수</th><th scope="col">비고</th></tr></thead>
-            <tbody>
-              <tr><td rowspan="4" class="stay__merge">광주 <br class="mo-br">봉선센터</td><td>2025.01.01 ~ <br class="mo-br">2025.02.10</td><td>41일</td><td>윈터스쿨</td></tr>
-              <tr><td>2025.03.05 ~ <br class="mo-br">2025.07.22</td><td>140일</td><td>고등 몰입 관리반</td></tr>
-              <tr><td>2026.01.19 ~ <br class="mo-br">2026.02.18</td><td>31일</td><td>윈터스쿨</td></tr>
-              <tr><td>2026.09.01 ~ <br class="mo-br">2026.11.17</td><td>78일</td><td>고등 몰입 관리반</td></tr>
-            </tbody>
-            <tfoot><tr><th scope="row">합계</th><td colspan="3">290일 (수능 전날까지 재원)</td></tr></tfoot>
-          </table>
-        </section>
-
-        <section class="notice__sec" aria-labelledby="notice-detail">
-          <h3 class="notice__h" id="notice-detail">만점자 세부 현황</h3>
-          <div class="notice__detail">
-            <dl class="notice__list">
-              <div><dt>응시 과목</dt><dd>국어(언어와 매체), 수학(미적분), 화학Ⅱ, 생명과학Ⅱ</dd></div>
-              <div><dt>만점 기준</dt><dd>국어·수학·탐구 2과목 만점, 영어·한국사 1등급</dd></div>
-            </dl>
-            <p class="notice__point">※ 표준점수 421점</p>
-          </div>
-        </section>
-
-        <div class="notice__closing">
-          <h3 class="notice__closing-title">서로 다른 수험 과정을 거쳐 자신의 목표를 이루어낸 <br class="pc-only">두 학생에게 진심으로 축하의 마음을 전합니다.</h3>
-          <p class="notice__closing-lead">두 학생의 소중한 도전과 성장의 과정에 잇올이 함께할 수 있어 더욱 뜻깊습니다.</p>
-          <p>아울러 성적표를 받아 든 모든 수험생 여러분, 정말 고생 많으셨습니다.<br>기대했던 성적을 얻은 학생도, 아쉬움이 남는 학생도 있겠지만 <br class="pc-only">그동안 최선을 다해 온 시간만큼은 충분히 값지고 소중합니다.<br>남은 입시 전형에서도 그동안 갈고닦은 실력을 마음껏 발휘하시길 바랍니다.</p>
-          <p>여러분이 꿈꾸는 대학에서 설레는 새 출발을 맞이할 수 있도록 <br class="pc-only">잇올은 마지막 순간까지 여러분의 도전을 응원하겠습니다.</p>
-          <p class="notice__thanks">감사합니다.</p>
-        </div>
-      </article>
+      <!-- [박준혁] 인터뷰 영상: 썸네일(Figma 「박준혁 썸네일」) — 영상 공개 전이라 누르면 「곧 공개」 안내 모달 -->
+      <div class="video" data-panel="1">
+        <button class="video__poster" type="button" aria-label="박준혁 학생 인터뷰 영상 (공개 예정)" data-modal-open="soon-modal">
+          <picture><source media="(max-width: 1023px)" srcset="assets/thumb_park_mo.webp" width="1050" height="588"><img class="video__thumb" src="assets/thumb_park.webp" width="1712" height="959" alt="" loading="lazy"></picture>
+          <img class="video__play" src="assets/ic_play.svg" width="72" height="72" alt="" aria-hidden="true">
+        </button>
+      </div>
     </section>
 
     <!-- ───────── [최민서] 재원 기간 (Figma v1.2) — 영상 아래, 인터뷰 위 ───────── -->
@@ -490,6 +455,25 @@
             <tr><td>잠실센터</td><td>2026.03.03 ~ <br class="mo-br">2026.11.18</td><td>261일</td><td>-</td></tr>
           </tbody>
           <tfoot><tr><th scope="row">합계</th><td colspan="3">379일 (수능 전날까지 재원)</td></tr></tfoot>
+        </table>
+      </div>
+    </section>
+
+    <!-- ───────── [박준혁] 재원 기간 (Figma v1.6) ───────── -->
+    <section class="stay" data-panel="1" aria-label="박준혁 학생 재원 기간">
+      <div class="stay__block">
+        <h3 class="stay__title">잇올 스파르타 광주 봉선센터 박준혁 <span class="stay__sub">(현역/광주 문성고)</span></h3>
+        <table class="stay__table stay__table--park">
+          <caption class="sr-only">박준혁 학생 재원 기간</caption>
+          <colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"></colgroup>
+          <thead><tr><th scope="col">재원 센터</th><th scope="col">재원 기간</th><th scope="col">재원 일수</th><th scope="col">비고</th></tr></thead>
+          <tbody>
+            <tr><td rowspan="4" class="stay__merge">광주 <br class="mo-br">봉선센터</td><td>2025.01.01 ~ <br class="mo-br">2025.02.10</td><td>41일</td><td>윈터스쿨</td></tr>
+            <tr><td>2025.03.05 ~ <br class="mo-br">2025.07.22</td><td>140일</td><td>고등 몰입 <br class="mo-br">관리반</td></tr>
+            <tr><td>2026.01.19 ~ <br class="mo-br">2026.02.18</td><td>31일</td><td>윈터스쿨</td></tr>
+            <tr><td>2026.09.01 ~ <br class="mo-br">2026.11.17</td><td>78일</td><td>고등 몰입 <br class="mo-br">관리반</td></tr>
+          </tbody>
+          <tfoot><tr><th scope="row">합계</th><td colspan="3">290일 (수능 전날까지 재원)</td></tr></tfoot>
         </table>
       </div>
     </section>
@@ -514,15 +498,34 @@
             <h2 class="interview__title" id="interview-title">탐구 3·4등급에서 <em>수능 만점</em>까지,<br>잇올에서의 몰입과 성장</h2>
             <ul class="interview__note">
               <li><span class="pc-txt">잇올 스파르타 대치센터(2025년 재원), 잇올 스파르타 잠실센터(2026년 재원)</span><span class="mo-txt">잇올 스파르타 대치센터(2025년 재원),<br>잇올 스파르타 잠실센터(2026년 재원)</span></li>
-              <li>수능 국/수/탐2(화Ⅱ/생Ⅱ) 만점 및 영/한 1등급 기준</li>
-              <li class="is-point">표준점수 421점</li>
+              <li>국·수·탐2(화Ⅱ/생Ⅱ) 만점 및 영·한 1등급 기준</li>
+              <li class="is-point">표준점수 421점(전국 1등)</li>
             </ul>
           </div>
         </div>
         <div class="interview__photo"><img src="assets/student.webp" width="1200" height="800" alt="최민서 학생" loading="lazy"></div>
       </header>
       <!-- 아코디언: app.js 가 문항을 그림 (첫 문항만 펼침 · 한 번에 하나만 펼침) -->
-      <div class="acc" id="acc"></div>
+      <div class="acc" id="acc" data-qa="0"></div>
+    </section>
+
+    <!-- ───────── [박준혁] 인터뷰 카드 (Figma v1.6 · 기획안 261221) ───────── -->
+    <section class="interview" data-panel="1" aria-labelledby="interview-title-park">
+      <header class="interview__head">
+        <div class="interview__copy">
+          <p class="badge"><b>박준혁</b> 학생의 이야기</p>
+          <div class="interview__titles">
+            <h2 class="interview__title" id="interview-title-park">현역 수능 만점부터<br><em>서울대 의대 합격</em>까지,<br>잇올에서 키운 자기주도학습의 힘</h2>
+            <ul class="interview__note">
+              <li>잇올 스파르타 광주 봉선센터(2026년 재원)</li>
+              <li>국·수·탐2(화Ⅱ/생Ⅱ) 만점 및 영·한 1등급 기준</li>
+              <li class="is-point">표준점수 421점(전국 1등)</li>
+            </ul>
+          </div>
+        </div>
+        <div class="interview__photo interview__photo--fit"><img src="assets/student_park.webp" width="744" height="660" alt="박준혁 학생" loading="lazy"></div>
+      </header>
+      <div class="acc" id="acc-park" data-qa="1"></div>
     </section>
   </div>
 </main>

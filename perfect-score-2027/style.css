@@ -83,7 +83,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* ───────── 키비주얼 ───────── */
 .kv { position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: flex-start; height: calc(420 * var(--u)); padding: calc(80 * var(--u)) calc(180 * var(--u)) 0; overflow: hidden; overflow: clip; /* clip: 안쪽으로 스크롤되지 않게 (포커스 이동 등으로 KV 안이 밀리는 것 방지) */ }
 /* 만점자 2명 예시: 학생 정보가 한 줄 늘어 키비주얼이 440 (문구는 세로 가운데) */
-.is-two .kv { height: calc(520 * var(--u)); padding-top: calc(50 * var(--u)); }
+.is-two .kv { height: calc(520 * var(--u)); padding-top: calc(41 * var(--u)); /* v1.6: 문구 묶음 438 */ }
 .kv__bg { position: absolute; left: 0; top: calc(-126.6 * var(--u)); width: 100%; height: calc(717.2 * var(--u)); max-width: none; }
 .kv__bg--flip { display: none; }
 .kv__trophy { position: absolute; left: calc(572.2 * var(--u)); top: calc(8.2 * var(--u)); width: calc(565.9 * var(--u)); height: calc(517.7 * var(--u)); max-width: none; object-fit: contain; }
@@ -145,16 +145,15 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .kv__l1 { font-size: calc(48.5 * var(--u)); line-height: calc(60 * var(--u)); letter-spacing: .02em; }
 .kv__l2 { font-size: calc(57 * var(--u)); line-height: calc(68 * var(--u)); letter-spacing: -.056em; }
 .kv__l3 { font-size: calc(100 * var(--u)); line-height: calc(114 * var(--u)); letter-spacing: .01em; font-style: normal; color: var(--primary-strong); }
-.kv__students { list-style: none; display: flex; flex-direction: column; }
-.kv__students li { display: flex; align-items: center; gap: calc(12 * var(--u)); height: calc(32 * var(--u)); font-size: calc(22 * var(--u)); font-weight: 600; letter-spacing: -.0194em; color: var(--text-strong); white-space: nowrap; }
-.kv__students i { flex: none; width: 1px; height: calc(16 * var(--u)); background: var(--text-strong); }
-/* PC: 두 줄의 구분선(|)이 같은 자리에 오도록 센터명 칸 폭을 긴 쪽에 맞춤 (시안: 센터명 칸 241 고정) */
-@media (min-width: 1024px) {
-  .kv__students { display: grid; grid-template-columns: max-content 1px max-content; column-gap: calc(12 * var(--u)); justify-content: start; }
-  .kv__students li { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; }
-}
-.kv__name small { font-size: calc(18 * var(--u)); font-weight: 500; letter-spacing: -.0002em; color: var(--text-neutral); }
-.kv__foot { font-size: calc(13 * var(--u)); font-weight: 400; line-height: 1.385; letter-spacing: .0194em; color: var(--neutral-30); white-space: nowrap; }
+/* v1.6 학생 정보: 흰 알약(PC) — 박준혁 먼저 + 「서울대 의대 합격」 배지. 그림자 0 2 4 #C08686 25% */
+.kv__students { list-style: none; display: flex; flex-direction: column; align-items: flex-start; gap: calc(8 * var(--u)); }
+.kv__students li { display: flex; align-items: center; gap: calc(8 * var(--u)); padding: calc(4 * var(--u)) calc(12 * var(--u)) calc(4 * var(--u)) calc(16 * var(--u)); border-radius: 9999px; background: #fff; box-shadow: 0 calc(2 * var(--u)) calc(4 * var(--u)) rgba(192, 134, 134, .25); white-space: nowrap; }
+.kv__students li:has(.kv__badge) { padding-right: calc(6 * var(--u)); }
+.kv__who { display: flex; align-items: center; gap: calc(8 * var(--u)); }
+.kv__name { font-size: calc(20 * var(--u)); font-weight: 600; line-height: 1.4; letter-spacing: -.012em; color: var(--text-normal); }
+.kv__who small { font-size: calc(16 * var(--u)); font-weight: 500; line-height: 1.5; letter-spacing: .0057em; color: var(--text-neutral); }
+.kv__badge { order: 2; padding: calc(2 * var(--u)) calc(10 * var(--u)); border-radius: 9999px; background: #000; /* 시안 값 그대로 (같은 토큰 없음) */ font-size: calc(18 * var(--u)); font-weight: 600; line-height: 1.445; letter-spacing: -.0002em; color: #fff; }
+.kv__foot { font-size: calc(13 * var(--u)); font-weight: 400; line-height: 1.385; letter-spacing: .0194em; color: var(--text-neutral); /* v1.6: 아토믹 neutral/30 → text/neutral */ white-space: nowrap; }
 /* v1.3: 만점 기준 각주 아래 「※ 표준점수 421점」 (빨강) — KV · 인터뷰 각주 · 공지 카드 만점자 세부 현황 */
 .kv__foots { display: flex; flex-direction: column; gap: calc(2 * var(--u)); }
 .kv__foot--point, .interview__note .is-point, .notice__point { color: var(--primary-strong); }
@@ -247,10 +246,9 @@ html:has(.modal[open]) { overflow: hidden; }
 .stay__table tfoot th, .stay__table tfoot td { height: calc(47 * var(--u)); /* 표 아래쪽 선 1 포함 48 */ background: var(--stay-sum); font-weight: 600; border-bottom: 0; }
 .stay__merge { border-right: 1px solid var(--stay-line); }
 
-/* ───────── 탭별 내용 전환 (v1.2) — html.is-park 이면 두 번째 만점자(공지 카드) ───────── */
-[data-panel="1"] { display: none; }
+/* ───────── 탭별 내용 전환 — html.is-park 이면 박준혁 (v1.6: 영상 → 재원 기간 → 인터뷰) ───────── */
+html:not(.is-park) [data-panel="1"] { display: none; }
 .is-park [data-panel="0"] { display: none; }
-.is-park .notice { display: flex; }
 
 /* ───────── 공지 카드 (v1.2 · 두 번째 만점자 탭) — 인사 → 재원 이력 → 만점자 세부 현황 → 맺음말 ───────── */
 .notice { flex-direction: column; gap: calc(48 * var(--u)); padding: calc(48 * var(--u)) calc(40 * var(--u)); border-radius: calc(32 * var(--u)); background: #fff; box-shadow: 0 calc(8 * var(--u)) calc(24 * var(--u)) rgba(0, 0, 0, .06); color: var(--text-strong); word-break: keep-all; }
@@ -369,7 +367,6 @@ html:has(.modal[open]) { overflow: hidden; }
   .stay__table thead th { height: calc(40 * var(--u)); }
   .stay__table tfoot th, .stay__table tfoot td { height: calc(51 * var(--u)); }
   /* 공지 카드의 재원 이력 표 — MO 318 (76 / 114 / 64 / 64) */
-  .stay__table--park .c1 { width: calc(76 / 318 * 100%); } .stay__table--park .c2 { width: calc(114 / 318 * 100%); } .stay__table--park .c3 { width: calc(64 / 318 * 100%); } .stay__table--park .c4 { width: calc(64 / 318 * 100%); }
   /* 공지 카드 — MO 390 */
   .notice { gap: calc(40 * var(--u)); margin-top: calc(12 * var(--u)); /* 탭과 간격 24 (영상은 12) */ padding: calc(24 * var(--u)) calc(16 * var(--u)); border-radius: calc(24 * var(--u)); }
   .notice__intro { padding: calc(4 * var(--u)) 0; }
@@ -524,10 +521,32 @@ html:has(.modal[open]) { overflow: hidden; }
   .kv__l1 { font-size: calc(37 * var(--u)); line-height: calc(46 * var(--u)); letter-spacing: 0; }
   .kv__l2 { font-size: calc(40 * var(--u)); line-height: calc(50 * var(--u)); letter-spacing: 0; }
   .kv__l3 { font-size: calc(79 * var(--u)); line-height: calc(93 * var(--u)); letter-spacing: 0; }
-  .kv__students { align-items: center; }
-  .kv__students li { gap: calc(8 * var(--u)); height: calc(24 * var(--u)); font-size: calc(16 * var(--u)); letter-spacing: .0057em; }
-  .kv__students i { height: calc(13 * var(--u)); }
-  .kv__name small { font-size: calc(14 * var(--u)); letter-spacing: .0145em; }
+  /* v1.6 학생 정보(MO): 폭 350 카드 · 배지는 위, 이름 줄은 아래 · 카드 간격 8, 각주와 간격 8 */
+  .kv__copy { align-self: stretch; } /* 카드 폭 350 = 화면 폭 - 좌우 20 */
+  .kv__students { align-self: stretch; align-items: stretch; }
+  .kv__students li, .kv__students li:has(.kv__badge) { flex-direction: column; justify-content: center; gap: calc(8 * var(--u)); padding: calc(12 * var(--u)) calc(8 * var(--u)); border-radius: calc(12 * var(--u)); }
+  .kv__who { gap: calc(4 * var(--u)); }
+  .kv__name { font-size: calc(15 * var(--u)); line-height: 1.6; letter-spacing: .0096em; }
+  .kv__who small { font-size: calc(13 * var(--u)); line-height: 1.385; letter-spacing: .0194em; }
+  .kv__badge { order: 0; font-size: calc(13 * var(--u)); line-height: 1.385; letter-spacing: .0194em; }
+  .kv__foots { margin-top: calc(-4 * var(--u)); }
   .pc-txt { display: none; }
   .mo-txt { display: inline; }
 }
+
+/* ───────── v1.6 박준혁 인터뷰 ───────── */
+/* 사진: 시안에서 잘라 둔 이미지(248×220 비율)를 상자에 그대로 채움 */
+.interview__photo--fit img { left: 0; top: 0; width: 100%; height: 100%; }
+/* Q9 연습 시간 표 — 선 line/normal · 머리 fill/alternative · 모서리 12 · 「개인 연습 시간」 열 빨강 */
+.ptable { border: 1px solid var(--line-normal); border-radius: calc(12 * var(--u)); overflow: hidden; background: #fff; }
+.ptable table { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: center; }
+.ptable th, .ptable td { padding: calc(12 * var(--u)); font-size: calc(16 * var(--u)); line-height: 1.5; letter-spacing: .0057em; vertical-align: middle; }
+.ptable thead th { background: var(--fill-alt); font-weight: 600; color: var(--text-strong); }
+.ptable tbody tr { border-top: 1px solid var(--line-normal); }
+.ptable tbody th, .ptable tbody td { font-weight: 400; color: var(--text-normal); }
+.ptable .is-point { font-weight: 600; color: var(--primary-strong); }
+@media (max-width: 1023px) {
+  .ptable th, .ptable td { padding: calc(10 * var(--u)) calc(4 * var(--u)); font-size: calc(14 * var(--u)); line-height: 1.429; letter-spacing: .0145em; }
+}
+/* 박준혁 타이틀 묶음 높이 290 (시안: 문구 위쪽 · 사진 아래쪽 맞춤) */
+@media (min-width: 1024px) { .interview[data-panel="1"] .interview__head { min-height: calc(290 * var(--u)); } }
