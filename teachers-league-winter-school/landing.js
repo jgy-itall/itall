@@ -85,8 +85,9 @@ function drawCal(t){
   $('#days').innerHTML=html;drawPicked(t);
 }
 function drawPicked(t){
-  if(picked===null&&phase(t)==='pre'){$('#picked').innerHTML='<p class="f13">첫 미션은 오픈과 함께 공개됩니다</p>';return;}
-  var i=picked===null?dayIdx(t):picked;
+  var i=picked!==null?picked:phase(t)==='pre'?-1:dayIdx(t);
+  $$('.day').forEach(function(b,k){b.classList.toggle('is-picked',k===i);b.setAttribute('aria-pressed',k===i);});
+  if(i<0){$('#picked').innerHTML='<p class="f13">첫 미션은 오픈과 함께 공개됩니다</p>';return;}
   $('#picked').innerHTML='<h4>1월 '+(i+4)+'일 미션</h4>'+(stat(i,t)==='wait'?'<p class="f13">공개 예정</p>':M[i].map(function(m){return '<p class="f13">'+m[0]+'</p>';}).join(''));
 }
 var WIN=[['11','1주차','매일 선착순·행운 번호','1/4 ~ 1/10 당첨자',7],['18','2주차','매일 선착순·행운 번호','1/11 ~ 1/17 당첨자',14],['18','달성 추첨','14일 중 10일 이상 참여','',14]];
@@ -113,30 +114,15 @@ function tick(){
 $('#days').addEventListener('click',function(e){var b=e.target.closest('.day');if(b){picked=+b.dataset.i;drawPicked(now());}});
 $('#cates').innerHTML=CATE.map(function(c,i){var l=c[1].split('|');return '<li class="cate"><p class="eyebrow f13">0'+(i+1)+'</p><h3>'+c[0]+'<i>'+l.length+'</i></h3><ul>'+l.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul></li>';}).join('');
 
-/* 캐러셀 */
-$$('[data-car]').forEach(function(root){
-  var v=$('.car__view',root),car=$('.car',root),no=$('.pager b',root),bs=$$('.arrow',root),items=$('.car__track',root).children;
-  var step=function(){return items.length>1?items[1].offsetLeft-items[0].offsetLeft:1;},max=function(){return v.scrollWidth-v.clientWidth;};
-  /* 이동 중에 버튼을 연속으로 눌러도 목표 위치(goal) 기준으로 한 장씩 움직인다 */
-  var goal=null,gt;
-  var stops=function(){var a=[],m=max(),x=0;for(;x<m-24;x+=step())a.push(x);a.push(Math.max(0,m));return a;};
-  var near=function(){var a=stops(),k=0;a.forEach(function(x,i){if(Math.abs(x-v.scrollLeft)<Math.abs(a[k]-v.scrollLeft))k=i;});return k;};
-  function sync(){var a=stops(),k=goal===null?near():Math.min(goal,a.length-1),end=k===a.length-1;no.textContent=p2(end&&k>0?items.length:k+1);bs[0].disabled=k===0;bs[1].disabled=end;car.classList.toggle('is-end',end);}
-  function free(){goal=null;sync();}
-  function move(n){var a=stops();goal=Math.max(0,Math.min(a.length-1,(goal===null?near():goal)+n));sync();v.scrollTo({left:a[goal],behavior:'smooth'});clearTimeout(gt);gt=setTimeout(free,1500);}
-  v.addEventListener('scrollend',free);v.addEventListener('pointerdown',function(){goal=null;});
-  bs[0].addEventListener('click',function(){move(-1);});bs[1].addEventListener('click',function(){move(1);});
-  v.addEventListener('scroll',sync,{passive:true});addEventListener('resize',sync);sync();
-});
-
-/* 무한 롤링 캐러셀: 같은 카드 묶음을 앞뒤로 하나씩 더 두고, 멈출 때마다 가운데 묶음으로 옮긴다 */
+/* 무한 롤링 캐러셀: 같은 카드 묶음을 앞뒤로 하나씩 더 두고, 멈출 때마다 가운데 묶음으로 옮긴다.
+   이벤트 보상은 모바일만 해당하고, PC는 복사한 카드(.is-copy)를 숨겨 3장 고정 */
 $$('[data-loop]').forEach(function(root){
   var v=$('.car__view',root),track=$('.car__track',root),no=$('.pager b',root),bs=$$('.arrow',root);
   var own=[].slice.call(track.children),N=own.length;
-  function copy(before){own.forEach(function(el){var c=el.cloneNode(true);c.setAttribute('aria-hidden','true');track.insertBefore(c,before);});}
+  function copy(before){own.forEach(function(el){var c=el.cloneNode(true);c.setAttribute('aria-hidden','true');c.classList.add('is-copy');track.insertBefore(c,before);});}
   copy(own[0]);copy(null);
   var goal=null,touch=false,timer,cur=N;
-  var step=function(){return track.children[1].offsetLeft-track.children[0].offsetLeft;};
+  var step=function(){return own[1].offsetLeft-own[0].offsetLeft||1;};
   var at=function(){return Math.round(v.scrollLeft/step());};
   function jump(x){v.scrollTo({left:x,behavior:'instant'});}
   function label(k){no.textContent=p2(((k%N)+N)%N+1);}
@@ -149,7 +135,7 @@ $$('[data-loop]').forEach(function(root){
   }
   function move(n){
     if(goal===null)goal=at();
-    if(goal+n<1||goal+n>2*N+2){var k=goal+n<1?N:-N;jump(v.scrollLeft+k*step());goal+=k;}
+    if(goal+n<1||goal+n>Math.min(2*N+2,3*N-2)){var k=goal+n<1?N:-N;jump(v.scrollLeft+k*step());goal+=k;}
     goal+=n;label(goal);
     v.scrollTo({left:goal*step(),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});
   }

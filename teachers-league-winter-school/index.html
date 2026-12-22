@@ -53,7 +53,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 var $=function(i){return document.getElementById(i)};
 var S={dev:'pc',ph:'on'};
 /* 새로 올린 버전이 있으면 새로고침한다(열 때 · 다시 볼 때 · 1분마다). 보던 화면 상태는 유지. VER는 build.py가 채운다 */
-var VER='b33cb30dec';
+var VER='ca98741ded';
 function mem(k,v){try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v);}catch(e){}return null;}
 if(mem('ws-keep')){try{var kept=JSON.parse(mem('ws-keep'));S.dev=kept.dev;S.ph=kept.ph;}catch(e){}mem('ws-keep','');}
 function fresh(){
