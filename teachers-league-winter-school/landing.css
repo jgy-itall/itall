@@ -278,16 +278,16 @@ li .day.next::after{border-width:1px}li .day.is-after::after{border-left-width:0
 .wait .day__m{padding-top:20px}
 .done .day__m,.next .day__m{color:var(--point)}.now .day__m{color:#fff}
 .day__m i{width:6px;height:6px;border-radius:50%;background:currentColor}
-/* 누르는 순간 숫자가 작아지고, 고른 칸은 안쪽 그림자로 눌린 상태를 유지한다 */
+/* 누르는 순간 숫자가 작아지고, 고른 칸은 안쪽 그림자로 눌린 상태를 유지한다(배경색은 공개 예정 칸만 바뀜) */
 .day{-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:background-color .2s,box-shadow .2s}
 .day__m{transition:transform .2s cubic-bezier(.2,.8,.2,1)}
 .day:active .day__m{transform:scale(.86);transition-duration:.08s}
 .day:active,.day.is-picked{background:#e9ebf0;box-shadow:inset 0 1px 2px rgba(24,28,93,.1)}
 .day.is-picked .day__m{color:var(--strong)}
-.day.done:active,.day.done.is-picked{background:#c8ccff}
-.day.next:active,.day.next.is-picked{background:var(--point-soft)}
+.day.done:active,.day.done.is-picked{background:#e0e2ff;box-shadow:inset 0 2px 4px rgba(24,28,93,.2)}
+.day.next:active,.day.next.is-picked{background:#fff;box-shadow:inset 0 2px 4px rgba(24,28,93,.2)}
 .day.done.is-picked .day__m,.day.next.is-picked .day__m{color:var(--point)}
-.day.now:active,.day.now.is-picked{background:#4349c4;box-shadow:inset 0 1px 3px rgba(13,15,60,.24)}
+.day.now:active,.day.now.is-picked{background:var(--point);box-shadow:inset 0 2px 6px rgba(13,15,60,.4)}
 .day.now.is-picked .day__m{color:#fff}
 .cal__foot{display:grid;gap:20px;padding:20px}
 .picked{display:block;padding:12px;border-radius:8px;background:#f6f7f8;color:var(--strong)}
