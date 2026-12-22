@@ -62,6 +62,22 @@ function seg(id,list){
 }
 function draw(){seg('dev',P.dev);seg('ph',P.ph);fit();keep();}
 function apply(){var w=$('view').contentWindow;if(w&&w.WS)w.WS.setNow(Date.parse(T[S.ph]+'+09:00'));}
+/* 진행 상태를 누르면 상단 고정 영역에 가리지 않게 오늘의 미션 제목으로 이동.
+   이동 중에 화면 높이가 바뀌어도 맞도록 매 프레임 목표를 다시 계산하고, 직접 스크롤하면 멈춘다 */
+var going=0;
+function stop(){cancelAnimationFrame(going);going=0;}
+function toMission(){
+  var w=$('view').contentWindow,d=w&&w.document,c=d&&d.querySelector('.today');if(!c)return;
+  var t=c.closest('.block').querySelector('.h3')||c,pc=S.dev==='pc',y0=w.scrollY,t0=null,ms=matchMedia('(prefers-reduced-motion:reduce)').matches?1:700;
+  function goal(){return t.getBoundingClientRect().top+w.scrollY-d.querySelector('.site-head').offsetHeight-d.querySelector('.tabs').offsetHeight-(pc?40:32);}
+  ['wheel','touchstart','pointerdown'].forEach(function(n){w.addEventListener(n,stop,{once:true,passive:true});});
+  stop();
+  going=requestAnimationFrame(function f(now){
+    if(t0===null)t0=now;var k=Math.min(1,(now-t0)/ms),e=1-Math.pow(1-k,3);
+    w.scrollTo({top:y0+(goal()-y0)*e,behavior:'instant'});
+    going=now-t0<ms+400?requestAnimationFrame(f):0;
+  });
+}
 /* PC는 창을 꽉 채우고(최소 1280), 모바일은 390×844 */
 function fit(){
   var s=$('stage'),f=$('frame'),mo=S.dev==='mo',W0=s.clientWidth,H0=s.clientHeight,w=mo?390:Math.max(1280,W0),k=mo?Math.min(1,(W0-48)/390,(H0-48)/844):W0/w,h=mo?844:Math.ceil(H0/k);
@@ -69,7 +85,7 @@ function fit(){
   f.style.width=w+'px';f.style.height=h+'px';
   f.style.transform='translate('+(mo?(W0-w*k)/2:0)+'px,'+(mo?(H0-h*k)/2:0)+'px) scale('+k+')';
 }
-['dev','ph'].forEach(function(id){$(id).addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;S[id]=b.dataset.v;draw();if(id!=='dev')apply();});});
+['dev','ph'].forEach(function(id){$(id).addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;S[id]=b.dataset.v;draw();if(id==='ph'){apply();toMission();}});});
 $('view').addEventListener('load',apply);
 /* 열 때마다 최신 페이지를 읽는다 */
 $('view').src='landing.html?now='+encodeURIComponent(T.on+'+09:00')+'&t='+Date.now();

@@ -57,10 +57,10 @@ a.btn:active{transform:scale(.98)}
 .benefit__how{flex:1;padding:27px 31px;background:#f6f7f8}
 .benefit__how .chip{background:var(--chip);font-weight:600}
 .benefit__how p{margin-top:8px;color:var(--point);font-weight:600}.benefit__how p+p{color:var(--neutral);font-weight:400}
-.coin{position:absolute;height:auto;pointer-events:none;animation:float 3.6s ease-in-out infinite alternate}
-@keyframes float{from{transform:translateY(6px) rotate(-4deg)}to{transform:translateY(-10px) rotate(5deg)}}
-.coin--b{animation-duration:2.8s;animation-delay:-1.2s}.coin--c{animation-duration:3.2s;animation-delay:-2.1s}
-.coin--ma{animation-duration:2.8s;animation-delay:-1.2s}.coin--mb{animation-duration:3.4s;animation-delay:-2.4s}
+.coin{position:absolute;height:auto;pointer-events:none;--up:-18px;--down:12px;--tilt:10deg;animation:float 2.4s ease-in-out infinite alternate}
+@keyframes float{from{transform:translateY(var(--down)) rotate(calc(var(--tilt)*-1))}to{transform:translateY(var(--up)) rotate(var(--tilt)) scale(1.06)}}
+.coin--b{animation-duration:2s;animation-delay:-.8s}.coin--c{--up:-8px;--down:20px;animation-duration:2.2s;animation-delay:-1.5s}
+.coin--ma{--up:-14px;--down:8px;animation-duration:2s;animation-delay:-.8s}.coin--mb{--up:-14px;--down:6px;animation-duration:2.3s;animation-delay:-1.6s}
 .coin--a{left:-27px;top:134px;width:52px}.coin--b{left:803px;top:-47px;width:78px}.coin--c{left:740px;top:145px;width:52px}
 .feats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .feat{display:flex;flex-direction:column;gap:16px;min-height:362px;padding:24px;border:1px solid var(--line-strong);border-radius:16px;background:#f6f7f8}
