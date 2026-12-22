@@ -153,14 +153,10 @@ $$('[data-loop]').forEach(function(root){
     goal+=n;label(goal);
     v.scrollTo({left:goal*step(),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});
   }
-  /* 3초마다 한 칸씩 자동으로 넘긴다. 화면 밖·마우스 올림·키보드 초점·터치 중에는 멈추고, 직접 넘기면 3초를 다시 센다 */
-  var auto,seen=false;
-  function play(){clearInterval(auto);if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;auto=setInterval(function(){if(seen&&!touch&&!document.hidden&&!root.querySelector('.car__view:hover,.arrow:hover,:focus-visible'))move(1);},3000);}
-  new IntersectionObserver(function(e){seen=e[e.length-1].isIntersecting;if(seen)play();},{threshold:.4}).observe(v);
-  bs[0].addEventListener('click',function(){move(-1);play();});bs[1].addEventListener('click',function(){move(1);play();});
+  bs[0].addEventListener('click',function(){move(-1);});bs[1].addEventListener('click',function(){move(1);});
   v.addEventListener('touchstart',function(){touch=true;goal=null;},{passive:true});
-  ['touchend','touchcancel'].forEach(function(e){v.addEventListener(e,function(){touch=false;clearTimeout(timer);timer=setTimeout(settle,160);play();},{passive:true});});
-  v.addEventListener('wheel',function(e){if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){goal=null;play();}},{passive:true});
+  ['touchend','touchcancel'].forEach(function(e){v.addEventListener(e,function(){touch=false;clearTimeout(timer);timer=setTimeout(settle,160);},{passive:true});});
+  v.addEventListener('wheel',function(e){if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){goal=null;}},{passive:true});
   v.addEventListener('scroll',function(){if(goal===null)label(at());clearTimeout(timer);timer=setTimeout(settle,160);},{passive:true});
   addEventListener('resize',function(){goal=null;jump(cur*step());});
   jump(N*step());
