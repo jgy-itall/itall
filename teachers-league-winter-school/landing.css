@@ -291,7 +291,7 @@ li .day.next::after{border-width:1px}li .day.is-after::after{border-left-width:0
 .day.now.is-picked .day__m{color:#fff}
 .cal__foot{display:grid;gap:20px;padding:20px}
 .picked{display:block;padding:12px;border-radius:8px;background:#f6f7f8;color:var(--strong)}
-.picked h4{font-size:14px;font-weight:600;line-height:20px}.picked p{margin-top:4px}.picked h4+p{margin-top:8px}.picked>p:first-child{margin-top:0}
+.picked h4{font-size:14px;font-weight:600;line-height:20px}.picked p{margin-top:4px}.picked h4+p{margin-top:8px}.picked>p:first-child{margin-top:0;text-align:center}
 .cal__note{text-align:left}
 .missions{padding:56px 0}.missions .head{flex-direction:column;align-items:flex-start}
 .missions .car{margin-top:24px}.missions .car__fade{width:40px}
