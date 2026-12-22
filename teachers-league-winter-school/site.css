@@ -1,0 +1,101 @@
+/* 44.Roulette_landing 공통 틀에서 가져옴: 상단 띠 · 페이지 타이틀 · 푸터 */
+/* ===== 잇올 홈페이지 공통: 상단 띠 · 페이지 타이틀 · 바깥 틀 (kimye4 roulette-2027과 동일) ===== */
+.topbar { background: #0f0f14; }
+.topbar__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); height: 60px; margin: 0 auto; }
+.topbar__link { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; padding-top: 2px; }
+.topbar__link img { width: auto; height: 15px; filter: brightness(0) invert(1); }
+.topbar__label { font-family: nanumSquareNeo, Pretendard, sans-serif; font-size: 14px; font-weight: 800; line-height: 1.5; white-space: nowrap; }
+.topbar__label--red { color: #f93026; }
+.topbar__label--yellow { color: #fcc800; }
+.topbar__label--green { color: #00b450; }
+.topbar__link:focus-visible { outline-color: #fff; outline-offset: -2px; }
+@media (min-width: 660px) { .topbar__list { max-width: 80%; } }
+@media (min-width: 1024px) {
+  .topbar__list { max-width: 1280px; height: 54px; padding: 0 32px; }
+  .topbar__link { flex-direction: row; gap: 8px; padding-top: 0; }
+  .topbar__list li:first-child .topbar__link { justify-content: flex-start; }
+  .topbar__list li:last-child .topbar__link { justify-content: flex-end; }
+  .topbar__link img { height: 18px; }
+  .topbar__label { font-size: 16px; }
+}
+.page-head { max-width: 1280px; margin: 0 auto; padding: 40px 32px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.page-head__title { display: flex; align-items: flex-start; gap: 4px; font-family: nanumSquareNeo, Pretendard, sans-serif; font-size: 36px; font-weight: 800; line-height: 1.4; color: #3e3a39; white-space: nowrap; }
+.page-head__back { display: none; flex-shrink: 0; margin-top: 5px; }
+.crumb ol { display: flex; align-items: center; margin: 0; padding: 0; list-style: none; }
+.crumb li { display: flex; align-items: center; font-family: nanumSquareNeo, Pretendard, sans-serif; font-size: 14px; font-weight: 700; line-height: 20px; color: #3e3a39; white-space: nowrap; }
+.crumb li + li::before { content: ""; width: 24px; height: 24px; margin: 0 4px; background: url("assets/gnb/ico_breadcrumbs_arrow.svg") center / contain no-repeat; }
+.crumb__home img { margin-right: 4px; }
+.crumb li:nth-child(2) a { color: #97989a; }
+.crumb a:hover { text-decoration: underline; }
+.wrap { max-width: 1280px; margin: 0 auto; padding: 0 32px 80px; }
+@media (max-width: 1023px) {
+  .page-head { max-width: none; padding: 28px 20px 20px; }
+  .page-head__title { font-size: 22px; white-space: normal; }
+  .page-head__back { display: block; }
+  .crumb { display: none; }
+  .wrap { max-width: none; padding: 0; }
+}
+
+
+/* ===== 사이트 푸터 (itall.com 실사이트 기준 · 1024 미만 MO) ===== */
+.site-foot { background: #000; padding: 60px 20px; color: #fff; font-family: Pretendard, -apple-system, "Malgun Gothic", sans-serif; }
+.site-foot__in { max-width: 1240px; margin: 0 auto; }
+.site-foot a { text-decoration: none; }
+.site-foot__top { display: flex; flex-direction: column; gap: 20px; }
+.site-foot__label { font-size: 16px; font-weight: 800; line-height: 24px; }
+.site-foot__tel { display: inline-block; margin-top: 20px; font-size: 32px; font-weight: 800; line-height: 48px; color: #999; }
+.site-foot__hours { margin-top: 16px; display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 700; line-height: 16px; color: #999; }
+.site-foot__side { display: flex; flex-direction: column; gap: 30px; }
+.site-foot__cta { display: flex; gap: 10px; }
+.site-foot__btn { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; height: 54px; padding: 0 8px; border-radius: 6px; background: #333; font-size: 14px; font-weight: 700; line-height: 20px; color: #fff; white-space: nowrap; transition: background-color .2s ease; }
+.site-foot__btn:hover { background: #444; }
+.site-foot__sns { margin: 0; padding: 0; list-style: none; display: flex; justify-content: flex-end; gap: 16px; }
+.site-foot__sns img { width: 36px; height: 36px; }
+.site-foot__mid { margin-top: 60px; display: flex; align-items: center; justify-content: space-between; }
+.site-foot__logo { width: 88px; height: 46px; }
+.family { position: relative; }
+.family__btn { display: flex; align-items: center; justify-content: space-between; width: 170px; height: 44px; padding: 0 16px; border: 1px solid #444; border-radius: 6px; background: #000; color: #fff; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; transition: background-color .2s ease; }
+.family__btn:hover { background: #1f2937; }
+.family__btn img { width: 16px; height: 16px; transition: transform .2s ease; }
+.family__btn[aria-expanded="true"] img { transform: rotate(180deg); }
+.family__list { position: absolute; right: 0; bottom: 100%; z-index: 100; width: 170px; margin: 0 0 8px; padding: 13px 0; border-radius: 6px; background: #fff; box-shadow: 0 4px 16px rgba(0,0,0,.15); list-style: none; }
+.family__list[hidden] { display: none; }
+.family__list a { display: block; padding: 8px 16px; font-size: 14px; line-height: 20px; color: #374151; }
+.family__list a:hover { background: #f5f5f5; }
+.site-foot__links { margin-top: 40px; display: flex; gap: 20px; padding: 0; list-style: none; }
+.site-foot__links a { font-size: 14px; font-weight: 700; line-height: 20px; color: #fff; }
+.site-foot__links a:hover { color: #9ca3af; }
+.site-foot__info { margin-top: 40px; font-size: 13px; font-weight: 700; line-height: 24px; color: #a5a5a5; }
+.site-foot__info p { margin: 0; }
+.site-foot__info a { color: inherit; }
+.site-foot__info i { margin: 0 8px; font-style: normal; }
+@media (min-width: 1024px) { .site-foot__br + .site-foot__br { margin-left: 4px; } }
+.site-foot__fee { display: inline-flex; align-items: center; height: 20px; margin-left: 4px; padding: 0 4px; border-radius: 2px; background: #6b7280; font-size: 13px; line-height: 1; color: #fff !important; vertical-align: 1px; white-space: nowrap; }
+@media (max-width: 1023px) { .site-foot__br { display: block; } }
+.site-foot__copy { margin-top: 40px; font-size: 12px; line-height: 16px; color: #a5a5a5; }
+@media (min-width: 1024px) {
+  .site-foot__top { flex-direction: row; justify-content: space-between; }
+  .site-foot__tel { font-size: 40px; line-height: 60px; }
+  .site-foot__side { gap: 40px; }
+  .site-foot__cta { gap: 40px; }
+  .site-foot__btn { flex: none; width: 220px; height: 60px; font-weight: 800; }
+  .site-foot__mid { margin-top: 65px; }
+  .family__btn, .family__list { width: 220px; }
+  .family__btn { height: 56px; }
+  .site-foot__links { margin-top: 35px; gap: 40px; }
+  .site-foot__info { font-size: 14px; font-weight: 400; line-height: 32px; }
+  .site-foot__info .row { display: flex; flex-wrap: wrap; }
+  .site-foot__fee { height: 25px; padding: 0 8px; font-size: 14px; }
+}
+
+/* ===== 아주 좁은 화면(360 미만): GNB 바·띠배너가 넘쳐 페이지가 통째로 축소되는 현상 방지 ===== */
+@media (max-width: 359px) {
+  .gnb-bar { padding: 0 12px; }
+  .gnb-bar__box { min-width: 0; padding: 4px 8px; }
+  .gnb-bar__menu { margin-left: 8px; }
+  .topbar__list { gap: 4px; padding: 0 4px; }
+  .topbar__link img { height: 13px; }
+  .topbar__label { font-size: 13px; }
+  .site-foot__btn { gap: 4px; }
+  .family__btn, .family__list { width: 144px; }
+}
