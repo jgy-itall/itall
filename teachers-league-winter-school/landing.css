@@ -154,6 +154,7 @@ a.btn:active{transform:scale(.98)}
 .legend li{display:flex;align-items:center;gap:6px;white-space:nowrap}
 .legend i{width:12px;height:12px;border:1px solid var(--point);border-radius:4px;background:var(--point)}
 .legend li:nth-child(2) i{border-color:#c8ccff;background:#c8ccff}.legend li:nth-child(3) i{background:#fff}
+.cal.is-end .legend li:not(:nth-child(2)){display:none}
 .week,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
 .week{padding:8px 0;background:var(--bg-gray);color:var(--neutral);font-weight:600;text-align:center}
 .day{position:relative;display:flex;flex-direction:column;gap:4px;width:100%;height:132px;padding:8px 4px 12px;text-align:center;cursor:default;transition:background-color .3s}
@@ -194,6 +195,7 @@ li .day.next::after{border:2px solid var(--point)}li .day.is-after::after{border
 .wins{display:grid;gap:12px;margin-top:32px}
 .win{display:flex;align-items:center;gap:20px;padding:20px 24px 20px 20px;border:1px solid var(--line);border-radius:16px;background:#fff}
 .win__in{flex:1;display:flex;align-items:center;gap:20px}
+.win .btn{min-width:196px}
 .date{flex:none;width:72px;height:84px;border:1px solid var(--line-point);border-radius:12px;overflow:hidden;text-align:center}
 .date b{display:block;padding:2px 0;background:var(--point);color:#fff;font-size:13px;font-weight:600;line-height:18px}
 .date strong{display:block;color:var(--strong);font-size:28px;font-weight:800;line-height:38px;letter-spacing:-.0236em}
