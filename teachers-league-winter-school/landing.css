@@ -92,7 +92,7 @@ a.btn:active{transform:scale(.98)}
 .pager{display:flex;align-items:center;gap:16px}
 .pager p{color:var(--neutral);font-weight:500;font-variant-numeric:tabular-nums}.pager b{color:var(--point);font-weight:600}
 .pager div{display:flex;gap:8px}
-.arrow{display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--chip);border-radius:50%;background:var(--chip);color:var(--point);-webkit-tap-highlight-color:transparent;transition:background-color .35s,border-color .35s,color .35s,transform .35s}
+.arrow{display:grid;place-items:center;width:40px;height:40px;border:1px solid #c4c7ff;border-radius:50%;background:#e8e9ff;color:var(--point);-webkit-tap-highlight-color:transparent;transition:background-color .35s,border-color .35s,color .35s,transform .35s}
 /* 누르는 순간 바로 검정, 떼면 흰색으로 서서히 돌아온다 */
 .arrow:active{border-color:var(--strong);background:var(--strong);color:#fff;transform:scale(.92);transition-duration:0s}
 .car{position:relative}
