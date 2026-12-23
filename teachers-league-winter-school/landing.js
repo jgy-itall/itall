@@ -82,7 +82,6 @@ function drawCal(t){
     +(s==='done'?'<span class="n">'+n+'</span>'+stamp(true):s==='wait'?stamp(false):'<span class="l">'+name+'</span><span class="n">'+n+'</span>')
     +'</span><span class="day__m">'+(i+4)+(s==='done'?'<svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.9 7.3 5.5 9.9 11.1 4.4" stroke="#5158D7" stroke-width="1.28" stroke-linecap="round" stroke-linejoin="round"/></svg>':s==='wait'?'':'<i></i>')+'</span></button></li>';
   });
-  $('.cal').classList.toggle('is-end',phase(t)==='end');
   $('#days').innerHTML=html;drawPicked(t);
 }
 function drawPicked(t){
