@@ -60,11 +60,11 @@ function drawToday(t){
   var ph=phase(t),d=dayIdx(t),ms=M[d],two=ms.length>1,el=$('#today');
   var label='<p class="eyebrow f14">'+(d+1)+'일차 · 1월 '+(d+4)+'일('+YO[d%7]+') 오늘의 미션</p>';
   el.className='today'+(ph==='pre'?' is-soon':'')+(two&&ph!=='pre'?' is-two':'');
-  if(ph==='pre'){el.innerHTML='<div class="today__list">'+label+'<div class="mi"><h4>미션 COMING SOON</h4><p class="d">첫 미션은 오픈과 함께 공개됩니다</p></div></div><div class="today__side">'+btn('1월 4일(월) 오후 2시 오픈')+'</div>';return;}
+  if(ph==='pre'){el.innerHTML='<div class="today__list">'+label+'<div class="mi"><h4>미션 COMING SOON</h4><p class="d">첫 미션은 오픈과 함께 공개됩니다</p></div></div><div class="today__side">'+btn('1월 4일(월) 14:00 오픈')+'</div>';return;}
   var due=ph==='on'
     ?'<div class="due">'+CKM+'<p>미션 마감까지</p><div><strong id="count" role="timer">00:00:00</strong><span>남음</span></div></div>'
-    :'<div class="due is-date">'+CKM+'<p>미션 마감</p><div><strong>1월 17일(일) 23시 59분</strong></div></div>';
-  var b=ph==='on'?btn('미션 참여하기',URL_APP):winOpen(WIN[2],t)?btn('당첨자 보기',URL_NOTICE):btn('1월 18일(월) 오후 4시 발표');
+    :'<div class="due is-date">'+CKM+'<p>미션 마감</p><div><strong>1월 17일(일) 23:59</strong></div></div>';
+  var b=ph==='on'?btn('미션 참여하기',URL_APP):winOpen(WIN[2],t)?btn('당첨자 보기',URL_NOTICE):btn('1월 18일(월) 16:00 발표');
   el.innerHTML='<div class="today__list">'+label+ms.map(mission).join('<p class="or">또는</p>')+'</div><div class="today__side">'+CK+due+(two?'<p class="pick">둘 중 하나만 골라 참여하면 됩니다</p>':'')+b+'</div>';
 }
 function stamp(done){
@@ -78,7 +78,7 @@ function drawCal(t){
   var html='',d=phase(t)==='on'?dayIdx(t):-1;
   M.forEach(function(ms,i){
     var s=stat(i,t),n=ms.map(function(m){return (m[3]||m[0]).replace('\n','<br>');}).join('<br>'),name={done:'완료',now:'오늘',next:'다음 미션',wait:'공개 예정'}[s];
-    html+='<li><button type="button" class="day '+s+(i+1===d?' is-before':'')+(s==='next'&&i%7?' is-after':'')+'" data-i="'+i+'" aria-label="1월 '+(i+4)+'일 '+name+(s==='wait'?'':' '+ms.map(function(m){return m[0];}).join(', '))+'"><span class="day__d">'+(i+4)+'</span><span class="day__b">'
+    html+='<li><button type="button" class="day '+s+(i+1===d?' is-before':'')+(s==='next'&&i%7?' is-after':'')+'" data-i="'+i+'" aria-label="1월 '+(i+4)+'일('+YO[i%7]+') '+name+(s==='wait'?'':' '+ms.map(function(m){return m[0];}).join(', '))+'"><span class="day__d">'+(i+4)+'</span><span class="day__b">'
     +(s==='done'?'<span class="n">'+n+'</span>'+stamp(true):s==='wait'?stamp(false):'<span class="l">'+name+'</span><span class="n">'+n+'</span>')
     +'</span><span class="day__m">'+(i+4)+(s==='done'?'<svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.9 7.3 5.5 9.9 11.1 4.4" stroke="#5158D7" stroke-width="1.28" stroke-linecap="round" stroke-linejoin="round"/></svg>':s==='wait'?'':'<i></i>')+'</span></button></li>';
   });
@@ -89,11 +89,12 @@ function drawPicked(t){
   var i=picked!==null?picked:phase(t)==='pre'?-1:dayIdx(t);
   $$('.day').forEach(function(b,k){b.classList.toggle('is-picked',k===i);b.setAttribute('aria-pressed',k===i);});
   if(i<0){$('#picked').innerHTML='<p class="f13">첫 미션은 오픈과 함께 공개됩니다</p>';return;}
-  $('#picked').innerHTML='<h4>1월 '+(i+4)+'일 미션</h4>'+(stat(i,t)==='wait'?'<p class="f13">공개 예정</p>':M[i].map(function(m){return '<p class="f13">'+m[0]+'</p>';}).join(''));
+  $('#picked').innerHTML='<h4>1월 '+(i+4)+'일('+YO[i%7]+') 미션</h4>'+(stat(i,t)==='wait'?'<p class="f13">공개 예정</p>':M[i].map(function(m){return '<p class="f13">'+m[0]+'</p>';}).join(''));
 }
-var WIN=[['11','1주차','매일 선착순·행운 번호','1/4 ~ 1/10 당첨자',7],['18','2주차','매일 선착순·행운 번호','1/11 ~ 1/17 당첨자',14],['18','달성 추첨','14일 중 10일 이상 참여','',14]];
+var WT='매일 미션 완성·<br class="mo">회원가입 N번째 순서 추첨';
+var WIN=[['11','1주차',WT,'1월 4일(월) ~ 1월 10일(일) 당첨자',7],['18','2주차',WT,'1월 11일(월) ~ 1월 17일(일) 당첨자',14],['18','10일 이상 미션 완성','14일 중 10일 이상 참여','',14]];
 function winOpen(w,t){return t>=OPEN0+w[4]*DAY+16*36e5;}
-function drawWin(t){$('#wins').innerHTML=WIN.map(function(w){return '<li class="win"><div class="win__in"><p class="date"><b>1월</b><strong>'+w[0]+'</strong><span>월요일</span></p><div><h3>'+w[1]+'</h3><p class="t">'+w[2]+'</p>'+(w[3]?'<p class="s">'+w[3]+'</p>':'')+'</div></div>'+(winOpen(w,t)?btn('당첨자 보기',URL_NOTICE):btn('1월 '+w[0]+'일(월) 오후 4시 발표'))+'</li>';}).join('');}
+function drawWin(t){$('#wins').innerHTML=WIN.map(function(w){return '<li class="win"><div class="win__in"><p class="date"><b>1월</b><strong>'+w[0]+'</strong><span>월요일</span></p><div><h3>'+w[1]+'</h3><p class="t">'+w[2]+'</p>'+(w[3]?'<p class="s">'+w[3]+'</p>':'')+'</div></div>'+(winOpen(w,t)?btn('당첨자 보기',URL_NOTICE):btn('1월 '+w[0]+'일(월) 16:00 발표'))+'</li>';}).join('');}
 
 /* 상태가 바뀔 때만 다시 그리고, 카운트다운 숫자는 매번 계산 */
 var last='',lastDay='';
