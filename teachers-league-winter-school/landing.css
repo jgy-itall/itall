@@ -34,7 +34,7 @@ main button{font:inherit;color:inherit;letter-spacing:inherit;background:none;bo
 .h3{color:var(--strong);font-size:24px;font-weight:800;line-height:1.45;letter-spacing:-.023em}
 .lead{font-size:18px;line-height:1.445;letter-spacing:0}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border-radius:8px;background:var(--point);color:#f6f7f8;font-size:15px;font-weight:500;white-space:nowrap;transition:background-color .2s,transform .15s}
-@media(hover:hover){a.btn:hover{background:#4349c4}.arrow:not(:disabled):hover{background:#2c2f38}}
+@media(hover:hover){a.btn:hover{background:#4349c4}.arrow:hover{border-color:var(--strong);background:var(--strong);color:#fff}}
 a.btn:active{transform:scale(.98)}
 .btn.is-lock{background:var(--bg-gray);color:var(--assist);cursor:default}
 .btn--lg{height:48px;font-size:16px}
@@ -92,8 +92,9 @@ a.btn:active{transform:scale(.98)}
 .pager{display:flex;align-items:center;gap:16px}
 .pager p{color:var(--neutral);font-weight:500;font-variant-numeric:tabular-nums}.pager b{color:var(--point);font-weight:600}
 .pager div{display:flex;gap:8px}
-.arrow{display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--strong);border-radius:50%;background:var(--strong);color:#fff;transition:background-color .25s,border-color .25s,color .25s}
-.arrow:disabled{border-color:var(--line);background:#fff;color:#bebfc1;cursor:default}
+.arrow{display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--line-strong);border-radius:50%;background:#fff;color:var(--point);-webkit-tap-highlight-color:transparent;transition:background-color .35s,border-color .35s,color .35s,transform .35s}
+/* 누르는 순간 바로 검정, 떼면 흰색으로 서서히 돌아온다 */
+.arrow:active{border-color:var(--strong);background:var(--strong);color:#fff;transform:scale(.92);transition-duration:0s}
 .car{position:relative}
 .car__view{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
 .car__view::-webkit-scrollbar{display:none}
@@ -252,7 +253,7 @@ main{--gnb:69px;border-radius:0;box-shadow:none}
 .fact{padding:16px 20px}.fact dd{margin-top:6px;font-size:15px;line-height:24px}
 .rewards .pager{display:flex}
 .bleed{margin-right:-20px}.car__track{padding-right:20px}
-.rewards .car__track{width:max-content;gap:12px}.rewards .is-copy{display:block}.rewards .car__track>*{scroll-snap-stop:always}
+.rewards .car__track{width:max-content;gap:12px}.rewards .is-copy{display:flex}.rewards .car__track>*{scroll-snap-stop:always}
 .reward{flex:none;width:280px;padding:20px}
 .reward__gift{height:242px}.reward__gift strong{font-size:16px;font-weight:600;line-height:24px;letter-spacing:.0057em}
 .reward dd{font-size:13px;line-height:18px}.reward dl>div:first-child{min-height:80px}

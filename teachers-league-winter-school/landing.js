@@ -14,7 +14,7 @@ var M=[
 [['[약점] 질문','제목에 [약점]을 넣고 가장 약한 과목을 어떻게 채울지 물어보세요.',[H,'제목 맨 앞에 {[약점] 쓰기}',W2]],['[막힌문제] 질문','제목에 [막힌문제]를 넣고 혼자서는 풀지 못한 문제를 올려 보세요.',[H,'제목 맨 앞에 {[막힌문제] 쓰기}',W2]]],
 [['세부 과목 골라 질문','과목에 이어 세부 과목까지 골라 질문해 보세요. 질문이 더 또렷해져요.',[H,'과목과 {세부 과목 고르기}',W],'세부 과목\n골라 질문']],
 [['개념 질문','헷갈리는 개념 하나를 골라 난이도 개념으로 질문해 보세요.',[H,'난이도에서 {개념 고르기}',W]]],
-[['유형 질문','자주 틀리는 유형의 문제를 난이도 유형으로 질문해 보세요.',[H,'난이도에서 {유형 고르기}',W]],['준킬러·킬러 질문','끝까지 풀리지 않던 문제를 난이도 준킬러나 킬러로 질문해 보세요.',[H,'난이도에서 {준킬러나 킬러 고르기}',W]]],
+[['유형 질문','자주 틀리는 유형의 문제를 난이도 유형으로 질문해 보세요.',[H,'난이도에서 {유형 고르기}',W]]],
 [['심화 질문','한 단계 어려운 문제에 도전하고 난이도 심화로 질문해 보세요.',[H,'난이도에서 {심화 고르기}',W]]],
 [['[새해목표] 질문','제목에 [새해목표]를 넣고 목표 대학과 성적을 티처와 상담해 보세요.',[H,'제목 맨 앞에 {[새해목표] 쓰기}',W2]]],
 [['[윈터계획] 질문','제목에 [윈터계획]을 넣고 남은 윈터스쿨 계획을 티처와 점검해 보세요.',[H,'제목 맨 앞에 {[윈터계획] 쓰기}',W2]],['답변 채택하기','받은 답변 가운데 도움이 된 답변에 답변 채택하기를 눌러 보세요.',['질문 탭에서 {답변받은 질문 열기}','받은 {답변 읽기}','답변 {채택하기 누르기}']]],
@@ -136,11 +136,13 @@ $$('[data-loop]').forEach(function(root){
     label(cur);
   }
   function move(n){
+    clearTimeout(timer);timer=setTimeout(settle,1500); /* 멈춤 처리가 새 이동을 끊지 않게 한다. 스크롤이 시작되면 다시 160ms로 줄어든다 */
     if(goal===null)goal=at();
     if(goal+n<1||goal+n>Math.min(2*N+2,3*N-2)){var k=goal+n<1?N:-N;jump(v.scrollLeft+k*step());goal+=k;}
     goal+=n;label(goal);
     v.scrollTo({left:goal*step(),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});
   }
+  bs.forEach(function(b){b.addEventListener('touchstart',function(){},{passive:true});}); /* iOS에서 누른 상태(:active)가 보이게 */
   bs[0].addEventListener('click',function(){move(-1);});bs[1].addEventListener('click',function(){move(1);});
   v.addEventListener('touchstart',function(){touch=true;goal=null;},{passive:true});
   ['touchend','touchcancel'].forEach(function(e){v.addEventListener(e,function(){touch=false;clearTimeout(timer);timer=setTimeout(settle,160);},{passive:true});});
