@@ -90,10 +90,9 @@ function drawPicked(t){
   if(i<0){$('#picked').innerHTML='<p class="f13">첫 미션은 오픈과 함께 공개됩니다</p>';return;}
   $('#picked').innerHTML='<h4>1월 '+(i+4)+'일('+YO[i%7]+') 미션</h4>'+(stat(i,t)==='wait'?'<p class="f13">공개 예정</p>':M[i].map(function(m){return '<p class="f13">'+m[0]+'</p>';}).join(''));
 }
-var WT='매일 미션 완성·<br class="mo">회원가입 N번째 순서 추첨';
-var WIN=[['11','1주차',WT,'1월 4일(월) ~ 1월 10일(일) 당첨자',7],['18','2주차',WT,'1월 11일(월) ~ 1월 17일(일) 당첨자',14],['18','10일 이상 미션 완성','14일 중 10일 이상 참여','',14]];
+var WIN=[['11','이벤트 1','매일 미션 완성 1차','1월 4일(월) ~ 1월 10일(일) 당첨자',7],['18','이벤트 1','매일 미션 완성 2차','1월 11일(월) ~ 1월 17일(일) 당첨자',14],['18','이벤트 2·3','회원가입 N번째 순서 추첨 / <br class="mo">10일 이상 미션 완성','7, 17 ... 497번째 회원가입 / <br class="mo">미션 달력 14일 중 10일 이상 참여',14]];
 function winOpen(w,t){return t>=OPEN0+w[4]*DAY+16*36e5;}
-function drawWin(t){$('#wins').innerHTML=WIN.map(function(w){return '<li class="win"><div class="win__in"><p class="date"><b>1월</b><strong>'+w[0]+'</strong><span>월요일</span></p><div><h3>'+w[1]+'</h3><p class="t">'+w[2]+'</p>'+(w[3]?'<p class="s">'+w[3]+'</p>':'')+'</div></div>'+(winOpen(w,t)?btn('당첨자 보기',URL_NOTICE):btn('1월 '+w[0]+'일(월) 16:00 발표'))+'</li>';}).join('');}
+function drawWin(t){$('#wins').innerHTML=WIN.map(function(w){return '<li class="win"><div class="win__in"><p class="date"><b>1월</b><strong>'+w[0]+'</strong><span>월요일</span></p><div><p class="ev">'+w[1]+'</p><h3>'+w[2]+'</h3><p class="s">'+w[3]+'</p></div></div>'+(winOpen(w,t)?btn('당첨자 보기',URL_NOTICE):btn('1월 '+w[0]+'일(월) 16:00 발표'))+'</li>';}).join('');}
 
 /* 상태가 바뀔 때만 다시 그리고, 카운트다운 숫자는 매번 계산 */
 var last='',lastDay='';

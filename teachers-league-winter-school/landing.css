@@ -202,7 +202,8 @@ li .day.next::after{border:2px solid var(--point)}li .day.is-after::after{border
 .date b{display:block;padding:2px 0;background:var(--point);color:#fff;font-size:13px;font-weight:600;line-height:18px}
 .date strong{display:block;color:var(--strong);font-size:28px;font-weight:800;line-height:38px;letter-spacing:-.0236em}
 .date span{display:block;color:var(--neutral);font-size:13px;font-weight:500;line-height:18px}
-.win h3,.win p.t{font-size:18px;font-weight:600;line-height:26px;letter-spacing:0}.win h3{color:var(--point)}.win p.t{margin-top:4px;color:var(--strong)}
+.win p.ev{width:fit-content;padding:2px 11px;border:1px solid var(--point);border-radius:999px;background:var(--point-soft);color:var(--point);font-size:14px;font-weight:600;line-height:20px}
+.win h3{margin-top:8px;color:var(--strong);font-size:18px;font-weight:600;line-height:26px;letter-spacing:0}
 .win p.s{margin-top:4px;color:var(--neutral);font-size:15px;line-height:24px}
 
 /* 유의사항 */
@@ -302,7 +303,7 @@ li .day.next::after{border-width:1px}li .day.is-after::after{border-left-width:0
 .winners{padding:56px 0}
 .mega{left:auto;right:-8px;top:-32px;width:80px;filter:drop-shadow(0 4px 12px rgba(24,28,93,.27))}
 .win{flex-direction:column;align-items:stretch;gap:16px;padding:20px}
-.win__in{gap:16px}.win h3,.win p.t{font-size:16px;line-height:24px}
+.win__in{gap:16px}.win h3{font-size:16px;line-height:24px}
 .notice{padding:56px 0}
 .notice dl>div{flex-direction:column;gap:8px}.notice dt{width:auto}
 }
