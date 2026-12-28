@@ -340,6 +340,8 @@
   [].forEach.call(document.querySelectorAll('[data-yt]'), function (box) {
     var poster = box.querySelector('.video__poster');
     poster.addEventListener('click', function () {
+      /* 영상이 2개인 탭(박준혁): 다른 영상이 재생 중이면 멈추고 썸네일로 되돌림 (소리가 겹치지 않게) */
+      document.dispatchEvent(new CustomEvent('video:play', { detail: box }));
       var f = document.createElement('iframe');
       f.className = 'video__frame';
       f.src = 'https://www.youtube-nocookie.com/embed/' + box.getAttribute('data-yt') + '?playsinline=1&rel=0&autoplay=1';
@@ -350,9 +352,11 @@
       f.focus();
     });
     /* 다른 학생 탭으로 바꾸면 재생 중인 영상을 멈추고 썸네일로 되돌림 */
-    document.addEventListener('student:change', function () {
+    var restore = function () {
       var f = box.querySelector('.video__frame');
       if (f) box.replaceChild(poster, f);
-    });
+    };
+    document.addEventListener('student:change', restore);
+    document.addEventListener('video:play', function (e) { if (e.detail !== box) restore(); });
   });
 })();

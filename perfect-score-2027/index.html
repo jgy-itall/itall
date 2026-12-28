@@ -417,8 +417,8 @@
   </section>
 
   <div class="body">
-    <!-- ───────── 학생 탭 + 탭별 내용 (Figma v1.6) ─────────
-         탭을 누르면 같은 화면에서 내용이 바뀜 — 두 학생 모두 영상 → 재원 기간 → 인터뷰 -->
+    <!-- ───────── 학생 탭 + 탭별 내용 (Figma v1.7) ─────────
+         탭을 누르면 같은 화면에서 내용이 바뀜 — 두 학생 모두 영상 → 재원 기간 → 인터뷰 (박준혁은 영상 2개) -->
     <section class="video-sec" aria-label="만점자별 내용">
       <div class="stabs" role="tablist" aria-label="만점자 선택" data-stabs>
         <button class="stabs__tab is-on" type="button" role="tab" aria-selected="true" data-student="0"><b>최민서 학생</b></button>
@@ -437,6 +437,14 @@
       <div class="video" data-panel="1" data-yt="cdH8jdRgWeQ" data-yt-title="박준혁 학생 인터뷰 영상">
         <button class="video__poster" type="button" aria-label="박준혁 학생 인터뷰 영상 재생">
           <picture><source media="(max-width: 1023px)" srcset="assets/thumb_park_mo.webp" width="1050" height="588"><img class="video__thumb" src="assets/thumb_park.webp" width="1712" height="959" alt="" loading="lazy"></picture>
+          <img class="video__play" src="assets/ic_play.svg" width="70" height="70" alt="" aria-hidden="true">
+        </button>
+      </div>
+
+      <!-- [박준혁] 두 번째 영상 (Figma v1.7): 첫 영상 바로 아래 (간격 PC 20 · MO 12), 썸네일은 PC·MO 같은 이미지 -->
+      <div class="video" data-panel="1" data-yt="UQzwghKLlN8" data-yt-title="박준혁 학생 인터뷰 영상 2">
+        <button class="video__poster" type="button" aria-label="박준혁 학생 인터뷰 영상 2 재생">
+          <img class="video__thumb" src="assets/thumb_park2.webp" width="1712" height="959" alt="" loading="lazy">
           <img class="video__play" src="assets/ic_play.svg" width="70" height="70" alt="" aria-hidden="true">
         </button>
       </div>
